@@ -350,3 +350,17 @@ export function finesDueForPayout(tx: Tx, boosterId: string, currency: string) {
     select: { id: true, amount: true },
   });
 }
+
+/** Admin: allow or stop coaching orders for a booster (2026-12-02). Audited. */
+export async function setCoach(adminId: string, boosterId: string, isCoach: boolean) {
+  await assertAdmin(adminId);
+  return prisma.$transaction(async (tx) => {
+    const profile = await tx.boosterProfile.findUnique({ where: { userId: boosterId }, select: { id: true, isCoach: true } });
+    if (!profile) throw new DisciplineError("Booster not found.", 404);
+    if (profile.isCoach === isCoach) return { isCoach };
+    await tx.boosterProfile.update({ where: { id: profile.id }, data: { isCoach } });
+    await tx.boosterEvent.create({ data: { boosterProfileId: profile.id, type: isCoach ? "COACH_ENABLED" : "COACH_DISABLED", actorId: adminId } });
+    await writeAudit(tx, { actorId: adminId, action: isCoach ? "COACH_ENABLED" : "COACH_DISABLED", entityType: "boosterProfile", entityId: profile.id });
+    return { isCoach };
+  });
+}

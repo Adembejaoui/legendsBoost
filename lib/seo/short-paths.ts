@@ -13,6 +13,11 @@ export const SHORT_SERVICE_PATHS: Record<string, string> = {
   "league-of-legends/arena-boost": "/lol-arena-boost",
   "league-of-legends/champion-mastery": "/lol-champion-mastery-boost",
   "league-of-legends/normal-matches": "/lol-normal-games-boost",
+  // 2026-12-02: new services.
+  "league-of-legends/level-boost": "/lol-level-boost",
+  "league-of-legends/coaching": "/lol-coaching",
+  "valorant/coaching": "/valorant-coaching",
+  "teamfight-tactics/coaching": "/tft-coaching",
 };
 
 /**

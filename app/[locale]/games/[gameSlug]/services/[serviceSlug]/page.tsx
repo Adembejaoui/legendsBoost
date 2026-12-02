@@ -15,6 +15,7 @@ import { catalogText, localizeField } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
 import { languageAlternates } from '@/lib/i18n/alternates'
 import { servicePath } from '@/lib/seo/short-paths'
+import { serviceReviews } from '@/lib/reviews/service'
 import { breadcrumbLd, faqLd, serviceLd } from '@/lib/seo/structured-data'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { faqFor } from '@/lib/content/faqAC'
@@ -115,6 +116,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const tService = await getTranslations('Service')
   const serviceName = ct(offer.title ?? template.title)
   const path = servicePath(game.slug, offer.serviceSlug)
+  // Customer reviews (2026-12-02); a database error only hides the section.
+  const reviews = await serviceReviews(game.slug, offer.serviceSlug).catch(() => null)
   const faqs = faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))
 
   return (
@@ -150,6 +153,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           template={templateSerializable}
           rankSystems={rankSystems}
           champions={champions}
+          reviews={reviews}
         />
       </main>
       <SiteFooter />

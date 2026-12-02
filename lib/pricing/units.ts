@@ -7,6 +7,9 @@
  */
 import type { ConfigField } from "@/types/catalog";
 
+/** RANK_STEPS key suffix for the step into the next tier ("silver:up"). */
+export const PROMOTION_SUFFIX = ":up";
+
 export type UnitsResult = { ok: true; units: number } | { ok: false; reason: string };
 
 export function parseRangeKey(unitFieldKey: string): { from: string; to: string } | null {

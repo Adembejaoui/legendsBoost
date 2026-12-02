@@ -19,9 +19,9 @@ import { enabledModes, enabledOptionsFor, fixturePriceInput, validConfiguration 
 const services = gameServices.map((o) => [`${o.gameSlug}:${o.serviceSlug}`, o] as const);
 
 describe("catalog coverage", () => {
-  it("covers League of Legends, Teamfight Tactics and VALORANT (14 services)", () => {
+  it("covers League of Legends, Teamfight Tactics and VALORANT (18 services)", () => {
     expect(games.map((g) => g.slug).sort()).toEqual(["league-of-legends", "teamfight-tactics", "valorant"]);
-    expect(gameServices).toHaveLength(14);
+    expect(gameServices).toHaveLength(18);
   });
 
   it("every game's serviceSlugs match its catalog offers, and every offer has exactly one checkout config", () => {

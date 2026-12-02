@@ -8,6 +8,8 @@ const profileUpdateSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
   phoneNumber: z.string().trim().min(1).max(50).nullable().optional(),
   country: z.string().trim().min(1).max(100).nullable().optional(),
+  // Order update emails (2026-12-02).
+  orderUpdateEmails: z.boolean().optional(),
 });
 
 export async function GET() {

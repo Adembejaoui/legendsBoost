@@ -175,7 +175,13 @@
     "searchChampion": "Champion suchen…",
     "searchChampionAria": "Champion suchen",
     "clearSearch": "Suche löschen",
-    "noChampion": "Kein Champion passt zu „{query}“."
+    "noChampion": "Kein Champion passt zu „{query}“.",
+    "reviewsTitle": "Das sagen unsere Kunden",
+    "reviewsScopeService": "Bewertungen dieses Services",
+    "reviewsScopeGame": "Bewertungen unserer Services für dieses Spiel",
+    "reviewsCount": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
+    "reviewsAverage": "Durchschnittliche Bewertung {average} von 5",
+    "reviewsVerified": "Verifizierte Bestellung"
   },
   "Checkout": {
     "priceError": "Der Preis konnte nicht berechnet werden.",
@@ -245,7 +251,12 @@
     "cashbackUse": "Mein Cashback verwenden",
     "cashbackAvailable": "{amount} verfügbar",
     "cashbackLine": "Cashback",
-    "cashbackEarn": "Du erhältst {amount} Cashback, wenn diese Bestellung abgeschlossen ist."
+    "cashbackEarn": "Du erhältst {amount} Cashback, wenn diese Bestellung abgeschlossen ist.",
+    "volumeNext": "Noch {amount} bis {percent} % Rabatt",
+    "volumeTop": "Bester Rabatt freigeschaltet: {percent} %",
+    "volumeLine": "Mengenrabatt ({percent} %)",
+    "youSave": "Du sparst {amount}",
+    "priceBefore": "Preis vor Rabatt"
   },
   "ChampionsModal": {
     "aria": "Champions und Rollen",
@@ -420,5 +431,10 @@
     "boosterDescription": "Spiele, Bewertungen und Rezensionen von {name} aus echten LegendsBoost-Bestellungen.",
     "termsTitle": "Nutzungsbedingungen — LegendsBoost",
     "privacyTitle": "Datenschutzerklärung — LegendsBoost"
+  },
+  "CustomerProfile": {
+    "emailsTitle": "E-Mails zum Bestellstatus",
+    "emailsText": "Erhalte eine E-Mail, wenn dein Booster beginnt, Fortschritt meldet oder deine Bestellung abschließt.",
+    "emailsError": "Speichern fehlgeschlagen. Bitte erneut versuchen."
   }
 }

@@ -11,7 +11,7 @@ import { MAX_AMOUNT, normalizeCurrency } from "@/lib/money";
 import { getGameServiceOffer } from "@/lib/catalog/game-services";
 import { getCheckoutConfig } from "@/lib/config/checkout-options";
 import { getRankSystem } from "@/lib/catalog/rank-systems";
-import { unitKeyFields, unitStepKeys } from "./units";
+import { PROMOTION_SUFFIX, unitKeyFields, unitStepKeys } from "./units";
 
 const amount = z.number().int().min(0).max(MAX_AMOUNT);
 
@@ -121,7 +121,8 @@ export function validateServicePriceAgainstCatalog(input: ServicePriceInput): st
       const tierIds = new Set((system?.tiers ?? []).map((t) => t.id));
       const steps = input.stepAmounts ?? {};
       if (Object.keys(steps).length === 0) errors.push("RANK_STEPS pricing needs at least one tier step price.");
-      for (const k of Object.keys(steps)) if (!tierIds.has(k)) errors.push(`Unknown rank tier: ${k}`);
+      // "<tier>:up" = price of the step from that tier into the next one.
+      for (const k of Object.keys(steps)) if (!tierIds.has(k.endsWith(PROMOTION_SUFFIX) ? k.slice(0, -PROMOTION_SUFFIX.length) : k)) errors.push(`Unknown rank tier: ${k}`);
     }
     if (input.unitFieldKey !== undefined || input.unitAmount !== undefined) errors.push("Unit pricing is only for PER_UNIT.");
   } else if (input.pricingModel === "PER_UNIT") {

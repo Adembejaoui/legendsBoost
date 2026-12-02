@@ -10,7 +10,7 @@ import { getRankSystem } from "@/lib/catalog/rank-systems";
 import { assertAmount, bpsOfRounded, MAX_AMOUNT, splitCommission, type CommissionSplit } from "@/lib/money";
 import type { NormalizedOrderInput } from "./order-input";
 import type { PriceAdjustment, ServicePriceConfig } from "./price-config";
-import { unitsAmount, unitsFor } from "./units";
+import { PROMOTION_SUFFIX, unitsAmount, unitsFor } from "./units";
 import { CURRENT_LP_DISCOUNT_BPS, CURRENT_LP_FIELD, LP_GAIN_ADJUSTMENT_BPS, LP_GAIN_FIELD } from "./lp-modifiers";
 import { COUNT_TYPE_ADJUST_BPS, COUNT_TYPE_FIELD } from "./count-type";
 
@@ -121,10 +121,17 @@ export function calculateQuote(
     const to = position(ladder, target);
     if (from < 0 || to < 0 || to <= from) return { ok: false, reason: "Target rank must be above the current rank." };
     const steps = price.stepAmounts ?? {};
+    // The step that leaves a tier (Silver I -> Gold IV) may have its own price,
+    // "<tier>:up" (2026-12-02, as on gameboost.com); otherwise the tier price.
+    const stepAt = (i: number): number | undefined => {
+      const tierId = ladder[i].tierId;
+      const promotes = i + 1 < ladder.length && ladder[i + 1].tierId !== tierId;
+      return (promotes ? steps[`${tierId}${PROMOTION_SUFFIX}`] : undefined) ?? steps[tierId];
+    };
     const byTier = new Map<string, number>();
     for (let i = from; i < to; i++) {
       const tierId = ladder[i].tierId;
-      const stepAmount = steps[tierId];
+      const stepAmount = stepAt(i);
       if (stepAmount === undefined) return { ok: false, reason: "This rank range is not available for purchase yet." };
       byTier.set(tierId, (byTier.get(tierId) ?? 0) + stepAmount);
     }
@@ -132,7 +139,7 @@ export function calculateQuote(
 
     // LP modifiers (only for services whose catalog asks for them).
     const stepsTotal = [...byTier.values()].reduce((a, b) => a + b, 0);
-    const firstStep = steps[ladder[from].tierId] ?? 0;
+    const firstStep = stepAt(from) ?? 0;
     let lpDiscount = 0;
     const lpBracket = input.configuration[CURRENT_LP_FIELD];
     if (typeof lpBracket === "string") {

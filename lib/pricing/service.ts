@@ -12,6 +12,7 @@ import { parseServicePriceRow, type ServicePriceConfig } from "./price-config";
 import { getConfig } from "@/lib/config";
 import { estimateCompletion, type Estimate } from "./eta";
 import { evaluateCoupon } from "./coupons";
+import { volumeDiscount, type VolumeDiscount } from "./volume-discount";
 import { conversionFactor, getFxRates, priceInCurrency } from "@/lib/currency/rates";
 import { availableCashback, cashbackSettings } from "@/lib/cashback/service";
 
@@ -54,6 +55,11 @@ export interface ServerQuote {
   cashback: CashbackQuote | null;
   /** Cashback this order earns when completed (0 when cashback is off). */
   cashbackEarn: number;
+  /**
+   * "Spend more, save more" (2026-12-02): the size tier, whether it is the
+   * discount applied (it is not when a bigger coupon wins) and the next tier.
+   */
+  volume: (VolumeDiscount & { applied: boolean }) | null;
 }
 
 export interface CashbackQuote {
@@ -68,6 +74,11 @@ export interface CouponResult {
   /** Why it was not applied (customer-facing). */
   reason?: string;
   couponId?: string;
+  /**
+   * Valid code, but the automatic order-size discount is bigger, so that one
+   * applies instead (no stacking). Does not stop the order.
+   */
+  superseded?: boolean;
 }
 
 /** Orders that count as a use: paid, or still in checkout (closed holds do not). */
@@ -107,7 +118,16 @@ export async function buildServerQuote(
   let result = calculateQuote(eligibility.offer, eligibility.checkout, price, policy, validated.value, lp);
   if (!result.ok) throw new PricingError(result.reason, 403);
 
-  // Discount code: evaluated on the undiscounted subtotal, then re-quoted.
+  // "Spend more, save more" tier on the undiscounted subtotal (USD thresholds
+  // converted to the order currency). It never stacks with a coupon.
+  const subtotal = result.quote.subtotalAmount;
+  const tiers = await getConfig("volume_discount_tiers");
+  const usdFactor = result.quote.currency === "USD" ? 1 : conversionFactor("USD", result.quote.currency, await getFxRates());
+  const volumeTier = volumeDiscount(subtotal, tiers, usdFactor);
+  let requestedDiscount = volumeTier.amount;
+
+  // Discount code: evaluated on the undiscounted subtotal; the bigger of the
+  // code and the size tier is applied, then re-quoted.
   let coupon: CouponResult | null = null;
   const code = validated.value.couponCode;
   if (code) {
@@ -139,14 +159,30 @@ export async function buildServerQuote(
       });
       if (!check.ok) {
         coupon = { code, applied: false, reason: check.reason, couponId: row.id };
+      } else if (check.discount <= volumeTier.amount) {
+        coupon = {
+          code,
+          applied: false,
+          superseded: true,
+          couponId: row.id,
+          reason: `Your automatic ${volumeTier.bps / 100}% discount is bigger than this code, so it is used instead.`,
+        };
       } else {
-        const discounted = calculateQuote(eligibility.offer, eligibility.checkout, price, policy, validated.value, lp, check.discount);
-        if (!discounted.ok) throw new PricingError(discounted.reason, 403);
-        result = discounted;
-        coupon = { code, applied: result.quote.discountAmount > 0, couponId: row.id, ...(result.quote.discountAmount > 0 ? {} : { reason: "This code gives no discount on this order." }) };
+        requestedDiscount = check.discount;
+        coupon = { code, applied: true, couponId: row.id };
       }
     }
   }
+  if (requestedDiscount > 0) {
+    const discounted = calculateQuote(eligibility.offer, eligibility.checkout, price, policy, validated.value, lp, requestedDiscount);
+    if (!discounted.ok) throw new PricingError(discounted.reason, 403);
+    result = discounted;
+    if (coupon?.applied && result.quote.discountAmount === 0) {
+      coupon = { code: coupon.code, applied: false, couponId: coupon.couponId, reason: "This code gives no discount on this order." };
+    }
+  }
+  const volumeApplied = volumeTier.amount > 0 && !coupon?.applied && result.quote.discountAmount > 0;
+  const appliedDiscount = result.quote.discountAmount;
 
   // Cashback (2026-11-24): balance and use for signed-in customers only, in
   // the order currency; what the order earns is shown to everyone.
@@ -159,7 +195,7 @@ export async function buildServerQuote(
       if (validated.value.useCashback && available > 0) {
         const withCashback = calculateQuote(
           eligibility.offer, eligibility.checkout, price, policy, validated.value, lp,
-          coupon?.applied ? result.quote.discountAmount : 0,
+          appliedDiscount,
           { available, maxOrderBps: settings.maxOrderBps }
         );
         if (!withCashback.ok) throw new PricingError(withCashback.reason, 403);
@@ -193,6 +229,7 @@ export async function buildServerQuote(
     coupon,
     cashback,
     cashbackEarn,
+    volume: usdFactor === null || tiers.length === 0 ? null : { ...volumeTier, applied: volumeApplied },
   };
 }
 

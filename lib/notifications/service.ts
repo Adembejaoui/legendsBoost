@@ -11,6 +11,9 @@ import {
 } from "./types";
 import { Prisma } from "@/app/generated/prisma/client";
 
+/** Notifications also emailed to customers (lib/email/order-update.ts). */
+const ORDER_UPDATE_EMAIL_TYPES = new Set<string>(["ORDER_STARTED", "ORDER_PROGRESS_UPDATED", "ORDER_COMPLETED"]);
+
 export interface CreateNotificationOptions {
   /** Deliver even when the recipient is the actor. */
   includeActor?: boolean;
@@ -65,6 +68,12 @@ export async function createNotification(
     // Already delivered under this idempotency key: not an error.
     if (options.dedupeKey && isUniqueViolation(error)) return;
     throw error;
+  }
+
+  // Customers: the same update by email (booster started / progress / completed).
+  if (ORDER_UPDATE_EMAIL_TYPES.has(type)) {
+    const { queueOrderUpdateEmail } = await import("@/lib/email/order-update");
+    await queueOrderUpdateEmail(userId, type, orderId);
   }
 
   // Broadcast real-time notification to the recipient's private user channel.

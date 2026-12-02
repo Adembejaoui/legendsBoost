@@ -26,12 +26,13 @@ export async function POST(req: Request) {
   try {
     // Cashback is the customer's own: only for a signed-in customer account.
     const customerId = user && (user.role ?? "CUSTOMER") === "CUSTOMER" ? user.id : undefined;
-    const { quote, serviceTitle, estimate, coupon, cashback, cashbackEarn } = await buildServerQuote(parsed.data, undefined, { customerId });
+    const { quote, serviceTitle, estimate, coupon, cashback, cashbackEarn, volume } = await buildServerQuote(parsed.data, undefined, { customerId });
     return NextResponse.json({
       quote: {
         ...publicQuote(quote),
         estimate,
-        coupon: coupon ? { code: coupon.code, applied: coupon.applied, reason: coupon.reason } : null,
+        coupon: coupon ? { code: coupon.code, applied: coupon.applied, reason: coupon.reason, superseded: coupon.superseded ?? false } : null,
+        volume,
         cashback: cashback ? { available: cashback.available, applied: cashback.applied } : null,
         cashbackEarn,
       },

@@ -248,6 +248,31 @@ export const checkoutConfigs: GameCheckoutConfig[] = [
     allowDraft: true,
   },
 
+  // Client 2026-12-02: Level Boost (on the customer's account) and Coaching.
+  {
+    gameSlug: 'league-of-legends',
+    serviceSlug: 'level-boost',
+    availability: 'available',
+    visibility: 'visible',
+    orderCapability: 'live-order',
+    complianceStatus: 'pending-review',
+    modes: [{ id: 'solo', label: 'Solo', enabled: true }],
+    options: extrasFor([EXTRAS.priority, EXTRAS.vpn, EXTRAS.appearOffline]),
+    allowOrder: true,
+    allowDraft: true,
+  },
+  ...(['league-of-legends', 'valorant', 'teamfight-tactics'] as const).map((gameSlug) => ({
+    gameSlug,
+    serviceSlug: 'coaching',
+    availability: 'available' as const,
+    visibility: 'visible' as const,
+    orderCapability: 'live-order' as const,
+    complianceStatus: 'pending-review' as const,
+    options: extrasFor([EXTRAS.priority]),
+    allowOrder: true,
+    allowDraft: true,
+  })),
+
   // VALORANT
   {
     gameSlug: 'valorant',

@@ -16,6 +16,7 @@ import prisma from "@/lib/prisma";
 import { audit } from "@/lib/audit";
 import { logger } from "@/lib/logger";
 import { DEFAULT_ETA_MODEL } from "@/lib/pricing/eta";
+import { DEFAULT_VOLUME_TIERS } from "@/lib/pricing/volume-discount";
 
 const bps = z.number().int().min(-10_000).max(10_000);
 const posInt = z.number().int().positive();
@@ -110,6 +111,12 @@ export const CONFIG_SCHEMA = {
   // order is priced in another currency than its price list (covers Stripe's
   // conversion fee). 0 = the plain daily rate.
   fx_markup_bps: z.number().int().min(0).max(1000),
+  // "Spend more, save more" (2026-12-02): automatic discount by order size,
+  // thresholds in USD minor units. Never stacks with a coupon (the bigger wins).
+  // [] turns it off.
+  volume_discount_tiers: z
+    .array(z.object({ minAmount: z.number().int().min(0).max(100_000_000), bps: z.number().int().min(0).max(5000) }))
+    .max(10),
 } as const;
 
 export type ConfigKey = keyof typeof CONFIG_SCHEMA;
@@ -118,6 +125,7 @@ export type ConfigValue<K extends ConfigKey> = z.infer<(typeof CONFIG_SCHEMA)[K]
 export const CONFIG_DEFAULTS: { [K in ConfigKey]: ConfigValue<K> } = {
   lp_current_discount_bps: { "0-20": 0, "21-40": 1500, "41-60": 3000, "61-80": 4500, "81-100": 6000 },
   lp_gain_adjust_bps: { low: 3000, normal: 0, high: -1000 },
+  volume_discount_tiers: DEFAULT_VOLUME_TIERS,
   eta_model: DEFAULT_ETA_MODEL,
   checkout_hold_ttl_min: 60,
   riot_full_refresh_min: 5,

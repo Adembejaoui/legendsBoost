@@ -43,7 +43,9 @@ export type OutboxMessage =
   /** "The customer paused your order" email to the assigned booster. */
   | { type: "EMAIL_ORDER_PAUSED"; payload: { orderId: string; boosterId: string } }
   /** Stalled order: 2 h warning, final warning, "order taken back" (lib/boosters/stall.ts). */
-  | { type: "EMAIL_BOOSTER_STALL"; payload: import("@/lib/email/booster-stall").StallEmailPayload };
+  | { type: "EMAIL_BOOSTER_STALL"; payload: import("@/lib/email/booster-stall").StallEmailPayload }
+  /** Customer: booster started, progress posted, order completed (lib/email/order-update.ts). */
+  | { type: "EMAIL_ORDER_UPDATE"; payload: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind } };
 
 export async function enqueueOutbox(
   tx: Prisma.TransactionClient,
@@ -92,6 +94,10 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
   EMAIL_BOOSTER_STALL: (async (p: import("@/lib/email/booster-stall").StallEmailPayload) => {
     const { sendBoosterStallEmail } = await import("@/lib/email/booster-stall");
     await sendBoosterStallEmail(p);
+  }) as Handler,
+  EMAIL_ORDER_UPDATE: (async (p: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind }) => {
+    const { sendOrderUpdateEmail } = await import("@/lib/email/order-update");
+    await sendOrderUpdateEmail(p);
   }) as Handler,
   POOL_SIGNAL: (async (p: Extract<OutboxMessage, { type: "POOL_SIGNAL" }>["payload"]) => {
     const { signalPool } = await import("@/lib/realtime/live");

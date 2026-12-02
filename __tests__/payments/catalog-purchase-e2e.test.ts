@@ -141,6 +141,8 @@ describe.each(gameServices.map((o) => [`${o.gameSlug}:${o.serviceSlug}`, o] as c
 
     // 5. Unpaid: never visible to boosters, never claimable.
     const booster = await seedUser("BOOSTER");
+    // Coaching orders are only for boosters marked as coach (2026-12-02).
+    await prisma.boosterProfile.update({ where: { userId: booster.id }, data: { isCoach: true } });
     expect((await getAvailableOrders()).map((o: any) => o.id)).not.toContain(orderId);
     await expect(claimOrder(orderId, booster.id)).rejects.toThrow();
 

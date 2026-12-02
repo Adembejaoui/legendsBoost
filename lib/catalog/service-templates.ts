@@ -1,5 +1,5 @@
 import type { ServiceTemplate } from '@/types/catalog'
-import { FileText, Gamepad2, Medal, ShieldCheck, Star, Target, Trophy, User } from 'lucide-react'
+import { FileText, Gamepad2, GraduationCap, Medal, ShieldCheck, Star, Target, TrendingUp, Trophy, User } from 'lucide-react'
 
 export const serviceTemplates: ServiceTemplate[] = [
   {
@@ -54,6 +54,22 @@ export const serviceTemplates: ServiceTemplate[] = [
       'Mastery progress on a specific champion. Champion options come from a configurable champion data source.',
     icon: Medal,
     category: 'Mastery',
+  },
+  {
+    id: 'level-boost',
+    slug: 'level-boost',
+    title: 'LoL Level Boost',
+    description: 'Account levels gained by a booster, from your current level to the level you want.',
+    icon: TrendingUp,
+    category: 'Level',
+  },
+  {
+    id: 'coaching',
+    slug: 'coaching',
+    title: 'Coaching',
+    description: 'Live 1-on-1 coaching hours with a vetted coach.',
+    icon: GraduationCap,
+    category: 'Coaching',
   },
   {
     id: 'unrated-matches',

@@ -2,6 +2,17 @@
 
 Build-plan work log (see `docs/BUILD_PLAN_PHASES.md`). Newest first.
 
+## 2026-12-02 · Upgrades: discounts, reviews, emails, coaching, level boost
+
+- **Landing cards:** real service lists instead of "under review" copy; label "Available".
+- **Spend more, save more** (`lib/pricing/volume-discount.ts`, setting `volume_discount_tiers`): 5% on every order, 10% from $50, 15% from $100 (USD thresholds converted). Never stacks with a coupon: the bigger one applies; a smaller valid code is set aside without blocking the order. Paid from the platform fee. Checkout shows the progress bar, the crossed-out price and "You save".
+- **Reviews on service pages:** average and latest verified reviews (the game's reviews while a service has fewer than 3).
+- **Tier-up pricing:** RANK_STEPS keys `<tier>:up` price the step into the next tier (LoL measured on gameboost.com). Admin form has a second row for it.
+- **Per-rank prices:** LoL Placements and Arena by current rank (gameboost.com).
+- **Order update emails:** booster started, progress (at most one per 6 hours), completed. Customers can turn them off in their profile (`customerProfile.orderUpdateEmails`).
+- **Coaching** (LoL, VALORANT, TFT, $15/h, 1-10 hours, focus topics) — only boosters an admin marks as coach (`boosterProfile.isCoach`, admin booster page). **LoL Level Boost** ($0.75 a level). Progress counted in hours / levels.
+- **Ops:** `scripts/cleanup-orphan-proofs.ts` deletes screenshots of deleted orders; test timeouts raised (random timeouts gone).
+
 ## 2026-11-25 · Prices matched to gameboost.com; test data cleared
 
 - **Test data cleared** (one transaction, append-only triggers off only inside it): 38 orders and everything tied to them, notifications, outbox, 7 non-admin users. Kept admins, prices, commission, settings, blog, audit log.

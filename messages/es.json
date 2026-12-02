@@ -175,7 +175,13 @@
     "searchChampion": "Buscar un campeón…",
     "searchChampionAria": "Buscar un campeón",
     "clearSearch": "Borrar búsqueda",
-    "noChampion": "Ningún campeón coincide con «{query}»."
+    "noChampion": "Ningún campeón coincide con «{query}».",
+    "reviewsTitle": "Lo que dicen nuestros clientes",
+    "reviewsScopeService": "Reseñas de este servicio",
+    "reviewsScopeGame": "Reseñas de nuestros servicios para este juego",
+    "reviewsCount": "{count, plural, one {# reseña} other {# reseñas}}",
+    "reviewsAverage": "Valoración media {average} de 5",
+    "reviewsVerified": "Pedido verificado"
   },
   "Checkout": {
     "priceError": "No se pudo calcular el precio.",
@@ -245,7 +251,12 @@
     "cashbackUse": "Usar mi cashback",
     "cashbackAvailable": "{amount} disponible",
     "cashbackLine": "Cashback",
-    "cashbackEarn": "Ganas {amount} de cashback cuando se complete este pedido."
+    "cashbackEarn": "Ganas {amount} de cashback cuando se complete este pedido.",
+    "volumeNext": "Añade {amount} más para obtener un {percent} % de descuento",
+    "volumeTop": "Mejor descuento desbloqueado: {percent} %",
+    "volumeLine": "Descuento por importe ({percent} %)",
+    "youSave": "Ahorras {amount}",
+    "priceBefore": "Precio antes del descuento"
   },
   "ChampionsModal": {
     "aria": "Campeones y roles",
@@ -420,5 +431,10 @@
     "boosterDescription": "Juegos, valoraciones y opiniones de {name} en pedidos reales de LegendsBoost.",
     "termsTitle": "Términos del servicio — LegendsBoost",
     "privacyTitle": "Política de privacidad — LegendsBoost"
+  },
+  "CustomerProfile": {
+    "emailsTitle": "Correos de seguimiento del pedido",
+    "emailsText": "Recibe un correo cuando tu booster empiece, publique avances o complete tu pedido.",
+    "emailsError": "No se pudo guardar. Inténtalo de nuevo."
   }
 }

@@ -37,3 +37,11 @@ vi.mock("next-intl", async (importOriginal) => {
     useTranslations: (namespace?: string) => createTranslator({ locale: "en", messages, namespace: namespace as never }),
   };
 });
+
+// "Spend more, save more" (2026-12-02) is off by default in tests so exact
+// totals elsewhere stay simple; __tests__/payments/volume-discount.test.ts
+// tests it with explicit tiers.
+vi.mock("@/lib/pricing/volume-discount", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/pricing/volume-discount")>()),
+  DEFAULT_VOLUME_TIERS: [],
+}));

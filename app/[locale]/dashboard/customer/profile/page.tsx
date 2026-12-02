@@ -6,6 +6,7 @@ import { PersonalInformationForm } from "@/components/dashboard/profile/Personal
 import { AccountInformationCard } from "@/components/dashboard/profile/AccountInformationCard";
 import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { ChangePasswordCard } from "@/components/account/ChangePasswordCard";
+import { EmailPreferencesCard } from "@/components/dashboard/profile/EmailPreferencesCard";
 
 export default async function CustomerProfilePage() {
   const ctx = await getDashboardContext({ includeCustomerProfile: true });
@@ -77,6 +78,7 @@ export default async function CustomerProfilePage() {
         <p className="mt-1 text-sm text-zinc-400">Manage your personal information and account details.</p>
       </div>
       <PersonalInformationForm initial={initial} />
+      <EmailPreferencesCard initial={ctx.customerProfile?.orderUpdateEmails ?? true} />
       <AccountInformationCard
         role={initial.role}
         createdAt={initial.createdAt}

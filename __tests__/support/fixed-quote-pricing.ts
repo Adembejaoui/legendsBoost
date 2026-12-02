@@ -21,6 +21,7 @@ export function withFixedQuote(actual: typeof PricingService): typeof PricingSer
         coupon: null,
         cashback: null,
         cashbackEarn: 0,
+      volume: null,
         input: {
           gameSlug: request.gameSlug,
           serviceSlug: request.serviceSlug,

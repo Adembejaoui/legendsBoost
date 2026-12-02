@@ -78,7 +78,7 @@ export async function createOrderForCustomer(customerId: string, request: OrderR
   }
   // Never charge a different price than the one shown: a code that no
   // longer applies (expired, used up...) stops the order with the reason.
-  if (server.coupon && !server.coupon.applied) {
+  if (server.coupon && !server.coupon.applied && !server.coupon.superseded) {
     throw new OrderCreationError(server.coupon.reason ?? "This discount code cannot be used.", 409);
   }
 
@@ -138,7 +138,12 @@ export async function createOrderForCustomer(customerId: string, request: OrderR
           commissionPolicyId: quote.commissionPolicyId,
           servicePriceId: quote.servicePriceId,
           servicePriceVersion: quote.servicePriceVersion,
-          breakdown: { lines: quote.lines, ...(quote.fx ? { fx: quote.fx } : {}) } as unknown as Prisma.InputJsonValue,
+          breakdown: {
+            lines: quote.lines,
+            ...(quote.fx ? { fx: quote.fx } : {}),
+            // Which discount was applied: the order-size tier or the coupon.
+            ...(server.volume?.applied ? { volumeDiscount: { bps: server.volume.bps } } : {}),
+          } as unknown as Prisma.InputJsonValue,
           ...(server.coupon?.applied ? { couponId: server.coupon.couponId, couponCode: server.coupon.code } : {}),
         },
       });

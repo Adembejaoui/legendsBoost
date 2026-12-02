@@ -27,6 +27,7 @@ const HELP: Record<string, string> = {
   ticket_reply_alert_hours: "Hours a support ticket can wait for an admin reply before a reminder.",
   cashback_enabled: "Customers earn and spend cashback (existing balances are kept when off).",
   cashback_rate_bps: "Cashback earned on the amount paid when an order is completed (500 = 5%).",
+  volume_discount_tiers: "Automatic discount by order size: [{minAmount (USD cents), bps}]. Default 5% / 10% from $50 / 15% from $100. Never added to a coupon: the bigger one applies. [] = off.",
   cashback_max_order_bps: "The most of an order cashback can pay (5000 = 50%); also never more than the platform commission.",
   cashback_expiry_days: "Days before earned cashback expires.",
   fine_schedule: "Fine rules shown to boosters, with suggested amounts in cents.",

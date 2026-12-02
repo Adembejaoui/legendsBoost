@@ -8,7 +8,7 @@
  */
 import { getGameServiceOffer } from "@/lib/catalog/game-services";
 
-export type GameCountKind = "net-wins" | "wins" | "placements" | "arena-wins" | "normal-games" | "normal-wins";
+export type GameCountKind = "net-wins" | "wins" | "placements" | "arena-wins" | "normal-games" | "normal-wins" | "coaching-hours" | "levels";
 
 /** Texts per kind: workspace title, the number ordered, how the booster counts. */
 export const GAME_COUNT_TEXT: Record<GameCountKind, { progress: string; ordered: string; howToCount: string }> = {
@@ -35,6 +35,17 @@ export const GAME_COUNT_TEXT: Record<GameCountKind, { progress: string; ordered:
     ordered: "Normal wins ordered",
     howToCount: "Count the normal games won so far. Lost games do not count.",
   },
+  // 2026-12-02: Coaching (hours given) and LoL Level Boost (levels gained).
+  "coaching-hours": {
+    progress: "Coaching progress",
+    ordered: "Coaching hours ordered",
+    howToCount: "Count the full hours of coaching given so far.",
+  },
+  levels: {
+    progress: "Level progress",
+    ordered: "Levels ordered",
+    howToCount: "Count the account levels gained so far since the start of the order.",
+  },
 };
 
 /** Shown with Arena orders (customer, booster, admin). */
@@ -52,18 +63,27 @@ export interface GameCount {
   caption: string;
 }
 
-const COUNT_FIELDS: Record<string, "wins" | "placements" | "arena-wins" | "normal"> = {
+const COUNT_FIELDS: Record<string, "wins" | "placements" | "arena-wins" | "normal" | "hours"> = {
   wins: "wins",
   placementsRemaining: "placements",
   arenaWins: "arena-wins",
   // Normal Games Boost: games or wins, from the countType field.
   matches: "normal",
+  hours: "hours",
 };
 
 /** The game count of an order, or null when it is not counted in games. */
 export function orderGameCount(gameSlug: string, serviceSlug: string, configuration: unknown): GameCount | null {
   const offer = getGameServiceOffer(gameSlug, serviceSlug);
   if (!offer) return null;
+  const config = (configuration && typeof configuration === "object" ? configuration : {}) as Record<string, unknown>;
+  // LoL Level Boost: levels gained = desired - current.
+  if (gameSlug === "league-of-legends" && serviceSlug === "level-boost") {
+    const from = Number(config.currentAccountLevel);
+    const to = Number(config.targetAccountLevel);
+    if (!Number.isInteger(from) || !Number.isInteger(to) || to <= from) return null;
+    return { kind: "levels", fieldKey: "targetAccountLevel", total: to - from, unit: "levels", caption: GAME_COUNT_TEXT.levels.ordered };
+  }
   const field = offer.fields.find((f) => f.type === "number" && f.key in COUNT_FIELDS);
   if (!field) return null;
   const cfg = (configuration && typeof configuration === "object" ? configuration : {}) as Record<string, unknown>;
@@ -79,6 +99,9 @@ export function orderGameCount(gameSlug: string, serviceSlug: string, configurat
     return cfg.countType === "wins"
       ? { kind: "normal-wins", fieldKey: field.key, total, unit: "normal wins", caption: GAME_COUNT_TEXT["normal-wins"].ordered }
       : { kind: "normal-games", fieldKey: field.key, total, unit: "normal games", caption: GAME_COUNT_TEXT["normal-games"].ordered };
+  }
+  if (COUNT_FIELDS[field.key] === "hours") {
+    return { kind: "coaching-hours", fieldKey: field.key, total, unit: "coaching hours", caption: GAME_COUNT_TEXT["coaching-hours"].ordered };
   }
   if (COUNT_FIELDS[field.key] === "arena-wins") {
     return { kind: "arena-wins", fieldKey: field.key, total, unit: "Arena wins", caption: GAME_COUNT_TEXT["arena-wins"].ordered };
@@ -112,6 +135,15 @@ export function serviceRoute(
     return {
       start: from ? { caption: "Current mastery", value: from } : null,
       count: to ? { caption: "Desired mastery", value: to } : null,
+    };
+  }
+  if (serviceSlug === "level-boost") {
+    const level = (v: unknown) => (typeof v === "number" ? `Level ${v}` : null);
+    const from = level(config.currentAccountLevel);
+    const to = level(config.targetAccountLevel);
+    return {
+      start: from ? { caption: "Current level", value: from } : null,
+      count: to ? { caption: "Desired level", value: to } : null,
     };
   }
   if (serviceSlug === "normal-matches") {

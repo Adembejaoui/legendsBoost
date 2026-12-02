@@ -12,7 +12,7 @@ import { RIOT_PLATFORMS } from "@/lib/services/games/league-of-legends/routing";
 import { getConfig } from "@/lib/config";
 import { getFineSchedule, STRIKE_LABEL, strikeSummary } from "@/lib/boosters/discipline";
 import { formatMoney } from "@/lib/money";
-import { FineDecision, IssueFineForm, LiftClaimBlock, RemoveStrike } from "@/components/discipline/DisciplineControls";
+import { CoachToggle, FineDecision, IssueFineForm, LiftClaimBlock, RemoveStrike } from "@/components/discipline/DisciplineControls";
 import {
   BoosterStatusActions,
   KycControls,
@@ -173,6 +173,16 @@ export default async function AdminBoosterPage({ params }: { params: Promise<{ u
       <section className={card}>
         <h2 className="font-semibold">Identity verification (mock)</h2>
         <KycControls userId={user.id} status={p.kycStatus} />
+      </section>
+
+      <section className={`${card} flex flex-wrap items-center justify-between gap-3`}>
+        <div>
+          <h2 className="font-semibold">Coach</h2>
+          <p className="text-sm text-zinc-400">
+            {p.isCoach ? "Can take coaching orders (LoL, VALORANT, TFT)." : "Cannot take coaching orders. Make them a coach to show coaching orders in their Available Orders."}
+          </p>
+        </div>
+        <CoachToggle userId={user.id} isCoach={p.isCoach} />
       </section>
 
       {p.claimBlockedAt ? (

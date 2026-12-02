@@ -71,6 +71,14 @@ export interface BoosterForPool {
   permissions: PermissionLike[];
   /** Set after repeated automatic releases (lib/boosters/stall.ts). */
   claimBlockedAt?: Date | null;
+  /** Coaching orders are only for boosters an admin marked as coach (2026-12-02). */
+  isCoach?: boolean;
+}
+
+export const COACH_ONLY_MESSAGE = "Only boosters marked as coach can take coaching orders.";
+/** Coaching needs a coach; every other service is open to any eligible booster. */
+export function coachProblem(booster: Pick<BoosterForPool, "isCoach">, serviceSlug: string): boolean {
+  return serviceSlug === "coaching" && !booster.isCoach;
 }
 
 export async function loadBoosterForPool(boosterId: string, db: Db = prisma): Promise<BoosterForPool> {
@@ -92,6 +100,7 @@ export async function loadBoosterForPool(boosterId: string, db: Db = prisma): Pr
     activeCount,
     permissions: (p.permissions ?? []) as PermissionLike[],
     claimBlockedAt: p.claimBlockedAt ?? null,
+    isCoach: p.isCoach ?? false,
   };
 }
 
@@ -216,6 +225,7 @@ export async function getPoolForBooster(boosterId: string, filters: { gameSlug?:
 
   const visible = rows.filter(
     (o) =>
+      !coachProblem(booster, o.serviceSlug) &&
       eligibilityProblem(booster.permissions, { gameSlug: o.gameSlug, serviceSlug: o.serviceSlug, configuration: o.configuration, region: o.riotAccount?.platform }) === null
   );
   const cfg = await pricingConfig();
@@ -282,6 +292,7 @@ async function loadOrderForBooster(db: Db, orderId: string, booster: BoosterForP
     region: order.riotAccount?.platform,
   });
   if (problem) throw new PoolError(ELIGIBILITY_MESSAGE[problem], 403, problem);
+  if (coachProblem(booster, order.serviceSlug)) throw new PoolError(COACH_ONLY_MESSAGE, 403, "NOT_COACH");
   if (preferredActive(order, now) && order.preferredBoosterId !== booster.id) {
     throw new PoolError("This order is reserved for another booster for a few minutes.", 404, "NOT_FOUND");
   }

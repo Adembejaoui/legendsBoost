@@ -11,6 +11,8 @@ import { InlineSelectField, SelectField, ToggleSelectField } from '@/components/
 import { NumberField } from '@/components/service-configurator/NumberField'
 import { CheckoutPanel } from '@/components/checkout/CheckoutPanel'
 import { ServiceFaq } from '@/components/service-configurator/ServiceFaq'
+import { ServiceReviews } from '@/components/service-configurator/ServiceReviews'
+import type { ServiceReviews as ServiceReviewsData } from '@/lib/reviews/service'
 import { faqFor } from '@/lib/content/faqAC'
 import { ChampionPicker } from '@/components/configurator/ChampionPicker'
 import { MultiSelectField } from '@/components/configurator/SelectField'
@@ -33,9 +35,11 @@ interface ServiceConfiguratorNewProps {
   template: any
   rankSystems: RankSystem[]
   champions: Champion[]
+  /** Customer reviews shown under the form (2026-12-02); null = none yet. */
+  reviews?: ServiceReviewsData | null
 }
 
-export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions }: ServiceConfiguratorNewProps) {
+export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null }: ServiceConfiguratorNewProps) {
   const t = useTranslations('Service')
   const ct = useCatalogText()
   const [values, setValues] = useState<Record<string, unknown>>(() => {
@@ -285,7 +289,12 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
           {rankError ? <p className="text-xs text-rose-400">{rankError}</p> : null}
         </div>
       }
-      footer={<ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />}
+      footer={
+        <>
+          <ServiceReviews data={reviews} />
+          <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
+        </>
+      }
       right={
         <CheckoutPanel
           game={{ slug: game.slug, name: game.name, accent: game.accent }}

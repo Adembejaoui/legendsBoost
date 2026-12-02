@@ -50,7 +50,7 @@ const lol = (cur: [string, string], tgt: [string, string], lp: Record<string, st
 describe("market default prices", () => {
   it("are valid against the catalog for every priced service", () => {
     const inputs = allMarketPriceInputs();
-    expect(inputs.length).toBe(13);
+    expect(inputs.length).toBe(17);
     for (const i of inputs) expect(validateServicePriceAgainstCatalog(i)).toEqual([]);
   });
 
@@ -75,25 +75,28 @@ describe("market default prices", () => {
 describe("rank boost pricing", () => {
   it("costs more for longer and higher boosts", () => {
     const silverOne = quote("league-of-legends", "rank-boost", lol(["silver", "iv"], ["silver", "iii"]));
-    expect(silverOne.totalAmount).toBe(758);
+    expect(silverOne.totalAmount).toBe(682);
     const silverToGold = quote("league-of-legends", "rank-boost", lol(["silver", "iv"], ["gold", "iv"]));
-    expect(silverToGold.totalAmount).toBe(4 * 758);
+    // 3 divisions inside Silver + the step into Gold.
+    expect(silverToGold.totalAmount).toBe(3 * 682 + 984);
+    const tierUp = quote("league-of-legends", "rank-boost", lol(["silver", "i"], ["gold", "iv"]));
+    expect(tierUp.totalAmount).toBe(984);
     const diamond = quote("league-of-legends", "rank-boost", lol(["diamond", "iv"], ["diamond", "iii"]));
     expect(diamond.totalAmount).toBeGreaterThan(silverOne.totalAmount * 4);
   });
 
   it("current LP discounts the first division only", () => {
     const q = quote("league-of-legends", "rank-boost", lol(["silver", "iv"], ["silver", "ii"], { currentLp: "61-80" }));
-    // 2 x 7.58, minus 45% of the first step (3.41)
-    expect(q.lines.find((l) => l.code === "LP:CURRENT")?.amount).toBe(-341);
-    expect(q.totalAmount).toBe(1516 - 341);
+    // 2 x 6.82, minus 45% of the first step (3.07)
+    expect(q.lines.find((l) => l.code === "LP:CURRENT")?.amount).toBe(-307);
+    expect(q.totalAmount).toBe(1364 - 307);
   });
 
   it("low LP gain adds 30%, high LP gain removes 10%", () => {
     const low = quote("league-of-legends", "rank-boost", lol(["gold", "iv"], ["gold", "ii"], { lpGain: "low" }));
-    expect(low.totalAmount).toBe(2186 + 656);
+    expect(low.totalAmount).toBe(2068 + 620);
     const high = quote("league-of-legends", "rank-boost", lol(["gold", "iv"], ["gold", "ii"], { lpGain: "high" }));
-    expect(high.totalAmount).toBe(2186 - 219);
+    expect(high.totalAmount).toBe(2068 - 207);
   });
 
   it("extras and duo apply to the LP-adjusted price", () => {
@@ -101,7 +104,7 @@ describe("rank boost pricing", () => {
       selectedMode: "duo",
       selectedOptions: ["priority-completion"],
     });
-    const service = 1093 + 328;
+    const service = 1034 + 310;
     expect(q.totalAmount).toBe(service + Math.round(service * 0.5) + Math.round(service * 0.25));
     // Every extra of the mode is priced on the service amount (shown before it is switched on).
     expect(q.optionAmounts["voice-chat"]).toBe(Math.round(service * 0.2));
@@ -135,7 +138,7 @@ describe("per-unit services", () => {
     expect(quote("league-of-legends", "normal-matches", { matches: 5, countType: "wins" }).totalAmount).toBe(5 * 272 + 680);
   });
   it("placements are priced per match", () => {
-    expect(quote("league-of-legends", "placement-boost", { placementsRemaining: 5, currentRank: { tierId: "gold", divisionId: "iv" } }).totalAmount).toBe(5 * 210);
+    expect(quote("league-of-legends", "placement-boost", { placementsRemaining: 5, currentRank: { tierId: "gold", divisionId: "iv" } }).totalAmount).toBe(5 * 269);
   });
 });
 
@@ -156,5 +159,14 @@ describe("per-rank unit prices (2026-11-25)", () => {
     expect(validateServicePriceAgainstCatalog({ ...normal, stepAmounts: { gold: 100 } })).toContain("This service has no per-rank or per-level unit prices.");
     const mastery = buildMarketPriceInput("league-of-legends", "champion-mastery")!;
     expect(validateServicePriceAgainstCatalog({ ...mastery, stepAmounts: { "10": 100 } })).toContain("Unknown unit step: 10");
+  });
+});
+
+describe("coaching and level boost (2026-12-02)", () => {
+  it("coaching is $15 an hour, level boost $0.75 a level", () => {
+    expect(quote("league-of-legends", "coaching", { hours: 3 }).totalAmount).toBe(4500);
+    expect(quote("teamfight-tactics", "coaching", { hours: 1, focus: ["economy"] }).totalAmount).toBe(1500);
+    expect(quote("league-of-legends", "level-boost", { server: "EUW1", currentAccountLevel: 1, targetAccountLevel: 30 }).totalAmount).toBe(29 * 75);
+    expect(() => quote("league-of-legends", "level-boost", { server: "EUW1", currentAccountLevel: 30, targetAccountLevel: 10 })).toThrow(/above/);
   });
 });

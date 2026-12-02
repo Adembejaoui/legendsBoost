@@ -19,6 +19,8 @@ export const games: GameDefinition[] = [
       'arena-boost',
       'normal-matches',
       'champion-mastery',
+      'level-boost',
+      'coaching',
     ],
     availabilityLabel: 'Eligibility under review',
   },
@@ -33,7 +35,7 @@ export const games: GameDefinition[] = [
     image: '/images/games/valorant.webp',
     accent: '#f59e0b',
     rankSystemIds: ['valorant-competitive'],
-    serviceSlugs: ['rank-boost', 'win-boost', 'placement-boost', 'unrated-matches'],
+    serviceSlugs: ['rank-boost', 'win-boost', 'placement-boost', 'unrated-matches', 'coaching'],
     availabilityLabel: 'Eligibility under review',
   },
   {
@@ -47,7 +49,7 @@ export const games: GameDefinition[] = [
     image: '/images/games/tft.webp',
     accent: '#22d3ee',
     rankSystemIds: ['tft-ranked', 'tft-double-up'],
-    serviceSlugs: ['rank-boost', 'win-boost', 'placement-boost', 'double-up-boost'],
+    serviceSlugs: ['rank-boost', 'win-boost', 'placement-boost', 'double-up-boost', 'coaching'],
     availabilityLabel: 'Eligibility under review',
   },
 ]

@@ -127,3 +127,47 @@ export async function publicReviews(boosterId: string, take = 20) {
     select: { id: true, rating: true, tags: true, text: true, reply: true, createdAt: true, order: { select: { gameSlug: true, serviceSlug: true } } },
   });
 }
+
+export interface ServiceReviews {
+  /** "service": reviews of this service; "game": of the whole game (fewer than 3 for the service). */
+  scope: "service" | "game";
+  count: number;
+  average: number;
+  latest: { id: string; rating: number; text: string | null; tags: string[]; createdAt: string; serviceSlug: string }[];
+}
+
+/**
+ * Service page (2026-12-02): average rating and the latest visible reviews
+ * of this service, or of the whole game while the service has fewer than 3.
+ * Null when there are none. Reviews with text come first.
+ */
+export async function serviceReviews(gameSlug: string, serviceSlug: string, take = 6): Promise<ServiceReviews | null> {
+  const load = (where: { gameSlug: string; serviceSlug?: string }) =>
+    prisma.orderReview.findMany({
+      where: { hiddenAt: null, order: where },
+      orderBy: { createdAt: "desc" },
+      take: 200,
+      select: { id: true, rating: true, text: true, tags: true, createdAt: true, order: { select: { serviceSlug: true } } },
+    });
+  let scope: ServiceReviews["scope"] = "service";
+  let rows = await load({ gameSlug, serviceSlug });
+  if (rows.length < 3) {
+    scope = "game";
+    rows = await load({ gameSlug });
+  }
+  if (rows.length === 0) return null;
+  const withText = [...rows.filter((r) => r.text), ...rows.filter((r) => !r.text)];
+  return {
+    scope,
+    count: rows.length,
+    average: Math.round((rows.reduce((a, r) => a + r.rating, 0) / rows.length) * 10) / 10,
+    latest: withText.slice(0, take).map((r) => ({
+      id: r.id,
+      rating: r.rating,
+      text: r.text,
+      tags: r.tags,
+      createdAt: r.createdAt.toISOString(),
+      serviceSlug: r.order.serviceSlug,
+    })),
+  };
+}

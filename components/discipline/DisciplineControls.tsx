@@ -198,3 +198,21 @@ export function LiftClaimBlock({ userId }: { userId: string }) {
     </span>
   );
 }
+
+/** Admin: coaching orders on/off for this booster (2026-12-02). */
+export function CoachToggle({ userId, isCoach }: { userId: string; isCoach: boolean }) {
+  const { busy, error, run } = useAction();
+  return (
+    <span className="inline-flex items-center gap-2">
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => void run(() => send(`/api/admin/boosters/${userId}/coach`, "PUT", { isCoach: !isCoach }))}
+        className={`${btn} ${isCoach ? "bg-white/10 text-white hover:bg-white/15" : "bg-violet-500 text-white hover:bg-violet-400"}`}
+      >
+        {isCoach ? "Remove coach" : "Make coach"}
+      </button>
+      {error ? <span className="text-xs text-rose-400">{error}</span> : null}
+    </span>
+  );
+}

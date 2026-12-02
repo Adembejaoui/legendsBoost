@@ -148,6 +148,12 @@ export function ServicePriceForm({ service }: { service: PriceFormService }) {
               <label key={t.id} className="text-xs text-zinc-400">{t.name}<input className={input} value={steps[t.id] ?? ""} placeholder="unpriced" onChange={(e) => setSteps({ ...steps, [t.id]: e.target.value })} /></label>
             ))}
           </div>
+          <p className="mb-1 mt-3 text-xs text-zinc-400">Step into the next tier, e.g. Silver I to Gold IV (empty = the tier price above)</p>
+          <div className="grid gap-2 md:grid-cols-4">
+            {service.rankTiers.slice(0, -1).map((t) => (
+              <label key={`${t.id}:up`} className="text-xs text-zinc-400">{t.name} → next<input className={input} value={steps[`${t.id}:up`] ?? ""} placeholder="tier price" onChange={(e) => setSteps({ ...steps, [`${t.id}:up`]: e.target.value })} /></label>
+            ))}
+          </div>
         </div>
       ) : null}
       {service.modes.length ? <div className="space-y-1"><p className="text-xs text-zinc-400">Modes (empty = not purchasable)</p>{service.modes.map((m) => adjRow(m.id, m.label, modes, setModes))}</div> : null}

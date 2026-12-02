@@ -175,7 +175,13 @@
     "searchChampion": "Search a champion…",
     "searchChampionAria": "Search a champion",
     "clearSearch": "Clear search",
-    "noChampion": "No champion matches “{query}”."
+    "noChampion": "No champion matches “{query}”.",
+    "reviewsTitle": "What customers say",
+    "reviewsScopeService": "Reviews of this service",
+    "reviewsScopeGame": "Reviews of our services for this game",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+    "reviewsAverage": "Average rating {average} out of 5",
+    "reviewsVerified": "Verified order"
   },
   "Checkout": {
     "priceError": "The price could not be calculated.",
@@ -245,7 +251,12 @@
     "cashbackUse": "Use my cashback",
     "cashbackAvailable": "{amount} available",
     "cashbackLine": "Cashback",
-    "cashbackEarn": "You earn {amount} cashback when this order is completed."
+    "cashbackEarn": "You earn {amount} cashback when this order is completed.",
+    "volumeNext": "Add {amount} more to get {percent}% off",
+    "volumeTop": "Best discount unlocked: {percent}% off",
+    "volumeLine": "Order-size discount ({percent}%)",
+    "youSave": "You save {amount}",
+    "priceBefore": "Price before discount"
   },
   "ChampionsModal": {
     "aria": "Champions and roles",
@@ -420,5 +431,10 @@
     "boosterDescription": "{name}'s games, ratings and reviews from real LegendsBoost orders.",
     "termsTitle": "Terms of Service — LegendsBoost",
     "privacyTitle": "Privacy Policy — LegendsBoost"
+  },
+  "CustomerProfile": {
+    "emailsTitle": "Order update emails",
+    "emailsText": "Get an email when your booster starts, posts progress or completes your order.",
+    "emailsError": "Could not save. Please try again."
   }
 }

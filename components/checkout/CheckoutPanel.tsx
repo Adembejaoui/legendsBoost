@@ -56,7 +56,10 @@ type ServerQuote = {
   lines?: QuoteLine[]
   estimate?: { hours: number; label: string } | null
   discountAmount?: number
+  subtotalAmount?: number
   coupon?: { code: string; applied: boolean; reason?: string } | null
+  /** "Spend more, save more" (2026-12-02): size tier, whether applied, next tier. */
+  volume?: { bps: number; amount: number; applied: boolean; next: { bps: number; minAmount: number; remaining: number } | null } | null
   /** Cashback (2026-11-24): part paid with it, the customer's balance, what this order earns. */
   cashbackAmount?: number
   cashback?: { available: number; applied: number } | null
@@ -632,6 +635,29 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
               <span className="text-emerald-300">-{formatMoney(quote.cashbackAmount, quote.currency)}</span>
             </div>
           ) : null}
+          {quote?.volume && (quote.volume.next || quote.volume.bps > 0) ? (
+            <div className="mb-2 rounded-lg border border-orange-400/20 bg-orange-400/[0.06] px-3 py-2">
+              <p className="text-xs font-medium text-orange-200">
+                {quote.volume.next
+                  ? t('volumeNext', { amount: formatMoney(quote.volume.next.remaining, quote.currency), percent: quote.volume.next.bps / 100 })
+                  : t('volumeTop', { percent: quote.volume.bps / 100 })}
+              </p>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden>
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-300 transition-[width] duration-500"
+                  style={{
+                    width: `${quote.volume.next ? Math.min(100, Math.max(4, Math.round((((quote.subtotalAmount ?? 0)) / quote.volume.next.minAmount) * 100))) : 100}%`,
+                  }}
+                />
+              </div>
+            </div>
+          ) : null}
+          {quote?.discountAmount && quote.volume?.applied ? (
+            <div className="mb-1 flex justify-between text-xs">
+              <span className="text-emerald-300">{t('volumeLine', { percent: quote.volume.bps / 100 })}</span>
+              <span className="text-emerald-300">-{formatMoney(quote.discountAmount, quote.currency)}</span>
+            </div>
+          ) : null}
           {quote?.discountAmount && quote.coupon?.applied ? (
             <div className="mb-1 flex justify-between text-xs">
               <span className="text-emerald-300">{t('discount', { code: quote.coupon.code })}</span>
@@ -639,10 +665,16 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
             </div>
           ) : null}
           <p className="text-[11px] text-zinc-500">{t('totalPrice')}</p>
-          <p className="flex items-center gap-2 text-3xl font-black tracking-tight text-white">
-            {quoteLoading ? <Loader2 className="size-5 animate-spin text-zinc-400" aria-label={t('calculatingAria')} /> : null}
+          <p className="flex flex-wrap items-baseline gap-x-2 text-3xl font-black tracking-tight text-white">
+            {quoteLoading ? <Loader2 className="size-5 animate-spin self-center text-zinc-400" aria-label={t('calculatingAria')} /> : null}
+            {quote && quote.subtotalAmount && quote.subtotalAmount > quote.totalAmount ? (
+              <s className="text-base font-semibold text-zinc-500" aria-label={t('priceBefore')}>{formatMoney(quote.subtotalAmount, quote.currency)}</s>
+            ) : null}
             {quote ? formatMoney(quote.totalAmount, quote.currency) : '—'}
           </p>
+          {quote && quote.subtotalAmount && quote.subtotalAmount > quote.totalAmount ? (
+            <p className="mt-0.5 text-xs font-semibold text-emerald-300">{t('youSave', { amount: formatMoney(quote.subtotalAmount - quote.totalAmount, quote.currency) })}</p>
+          ) : null}
           {quote?.cashbackEarn ? (
             <p className="mt-0.5 text-[11px] text-emerald-300/80">{t('cashbackEarn', { amount: formatMoney(quote.cashbackEarn, quote.currency) })}</p>
           ) : null}

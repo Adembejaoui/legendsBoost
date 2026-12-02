@@ -175,7 +175,13 @@
     "searchChampion": "ابحث عن بطل…",
     "searchChampionAria": "ابحث عن بطل",
     "clearSearch": "مسح البحث",
-    "noChampion": "لا يوجد بطل يطابق «{query}»."
+    "noChampion": "لا يوجد بطل يطابق «{query}».",
+    "reviewsTitle": "ماذا يقول عملاؤنا",
+    "reviewsScopeService": "تقييمات هذه الخدمة",
+    "reviewsScopeGame": "تقييمات خدماتنا لهذه اللعبة",
+    "reviewsCount": "{count, plural, one {تقييم واحد} other {# تقييمات}}",
+    "reviewsAverage": "متوسط التقييم {average} من 5",
+    "reviewsVerified": "طلب موثّق"
   },
   "Checkout": {
     "priceError": "تعذّر حساب السعر.",
@@ -245,7 +251,12 @@
     "cashbackUse": "استخدم رصيد الاسترداد",
     "cashbackAvailable": "{amount} متاح",
     "cashbackLine": "استرداد نقدي",
-    "cashbackEarn": "تحصل على {amount} استردادًا نقديًا عند اكتمال هذا الطلب."
+    "cashbackEarn": "تحصل على {amount} استردادًا نقديًا عند اكتمال هذا الطلب.",
+    "volumeNext": "أضف {amount} للحصول على خصم {percent}%",
+    "volumeTop": "تم فتح أفضل خصم: {percent}%",
+    "volumeLine": "خصم حسب قيمة الطلب ({percent}%)",
+    "youSave": "توفر {amount}",
+    "priceBefore": "السعر قبل الخصم"
   },
   "ChampionsModal": {
     "aria": "الأبطال والأدوار",
@@ -420,5 +431,10 @@
     "boosterDescription": "ألعاب {name} وتقييماته ومراجعاته من طلبات حقيقية في LegendsBoost.",
     "termsTitle": "شروط الخدمة — LegendsBoost",
     "privacyTitle": "سياسة الخصوصية — LegendsBoost"
+  },
+  "CustomerProfile": {
+    "emailsTitle": "رسائل تحديث الطلب",
+    "emailsText": "استلم بريدًا عندما يبدأ البوستر أو ينشر تقدمًا أو يكمل طلبك.",
+    "emailsError": "تعذّر الحفظ. حاول مرة أخرى."
   }
 }

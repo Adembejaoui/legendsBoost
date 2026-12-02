@@ -62,7 +62,16 @@ const OWNER_PRICE: Record<string, (c: Record<string, any>) => number> = {
   "teamfight-tactics:placement-boost": () => 800,
   "teamfight-tactics:double-up-boost": () => 1000,
 };
-const UNPRICED = ["league-of-legends:arena-boost", "league-of-legends:normal-matches", "valorant:unrated-matches"];
+// 2026-12-02: Level Boost and Coaching came after the temporary prices (priced by market-prices.ts).
+const UNPRICED = [
+  "league-of-legends:arena-boost",
+  "league-of-legends:normal-matches",
+  "valorant:unrated-matches",
+  "league-of-legends:level-boost",
+  "league-of-legends:coaching",
+  "valorant:coaching",
+  "teamfight-tactics:coaching",
+];
 const POLICY = { id: "policy", platformFeeBps: 4500, boosterShareBps: 5500 };
 
 const keyOf = (o: { gameSlug: string; serviceSlug: string }) => `${o.gameSlug}:${o.serviceSlug}`;
@@ -140,8 +149,8 @@ const asConfig = (input: ReturnType<typeof buildTemporaryPriceInput>, id = "p"):
 });
 
 describe("temporary prices: definition", () => {
-  it("covers the catalog: 11 priced services, 3 deliberately unpriced", () => {
-    expect(gameServices).toHaveLength(14);
+  it("covers the catalog: 11 priced services, 7 without a temporary price", () => {
+    expect(gameServices).toHaveLength(18);
     expect(allTemporaryPriceInputs().map(keyOf).sort()).toEqual(Object.keys(OWNER_PRICE).sort());
     expect([...UNPRICED_SERVICES].sort()).toEqual([...UNPRICED].sort());
   });

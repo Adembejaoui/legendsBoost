@@ -134,6 +134,8 @@ model CustomerProfile {
   country           String?
   preferredLanguage String?
   timezone          String?
+  /// Emails when the booster starts, posts progress or completes (2026-12-02).
+  orderUpdateEmails Boolean  @default(true) @map("orderUpdateEmails")
   createdAt         DateTime @default(now()) @map("createdAt")
   updatedAt         DateTime @updatedAt @map("updatedAt")
   user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -172,6 +174,8 @@ model BoosterProfile {
   displayName        String?                   @unique @map("displayName")
   /// Set after repeated automatic releases: no new orders until an admin lifts it.
   claimBlockedAt     DateTime?                 @map("claimBlockedAt")
+  /// Can take coaching orders (set by an admin, 2026-12-02).
+  isCoach            Boolean                   @default(false) @map("isCoach")
   claimBlockedReason String?                   @map("claimBlockedReason")
   createdAt          DateTime                  @default(now()) @map("createdAt")
   updatedAt          DateTime                  @updatedAt @map("updatedAt")

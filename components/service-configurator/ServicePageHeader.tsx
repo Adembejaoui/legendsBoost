@@ -5,7 +5,7 @@ import type { GameServiceOffer } from '@/types/catalog'
 import type { ServiceTemplate } from '@/types/catalog'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { getServiceTemplate } from '@/lib/catalog/service-templates'
-import { Trophy, Target, FileText, Star, Gamepad2, Medal, ShieldCheck, User } from 'lucide-react'
+import { Trophy, Target, FileText, Star, Gamepad2, GraduationCap, Medal, ShieldCheck, TrendingUp, User } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 interface ServicePageHeaderProps {
@@ -21,6 +21,8 @@ const iconMap: Record<string, any> = {
   'arena-boost': Star,
   'normal-matches': Gamepad2,
   'champion-mastery': Medal,
+  'level-boost': TrendingUp,
+  coaching: GraduationCap,
   'unrated-matches': ShieldCheck,
   'double-up-boost': User,
 }
