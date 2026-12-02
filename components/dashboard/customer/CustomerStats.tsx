@@ -1,5 +1,6 @@
 import { Trophy, Gamepad2, Clock, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface StatCardProps {
   label: string;
@@ -33,23 +34,24 @@ export function CustomerStatCard({ label, value, icon: Icon, color, accent }: St
 }
 
 export function CustomerStats({ total, active, completed }: { total: number; active: number; completed: number }) {
+  const t = useTranslations("Customer");
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <CustomerStatCard
-        label="Total orders"
+        label={t("statTotal")}
         value={total}
         icon={Gamepad2}
         color="neutral"
       />
       <CustomerStatCard
-        label="Active orders"
+        label={t("statActive")}
         value={active}
         icon={Clock}
         color="active"
         accent
       />
       <CustomerStatCard
-        label="Completed orders"
+        label={t("statCompleted")}
         value={completed}
         icon={CheckCircle2}
         color="completed"

@@ -11,6 +11,7 @@ import { CustomerOrderCard } from "@/components/dashboard/customer/CustomerOrder
 import { CustomerOrderFilter } from "@/components/dashboard/customer/CustomerOrderFilter";
 import { CustomerEmptyState } from "@/components/dashboard/customer/CustomerEmptyState";
 import { CustomerProfileCard } from "@/components/dashboard/customer/CustomerProfileCard";
+import { getTranslations } from "next-intl/server";
 
 const LIMIT = 10;
 
@@ -142,22 +143,24 @@ export default async function CustomerDashboardPage({
   };
 
   const displayName = (user.name || user.email) ?? "";
+  const t = await getTranslations("Customer");
+  const ts = await getTranslations("OrderStatus");
 
   return (
     <div>
       <header className="mb-8 border-b border-white/10 pb-4">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">Welcome back, {displayName}</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">{t("welcome", { name: displayName })}</h1>
             <p className="mt-1 text-sm text-zinc-400">
-              Here is your order overview. Pick a game and service to place your first order, or check the status of an existing one.
+              {t("intro")}
             </p>
           </div>
           <Link
             href="/games"
             className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-400"
           >
-            Browse games
+            {t("browseGames")}
           </Link>
         </div>
       </header>
@@ -171,21 +174,21 @@ export default async function CustomerDashboardPage({
         <section className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-white">My orders</h2>
+              <h2 className="text-lg font-semibold text-white">{t("myOrders")}</h2>
               <p className="text-sm text-zinc-400">
                 {total === 0
-                  ? "No orders yet"
-                  : `Showing ${(requestedPage - 1) * LIMIT + 1}–${Math.min(requestedPage * LIMIT, total)} of ${total}`}
+                  ? t("noOrdersYet")
+                  : t("showing", { from: (requestedPage - 1) * LIMIT + 1, to: Math.min(requestedPage * LIMIT, total), total })}
               </p>
             </div>
 
               <div className="flex items-center gap-3">
                 <div className="flex gap-1">
                   {[
-                    { key: "active", label: "Active", count: counts.active },
-                    { key: "completed", label: "Completed", count: counts.completed },
-                    { key: "cancelled", label: "Cancelled", count: counts.cancelled },
-                    { key: "all", label: "All", count: counts.all },
+                    { key: "active", label: t("tabActive"), count: counts.active },
+                    { key: "completed", label: t("tabCompleted"), count: counts.completed },
+                    { key: "cancelled", label: t("tabCancelled"), count: counts.cancelled },
+                    { key: "all", label: t("tabAll"), count: counts.all },
                   ].map((item) => {
                     const isActive = tab === item.key;
                     const href = buildHref(item.key, undefined, 1);
@@ -211,9 +214,9 @@ export default async function CustomerDashboardPage({
                 </div>
                 <CustomerOrderFilter
                   options={[
-                    { label: "All statuses", value: "" },
+                    { label: t("allStatuses"), value: "" },
                     ...validStatuses.map((s) => ({
-                      label: s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+                      label: ts(s),
                       value: s,
                     })),
                   ]}
@@ -224,7 +227,7 @@ export default async function CustomerDashboardPage({
                     href={buildHref("active", undefined, 1)}
                     className="rounded-lg px-3 py-2.5 text-sm text-zinc-400 transition hover:bg-white/10 hover:text-white"
                   >
-                    Clear
+                    {t("clear")}
                   </Link>
                 )}
               </div>
@@ -263,23 +266,23 @@ export default async function CustomerDashboardPage({
                   href={buildHref(tab, statusFilter, requestedPage - 1)}
                   className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-zinc-200 transition hover:bg-white/10 hover:text-white"
                 >
-                  Previous
+                  {t("previous")}
                 </Link>
               ) : (
-                <span className="rounded-lg px-4 py-2 text-zinc-500">Previous</span>
+                <span className="rounded-lg px-4 py-2 text-zinc-500">{t("previous")}</span>
               )}
               <span className="text-zinc-400">
-                Page {requestedPage} of {totalPages}
+                {t("page", { page: requestedPage, pages: totalPages })}
               </span>
               {requestedPage < totalPages ? (
                 <Link
                   href={buildHref(tab, statusFilter, requestedPage + 1)}
                   className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-zinc-200 transition hover:bg-white/10 hover:text-white"
                 >
-                  Next
+                  {t("next")}
                 </Link>
               ) : (
-                <span className="rounded-lg px-4 py-2 text-zinc-500">Next</span>
+                <span className="rounded-lg px-4 py-2 text-zinc-500">{t("next")}</span>
               )}
             </nav>
           )}

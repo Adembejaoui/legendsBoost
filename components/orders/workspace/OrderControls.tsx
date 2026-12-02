@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { shrinkImage } from "./shrink-image";
+import { useTranslations } from "next-intl";
 
 const MAX_PROOFS = 3;
 
@@ -59,6 +60,7 @@ async function post(url: string, body?: unknown) {
  * re-authorised and re-validated server-side.
  */
 export function OrderControls({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
   const router = useRouter();
   const { toast } = useToast();
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -107,11 +109,11 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
       if (keepDialog !== true) setDialog(null);
     } catch (e) {
       const message =
-        e instanceof Error ? e.message : "Something went wrong. Try again.";
+        e instanceof Error ? e.message : t("tryAgain");
       if (dialog) setError(message);
       else
         toast({
-          title: "Action failed",
+          title: t("actionFailed"),
           description: message,
           type: "destructive",
         });
@@ -125,11 +127,8 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
       const r = await post(`/api/orders/${order.id}/pause`);
       toast({
         type: "warning",
-        title: "Order paused",
-        description:
-          r.changed === false
-            ? "The order was already paused."
-            : "Your booster has been told to stop playing.",
+        title: t("orderPaused"),
+        description: r.changed === false ? t("alreadyPaused") : t("pausedToast"),
       });
       router.refresh();
     });
@@ -139,11 +138,8 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
       const r = await post(`/api/orders/${order.id}/resume`);
       toast({
         type: "success",
-        title: "Order resumed",
-        description:
-          r.changed === false
-            ? "The order was already in progress."
-            : "Your booster can continue boosting.",
+        title: t("orderResumed"),
+        description: r.changed === false ? t("alreadyInProgress") : t("resumedToast"),
       });
       router.refresh();
     });
@@ -156,8 +152,8 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
         setLocalPokeAt(body.nextPokeAt);
         setNow(Date.now());
       }
-      if (!res.ok) throw new Error(body.error || "Could not poke your booster.");
-      toast({ type: "success", title: "Booster poked", description: "We emailed your booster to check the order chat." });
+      if (!res.ok) throw new Error(body.error || t("pokeFailed"));
+      toast({ type: "success", title: t("poked"), description: t("pokedText") });
     });
 
   const complete = () =>
@@ -237,7 +233,7 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
 
   if (viewer.role === "customer") {
     const ca = data.customerActions;
-    const noBooster = "Available once a booster is assigned";
+    const noBooster = t("availableOnceBooster");
     const outline = "border border-white/10 text-zinc-200 hover:bg-white/[0.06]";
     const canTip = data.feedback.canTip;
     const change = ca?.boosterChange;
@@ -249,13 +245,13 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
         className={cn(btn, outline)}
         onClick={() => open("tip")}
         disabled={!canTip || busy !== null}
-        title={canTip ? "Send a tip to your booster" : "You can tip once a booster is working on your order"}
+        title={canTip ? t("tipHint") : t("tipLater")}
       >
-        <Coins className="size-4" /> Tip
+        <Coins className="size-4" /> {t("tip")}
       </button>,
       paused && access.canResumeOrder ? (
         <button key="resume" type="button" className={cn(btn, primary)} onClick={() => void resume()} disabled={busy !== null}>
-          <Play className="size-4" /> {busy === "resume" ? "Resuming…" : "Resume order"}
+          <Play className="size-4" /> {busy === "resume" ? t("resuming") : t("resumeOrder")}
         </button>
       ) : (
         <button
@@ -264,9 +260,9 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
           className={cn(btn, "border border-amber-400/40 text-amber-200 hover:bg-amber-400/10")}
           onClick={() => open("pause")}
           disabled={!access.canPauseOrder || busy !== null}
-          title={access.canPauseOrder ? "Put the order on hold until you resume it" : "You can pause once your booster is playing"}
+          title={access.canPauseOrder ? t("pauseHint") : t("pauseLater")}
         >
-          <Pause className="size-4" /> Pause order
+          <Pause className="size-4" /> {t("pauseOrder")}
         </button>
       ),
       <button
@@ -277,15 +273,15 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
         disabled={!change?.canRequest || busy !== null}
         title={
           changeOpen
-            ? "Your request is being reviewed by our team"
+            ? t("changeReviewing")
             : !ca?.hasBooster
               ? noBooster
               : change?.latest?.status === "REJECTED" && change.latest.adminNote
-                ? `Last request declined: ${change.latest.adminNote}`
-                : "Ask our team for a different booster"
+                ? t("changeDeclined", { note: change.latest.adminNote })
+                : t("changeHint")
         }
       >
-        <UserRoundCog className="size-4" /> {changeOpen ? "Change requested" : "Change booster"}
+        <UserRoundCog className="size-4" /> {changeOpen ? t("changeRequested") : t("changeBooster")}
       </button>,
       <button
         key="poke"
@@ -293,9 +289,9 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
         className={cn(btn, outline)}
         onClick={() => void poke()}
         disabled={!ca?.hasBooster || !!pokedUntil || busy !== null}
-        title={!ca?.hasBooster ? noBooster : pokedUntil ? `You can poke again at ${timeOf(pokedUntil)}` : "Email your booster to check the order chat"}
+        title={!ca?.hasBooster ? noBooster : pokedUntil ? t("pokeAgainAt", { time: timeOf(pokedUntil) }) : t("pokeHint")}
       >
-        <BellRing className="size-4" /> {busy === "poke" ? "Poking…" : "Poke booster"}
+        <BellRing className="size-4" /> {busy === "poke" ? t("poking") : t("pokeBooster")}
       </button>,
     );
   }
@@ -360,7 +356,7 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
     <>
       <div
         role="group"
-        aria-label="Order actions"
+        aria-label={t("orderActions")}
         className="flex flex-wrap items-center gap-2"
       >
         {controls}
@@ -389,32 +385,28 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
       {access.canPauseOrder && (
         <ConfirmDialog
           open={dialog === "pause"}
-          title="Pause this order?"
-          confirmLabel="Pause order"
-          busyLabel="Pausing…"
+          title={t("pauseConfirmTitle")}
+          confirmLabel={t("pauseOrder")}
+          busyLabel={t("pausing")}
+          cancelLabel={t("cancel")}
           tone="amber"
           busy={busy === "pause"}
           error={error}
           onConfirm={() => void pause()}
           onClose={() => setDialog(null)}
         >
-          <p>
-            Your booster is notified immediately and must stop playing on your
-            account until you resume.
-          </p>
-          <p>
-            The order stays assigned to your booster. Nothing is refunded or
-            charged, and progress is kept.
-          </p>
+          <p>{t("pauseConfirm1")}</p>
+          <p>{t("pauseConfirm2")}</p>
         </ConfirmDialog>
       )}
 
       {data.feedback.canTip && (
         <ConfirmDialog
           open={dialog === "tip"}
-          title="Tip your booster"
-          confirmLabel={`Tip ${money(tip, order.currency ?? "EUR")}`}
-          busyLabel="Opening payment…"
+          title={t("tipTitle")}
+          confirmLabel={t("tipButton", { amount: money(tip, order.currency ?? "EUR") })}
+          busyLabel={t("openingPayment")}
+          cancelLabel={t("cancel")}
           busy={busy === "tip"}
           confirmDisabled={tip < 100}
           error={error}
@@ -427,7 +419,7 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
           }
           onClose={() => setDialog(null)}
         >
-          <p>The tip goes to your booster. You pay it securely with Stripe.</p>
+          <p>{t("tipText")}</p>
           <div className="flex flex-wrap items-center gap-2">
             {TIP_PRESETS.map((a) => (
               <button
@@ -441,12 +433,12 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
               </button>
             ))}
             <label className="flex items-center gap-2 text-xs text-zinc-400">
-              Other
+              {t("tipOther")}
               <input
                 type="number"
                 min={1}
                 step={1}
-                aria-label="Tip amount"
+                aria-label={t("tipOtherAmount")}
                 onChange={(e) => {
                   const v = Math.round(Number(e.target.value) * 100);
                   if (Number.isFinite(v) && v > 0) setTip(v);
@@ -461,27 +453,24 @@ export function OrderControls({ data }: { data: WorkspaceDTO }) {
       {data.customerActions?.boosterChange.canRequest && (
         <ConfirmDialog
           open={dialog === "booster-change"}
-          title="Ask for a different booster?"
-          confirmLabel="Send request"
-          busyLabel="Sending…"
-          cancelLabel="Keep my booster"
+          title={t("changeTitle")}
+          confirmLabel={t("sendRequest")}
+          busyLabel={t("sending")}
+          cancelLabel={t("keepBooster")}
           busy={busy === "booster-change"}
           error={error}
           onConfirm={() =>
             void run("booster-change", async () => {
               await post(`/api/orders/${order.id}/booster-change`, { reason: reason.trim() });
-              toast({ type: "success", title: "Request sent", description: "Our team will review it shortly." });
+              toast({ type: "success", title: t("requestSent"), description: t("requestSentText") });
               router.refresh();
             })
           }
           onClose={() => setDialog(null)}
         >
-          <p>
-            Our team reviews every request. Your current booster keeps the order until then. If it is approved, a new booster
-            takes over and your progress is kept.
-          </p>
+          <p>{t("changeText")}</p>
           <label className="block">
-            <span className="mb-1 block text-xs text-zinc-400">Why do you want a different booster? (optional)</span>
+            <span className="mb-1 block text-xs text-zinc-400">{t("changeReason")}</span>
             <textarea
               value={reason}
               onChange={(e) => setReason(e.target.value)}

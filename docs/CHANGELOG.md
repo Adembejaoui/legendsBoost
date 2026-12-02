@@ -2,6 +2,13 @@
 
 Build-plan work log (see `docs/BUILD_PLAN_PHASES.md`). Newest first.
 
+## 2026-12-02 · Customer screens translated (FR, DE, ES, AR)
+
+- Customer dashboard, order cards, cashback, profile, account cards, support tickets, notifications, the order page (info, progress, review and tip, completion, account login, buttons and dialogs) and the chat now follow the site language. Namespaces: `Customer`, `OrderStatus`, `CustomerProfile`, `Account`, `Support`, `Notifications`, `Workspace`, `Chat`.
+- Booster and admin screens stay in English (decision 2026-12-02); shared order components show booster/admin-only lines in English.
+- Not translated: texts stored or built on the server (notification messages, emails, order status descriptions, error messages from the API).
+- Landing cards were all numbered "00"; now 01-03.
+
 ## 2026-12-02 · Upgrades: discounts, reviews, emails, coaching, level boost
 
 - **Landing cards:** real service lists instead of "under review" copy; label "Available".

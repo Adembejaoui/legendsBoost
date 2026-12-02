@@ -7,6 +7,7 @@ import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { Panel } from "./Panel";
+import { useLocale, useTranslations } from "next-intl";
 
 const btn = "rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50";
 const input = "w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-[var(--g-accent)]/60";
@@ -28,15 +29,16 @@ async function post(url: string, body: unknown) {
 }
 
 function Stars({ value, onChange, size = "size-5" }: { value: number; onChange?: (v: number) => void; size?: string }) {
+  const t = useTranslations("Workspace");
   return (
-    <div className="flex gap-0.5" role={onChange ? "radiogroup" : undefined} aria-label="Rating">
+    <div className="flex gap-0.5" role={onChange ? "radiogroup" : undefined} aria-label={t("rating")}>
       {[1, 2, 3, 4, 5].map((n) => (
         <button
           key={n}
           type="button"
           disabled={!onChange}
           onClick={() => onChange?.(n)}
-          aria-label={`${n} star${n > 1 ? "s" : ""}`}
+          aria-label={t("stars", { n })}
           className={cn("disabled:cursor-default", n <= value ? "text-[var(--g-accent)]" : "text-zinc-600")}
         >
           <Star className={size} fill={n <= value ? "currentColor" : "none"} />
@@ -48,6 +50,7 @@ function Stars({ value, onChange, size = "size-5" }: { value: number; onChange?:
 
 /** Customer: rate the boost (stars, tags, optional text). */
 export function ReviewForm({ data, large = false, onDone }: { data: WorkspaceDTO; large?: boolean; onDone?: () => void }) {
+  const t = useTranslations("Workspace");
   const f = data.feedback;
   const router = useRouter();
   const { toast } = useToast();
@@ -62,11 +65,11 @@ export function ReviewForm({ data, large = false, onDone }: { data: WorkspaceDTO
     setError(null);
     try {
       await post(`/api/orders/${data.order.id}/review`, { rating, tags, ...(text.trim() ? { text: text.trim() } : {}) });
-      toast({ type: "success", title: "Thanks for your review" });
+      toast({ type: "success", title: t("reviewThanks") });
       onDone?.();
       router.refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      setError(e instanceof Error ? e.message : t("somethingWrong"));
     } finally {
       setBusy(false);
     }
@@ -74,7 +77,7 @@ export function ReviewForm({ data, large = false, onDone }: { data: WorkspaceDTO
 
   return (
     <div className="space-y-2">
-      <p className="text-zinc-300">How was your boost?</p>
+      <p className="text-zinc-300">{t("reviewQuestion")}</p>
       <Stars value={rating} onChange={setRating} size={large ? "size-7" : "size-5"} />
       <div className="flex flex-wrap gap-1">
         {f.tags.map((t) => (
@@ -88,9 +91,9 @@ export function ReviewForm({ data, large = false, onDone }: { data: WorkspaceDTO
           </button>
         ))}
       </div>
-      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={1000} placeholder="Tell other players about your booster (optional, public)" className={input} />
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={1000} placeholder={t("reviewPlaceholder")} className={input} />
       <button type="button" disabled={busy || rating === 0} onClick={() => void send()} className={`${btn} bg-[var(--g-accent)] text-[#0A0E14]`}>
-        {busy ? "Sending…" : "Send review"}
+        {busy ? t("sending") : t("sendReview")}
       </button>
       {error ? <p role="alert" className="text-xs text-rose-400">{error}</p> : null}
     </div>
@@ -99,6 +102,7 @@ export function ReviewForm({ data, large = false, onDone }: { data: WorkspaceDTO
 
 /** Customer: tip the booster (Stripe Checkout). */
 export function TipForm({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
   const currency = data.order.currency ?? "EUR";
   const [tip, setTip] = useState<number>(TIP_PRESETS[1]);
   const [busy, setBusy] = useState(false);
@@ -111,14 +115,14 @@ export function TipForm({ data }: { data: WorkspaceDTO }) {
       const r = await post(`/api/orders/${data.order.id}/tip`, { amount: tip });
       window.location.assign(String(r.url));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      setError(e instanceof Error ? e.message : t("somethingWrong"));
       setBusy(false);
     }
   }
 
   return (
     <div className="space-y-2">
-      <p className="text-zinc-300">Tip your booster</p>
+      <p className="text-zinc-300">{t("tipTitle")}</p>
       <div className="flex flex-wrap items-center gap-2">
         {TIP_PRESETS.map((a) => (
           <button key={a} type="button" onClick={() => setTip(a)} className={cn(btn, tip === a ? "bg-[var(--g-accent)] text-[#0A0E14]" : "bg-white/10 text-white")}>
@@ -127,8 +131,8 @@ export function TipForm({ data }: { data: WorkspaceDTO }) {
         ))}
         <input
           inputMode="decimal"
-          aria-label="Other amount"
-          placeholder="Other"
+          aria-label={t("tipOtherAmount")}
+          placeholder={t("tipOther")}
           onChange={(e) => {
             const v = Math.round(Number(e.target.value.replace(",", ".")) * 100);
             if (Number.isFinite(v) && v > 0) setTip(v);
@@ -136,7 +140,7 @@ export function TipForm({ data }: { data: WorkspaceDTO }) {
           className="h-8 w-20 rounded-lg border border-white/10 bg-black/30 px-2 text-sm text-white"
         />
         <button type="button" disabled={busy || tip < 100} onClick={() => void send()} className={`${btn} bg-[var(--g-accent)] text-[#0A0E14]`}>
-          {busy ? "Opening payment…" : `Tip ${money(tip, currency)}`}
+          {busy ? t("openingPayment") : t("tipButton", { amount: money(tip, currency) })}
         </button>
       </div>
       {error ? <p role="alert" className="text-xs text-rose-400">{error}</p> : null}
@@ -146,16 +150,20 @@ export function TipForm({ data }: { data: WorkspaceDTO }) {
 
 /** Customer: cashback earned on this completed order and the balance. */
 export function CashbackEarned({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
+  const locale = useLocale();
   const c = data.feedback.cashback;
   if (!c) return null;
-  const expires = c.expiresAt ? new Date(c.expiresAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : null;
+  const expires = c.expiresAt ? new Date(c.expiresAt).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : null;
   return (
     <div className="flex items-start gap-3 rounded-lg border border-emerald-400/30 bg-emerald-500/10 p-3">
       <Wallet className="mt-0.5 size-5 shrink-0 text-emerald-300" />
       <div className="text-sm">
-        <p className="font-semibold text-emerald-100">You earned {money(c.earned, c.currency)} cashback</p>
+        <p className="font-semibold text-emerald-100">{t("cashbackEarned", { amount: money(c.earned, c.currency) })}</p>
         <p className="text-xs text-emerald-200/80">
-          Balance: {money(c.available, c.currency)}. Use it on your next order at checkout{expires ? ` (expires ${expires})` : ""}.
+          {expires
+            ? t("cashbackBalanceExpires", { amount: money(c.available, c.currency), date: expires })
+            : t("cashbackBalance", { amount: money(c.available, c.currency) })}
         </p>
       </div>
     </div>
@@ -164,6 +172,7 @@ export function CashbackEarned({ data }: { data: WorkspaceDTO }) {
 
 /** Review (customer), reply (booster), hide (admin) and tips for a completed order. */
 export function FeedbackPanel({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
   const f = data.feedback;
   const router = useRouter();
   const [reply, setReply] = useState("");
@@ -178,21 +187,21 @@ export function FeedbackPanel({ data }: { data: WorkspaceDTO }) {
     try {
       await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      setError(e instanceof Error ? e.message : t("somethingWrong"));
     } finally {
       setBusy(null);
     }
   }
 
   return (
-    <Panel dense title="Review and tip" icon={<Star className="size-3.5" />}>
+    <Panel dense title={t("reviewAndTip")} icon={<Star className="size-3.5" />}>
       <div className="space-y-4 text-sm">
         <CashbackEarned data={data} />
         {f.review ? (
           <div className="space-y-2">
             <Stars value={f.review.rating} />
             {f.review.hidden ? (
-              <p className="text-xs text-amber-300">Hidden by our team{f.review.hiddenReason ? `: ${f.review.hiddenReason}` : ""}.</p>
+              <p className="text-xs text-amber-300">{f.review.hiddenReason ? t("hiddenReason", { reason: f.review.hiddenReason }) : t("hidden")}</p>
             ) : null}
             {f.review.tags.length > 0 ? (
               <div className="flex flex-wrap gap-1">
@@ -206,13 +215,13 @@ export function FeedbackPanel({ data }: { data: WorkspaceDTO }) {
             {f.review.text ? <p className="text-zinc-300">{f.review.text}</p> : null}
             {f.review.reply ? (
               <p className="border-s-2 border-[var(--g-accent)]/40 ps-2 text-zinc-400">
-                <span className="font-semibold text-zinc-300">Booster reply: </span>
+                <span className="font-semibold text-zinc-300">{t("boosterReply")} </span>
                 {f.review.reply}
               </p>
             ) : null}
             {f.canReply ? (
               <div className="space-y-2">
-                <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={2} maxLength={1000} placeholder="Reply to this review (once, public)" className={input} />
+                <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={2} maxLength={1000} placeholder={t("replyPlaceholder")} className={input} />
                 <button
                   type="button"
                   disabled={busy !== null || reply.trim().length < 2}
@@ -222,7 +231,7 @@ export function FeedbackPanel({ data }: { data: WorkspaceDTO }) {
                   })}
                   className={`${btn} bg-white/10 text-white`}
                 >
-                  Reply
+                  {t("reply")}
                 </button>
               </div>
             ) : null}
@@ -241,7 +250,7 @@ export function FeedbackPanel({ data }: { data: WorkspaceDTO }) {
                 }}
                 className={`${btn} bg-white/10 text-zinc-300`}
               >
-                {f.review.hidden ? "Show review" : "Hide review"}
+                {f.review.hidden ? t("showReview") : t("hideReview")}
               </button>
             ) : null}
           </div>
@@ -251,7 +260,7 @@ export function FeedbackPanel({ data }: { data: WorkspaceDTO }) {
 
         {f.tipped ? (
           <p className="text-xs text-emerald-300">
-            {data.viewer.role === "booster" ? "Tips received: " : "You tipped: "}
+            {data.viewer.role === "booster" ? t("tipsReceived") : t("youTipped")}{" "}
             {money(f.tipped.amount, f.tipped.currency)}
           </p>
         ) : null}

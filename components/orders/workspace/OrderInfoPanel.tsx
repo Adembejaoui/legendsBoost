@@ -5,6 +5,8 @@ import { ClipboardList, Copy, Check, LifeBuoy } from "lucide-react";
 import { useState } from "react";
 import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { Panel, Pill, Row, ORDER_STATUS_TONE, GameArt } from "./Panel";
+import { useLocale, useTranslations } from "next-intl";
+import { useCatalogText } from "@/lib/i18n/catalog";
 
 function formatMoney(price: string | null, currency: string | null) {
   if (!price) return null;
@@ -23,6 +25,10 @@ function formatMinor(amount: number, currency: string) {
 }
 
 export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
+  const ts = useTranslations("OrderStatus");
+  const ct = useCatalogText();
+  const locale = useLocale();
   const { order, people, viewer } = data;
   const [copied, setCopied] = useState(false);
   const money = formatMoney(order.price, order.currency);
@@ -30,7 +36,7 @@ export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
   return (
     <Panel
       dense
-      title="Order information"
+      title={t("orderInfo")}
       icon={<ClipboardList className="size-3.5" />}
       action={
         data.viewer.role === "customer" ? (
@@ -38,7 +44,7 @@ export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
             href={`/dashboard/support/new?orderId=${encodeURIComponent(order.id)}`}
             className="inline-flex items-center gap-1 text-xs text-violet-300 hover:text-violet-200"
           >
-            <LifeBuoy className="size-3.5" /> Get help
+            <LifeBuoy className="size-3.5" /> {t("getHelp")}
           </Link>
         ) : null
       }
@@ -46,16 +52,16 @@ export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
       <div className="mb-2 flex items-center gap-2.5">
         <GameArt src={order.gameImage} alt="" fallback={order.gameName} className="size-9 rounded-lg" />
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-white">{order.serviceName}</p>
+          <p className="truncate text-sm font-semibold text-white">{ct(order.serviceName)}</p>
           <p className="truncate text-xs text-zinc-500">{order.gameName}</p>
         </div>
         <Pill tone={ORDER_STATUS_TONE[order.status] ?? "neutral"} className="ms-auto">
-          {order.statusLabel}
+          {viewer.role === "customer" ? ts(order.status as Parameters<typeof ts>[0]) : order.statusLabel}
         </Pill>
       </div>
       <dl className="divide-y divide-white/[0.04]">
         <Row
-          label="Order ID"
+          label={t("orderId")}
           mono
           value={
             <button
@@ -67,7 +73,7 @@ export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
                 });
               }}
               className="inline-flex items-center gap-1.5 text-zinc-100 hover:text-white"
-              aria-label={`Copy order ID ${order.id}`}
+              aria-label={t("copyOrderId", { id: order.id })}
               title={order.id}
             >
               #{order.shortId}
@@ -75,49 +81,49 @@ export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
             </button>
           }
         />
-        <Row label="Game" value={order.gameName} />
-        <Row label="Service" value={order.serviceName} />
-        <Row label="Created" value={new Date(order.createdAt).toLocaleDateString(undefined, { dateStyle: "medium" })} />
+        <Row label={t("game")} value={order.gameName} />
+        <Row label={t("service")} value={ct(order.serviceName)} />
+        <Row label={t("created")} value={new Date(order.createdAt).toLocaleDateString(locale, { dateStyle: "medium" })} />
         {order.completedAt && (
-          <Row label="Completed" value={new Date(order.completedAt).toLocaleDateString(undefined, { dateStyle: "medium" })} />
+          <Row label={t("completed")} value={new Date(order.completedAt).toLocaleDateString(locale, { dateStyle: "medium" })} />
         )}
-        <Row label="Server" value={order.platformLabel ?? <span className="text-zinc-500">Not provided</span>} />
-        {order.mode && <Row label="Boost mode" value={order.mode} />}
+        <Row label={t("server")} value={order.platformLabel ? ct(order.platformLabel) : <span className="text-zinc-500">{t("notProvided")}</span>} />
+        {order.mode && <Row label={t("boostMode")} value={ct(order.mode)} />}
         {order.details.map((d) => (
-          <Row key={d.label} label={d.label} value={d.value} />
+          <Row key={d.label} label={ct(d.label)} value={ct(d.value)} />
         ))}
-        {money && <Row label="Price" value={<span className="font-semibold text-[var(--g-light)]">{money}</span>} />}
+        {money && <Row label={t("price")} value={<span className="font-semibold text-[var(--g-light)]">{money}</span>} />}
         {order.boosterPayout && (
           <Row
-            label="Your payout"
+            label={t("yourPayout")}
             value={<span className="font-semibold text-[var(--g-light)]">{formatMinor(order.boosterPayout.amount, order.boosterPayout.currency)}</span>}
           />
         )}
-        {viewer.role !== "customer" && <Row label="Customer" value={people.customerName ?? "—"} />}
+        {viewer.role !== "customer" && <Row label={t("customer")} value={people.customerName ?? "—"} />}
         <Row
-          label="Booster"
+          label={t("booster")}
           value={
             viewer.role === "booster" && people.boosterName
-              ? `${people.boosterName} (you)`
-              : people.boosterName ?? <span className="text-zinc-500">Not assigned</span>
+              ? t("you", { name: people.boosterName })
+              : people.boosterName ?? <span className="text-zinc-500">{t("notAssigned")}</span>
           }
         />
         {data.progress.kind === "rank" && data.progress.percent !== null && (
-          <Row label="Progress" value={`${data.progress.percent}%`} />
+          <Row label={t("progress")} value={`${data.progress.percent}%`} />
         )}
         {data.progress.kind === "wins" && data.progress.wins && (
-          <Row label="Wins" value={`${data.progress.wins.attributed} / ${data.progress.wins.ordered ?? "?"}`} />
+          <Row label={t("wins")} value={`${data.progress.wins.attributed} / ${data.progress.wins.ordered ?? "?"}`} />
         )}
-        <Row label="Rank updates" value={String(data.updates.list.length)} />
+        <Row label={t("rankUpdates")} value={String(data.updates.list.length)} />
         {viewer.role === "admin" && people.customerEmail && <Row label="Customer email" value={people.customerEmail} />}
         {viewer.role === "admin" && people.boosterEmail && <Row label="Booster email" value={people.boosterEmail} />}
       </dl>
       {order.options.length > 0 && (
         <div className="mt-2 border-t border-white/[0.06] pt-2">
-          <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">Selected options</p>
+          <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">{t("selectedOptions")}</p>
           <div className="flex flex-wrap gap-1.5">
             {order.options.map((o) => (
-              <Pill key={o}>{o}</Pill>
+              <Pill key={o}>{ct(o)}</Pill>
             ))}
           </div>
         </div>
@@ -125,7 +131,7 @@ export function OrderInfoPanel({ data }: { data: WorkspaceDTO }) {
       {order.rules.length > 0 && (
         <div className="mt-2 border-t border-white/[0.06] pt-2">
           <p className="mb-1.5 text-[11px] uppercase tracking-[0.14em] text-zinc-500">
-            {viewer.role === "customer" ? "Your booster follows" : "Booster rules"}
+            {viewer.role === "customer" ? t("boosterFollows") : t("boosterRules")}
           </p>
           <ul className="space-y-1">
             {order.rules.map((r) => (

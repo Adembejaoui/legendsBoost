@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/toast";
 import { Link } from "@/i18n/navigation";
 import { DELETED_USER_LABEL } from "@/lib/messages/sender";
+import { useLocale, useTranslations } from "next-intl";
 
 interface Message {
   id: string;
@@ -37,6 +38,9 @@ interface SupportTicketDetailProps {
 }
 
 export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicketDetailProps) {
+  const t = useTranslations("Support");
+  const locale = useLocale();
+  const label = (group: "status" | "category" | "priority", v: string) => t(`${group}.${v}` as Parameters<typeof t>[0]);
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [newMessage, setNewMessage] = useState("");
@@ -51,7 +55,7 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
       const data = await res.json();
       setTicket(data.ticket);
     } catch {
-      toast({ title: "Error", description: "Failed to load ticket", type: "destructive" });
+      toast({ title: t("error"), description: t("loadOneFailed"), type: "destructive" });
     } finally {
       setIsLoading(false);
     }
@@ -78,13 +82,13 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Failed to send message");
+        throw new Error(data.error || t("sendFailed"));
       }
 
       fetchTicket();
     } catch (err: any) {
       setNewMessage(content);
-      toast({ title: "Error", description: err.message, type: "destructive" });
+      toast({ title: t("error"), description: err.message, type: "destructive" });
     } finally {
       setIsSending(false);
     }
@@ -160,7 +164,7 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    return date.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
   };
 
   if (isLoading) {
@@ -175,8 +179,8 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
     return (
       <div className="rounded-xl border border-white/10 bg-white/5 p-12 text-center">
         <AlertTriangle className="size-16 text-zinc-600 mx-auto mb-4" />
-        <h3 className="text-lg font-semibold text-white mb-1">Ticket not found</h3>
-        <p className="text-zinc-500">This support ticket doesn&apos;t exist or you don&apos;t have access to it.</p>
+        <h3 className="text-lg font-semibold text-white mb-1">{t("notFound")}</h3>
+        <p className="text-zinc-500">{t("notFoundText")}</p>
       </div>
     );
   }
@@ -189,7 +193,7 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="size-4" />
-          Back to Tickets
+          {t("back")}
         </Link>
       </header>
 
@@ -202,13 +206,13 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
             </div>
             <div className="flex flex-wrap items-center gap-3 text-sm">
               <span className={cn("px-2 py-1 rounded border", getStatusBadge(ticket.status))}>
-                {ticket.status.replace(/_/g, " ")}
+                {label("status", ticket.status)}
               </span>
               <span className={cn("px-2 py-1 rounded", getPriorityBadge(ticket.priority))}>
-                {ticket.priority}
+                {label("priority", ticket.priority)}
               </span>
-              <span className="px-2 py-1 rounded bg-white/5 text-zinc-400 capitalize">
-                {ticket.category.replace(/_/g, " ").toLowerCase()}
+              <span className="px-2 py-1 rounded bg-white/5 text-zinc-400">
+                {label("category", ticket.category)}
               </span>
             </div>
           </div>
@@ -228,37 +232,37 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div className="rounded-lg bg-white/5 p-4">
-            <p className="text-xs text-zinc-400 mb-1">Customer</p>
-            <p className="font-medium text-white">{ticket.customer.name ?? "Unknown"}</p>
+            <p className="text-xs text-zinc-400 mb-1">{t("customer")}</p>
+            <p className="font-medium text-white">{ticket.customer.name ?? t("unknown")}</p>
             <p className="text-sm text-zinc-500">{ticket.customer.email}</p>
           </div>
           <div className="rounded-lg bg-white/5 p-4">
-            <p className="text-xs text-zinc-400 mb-1">Order</p>
+            <p className="text-xs text-zinc-400 mb-1">{t("colOrder")}</p>
             {ticket.order ? (
               <>
                 <p className="font-medium text-white">#{ticket.order.id.slice(-8).toUpperCase()}</p>
                 <p className="text-sm text-zinc-500">{ticket.order.gameSlug} - {ticket.order.serviceSlug}</p>
               </>
             ) : (
-              <p className="text-zinc-500">No order linked</p>
+              <p className="text-zinc-500">{t("noOrder")}</p>
             )}
           </div>
           <div className="rounded-lg bg-white/5 p-4">
-            <p className="text-xs text-zinc-400 mb-1">Created</p>
+            <p className="text-xs text-zinc-400 mb-1">{t("created")}</p>
             <p className="font-medium text-white">{formatDate(ticket.createdAt)}</p>
-            <p className="text-sm text-zinc-500">Updated {formatDate(ticket.updatedAt)}</p>
+            <p className="text-sm text-zinc-500">{t("updatedAt", { date: formatDate(ticket.updatedAt) })}</p>
           </div>
         </div>
 
         <div className="border-t border-white/10 pt-6 mb-6">
-          <h3 className="text-lg font-semibold text-white mb-4">Description</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">{t("description")}</h3>
           <p className="text-zinc-300 whitespace-pre-wrap">{ticket.description}</p>
         </div>
       </div>
 
       <div className="rounded-xl border border-white/10 bg-white/5 overflow-hidden">
         <div className="border-b border-white/10 p-4">
-          <h3 className="text-lg font-semibold text-white">Conversation</h3>
+          <h3 className="text-lg font-semibold text-white">{t("conversation")}</h3>
         </div>
         <div className="p-4 space-y-4 max-h-[400px] overflow-y-auto">
           {ticket.messages.map((message) => (
@@ -293,7 +297,7 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
               <textarea
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
-                placeholder={isAdmin ? "Reply to customer..." : "Add a reply..."}
+                placeholder={isAdmin ? "Reply to customer..." : t("replyPlaceholder")}
                 rows={1}
                 className={cn(
                   "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white",
@@ -319,7 +323,7 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
                 "bg-violet-500 text-white hover:bg-violet-400",
                 "disabled:opacity-50 disabled:cursor-not-allowed"
               )}
-              aria-label="Send message"
+              aria-label={t("send")}
             >
               {isSending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
             </button>

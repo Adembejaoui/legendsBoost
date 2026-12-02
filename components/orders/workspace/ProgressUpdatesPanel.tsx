@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { GameArt } from "./Panel";
 import { GAME_COUNT_TEXT } from "@/lib/orders/game-count";
+import { useTranslations } from "next-intl";
 
 /** Fired by the session panel after "End session": ask for a rank update. */
 export const OPEN_RANK_UPDATE_EVENT = "lb:open-rank-update";
@@ -210,6 +211,7 @@ function GamesUpdateDialog({ data, open, onClose, prompt }: { data: WorkspaceDTO
  * Net Win / Placement Boost: the games done instead of a rank.
  */
 export function ProgressUpdatesPanel({ data, className }: { data: WorkspaceDTO; className?: string }) {
+  const t = useTranslations("Workspace");
   const u = data.updates;
   const games = u.games;
   const [dialog, setDialog] = useState<"manual" | "prompt" | null>(null);
@@ -222,7 +224,7 @@ export function ProgressUpdatesPanel({ data, className }: { data: WorkspaceDTO; 
   }, [u.canPost]);
 
   if (data.ranks.tracking === "unsupported" && u.list.length === 0 && !games) return null;
-  const title = games ? "Progress updates" : "Rank updates";
+  const title = games ? t("progressUpdates") : t("rankUpdates");
 
   return (
     <section aria-label={title} className={cn("flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#10121a]", className)}>
@@ -263,10 +265,10 @@ export function ProgressUpdatesPanel({ data, className }: { data: WorkspaceDTO; 
             {games
               ? data.viewer.role === "booster"
                 ? `0/${games.total} ${games.unit}. Post the count after each game.`
-                : `0/${games.total} ${games.unit}. Your booster updates the count after each game.`
+                : t("countEmpty", { total: games.total, unit: games.unit })
               : data.viewer.role === "booster"
                 ? "No update yet. Post the current rank after each session."
-                : "No update yet. Your booster posts the current rank after each play session."}
+                : t("rankEmpty")}
           </li>
         ) : (
           u.list.map((x, i) => (
@@ -285,7 +287,7 @@ export function ProgressUpdatesPanel({ data, className }: { data: WorkspaceDTO; 
                 </p>
                 <p className="text-[11px] text-zinc-500">{when(x.at)}</p>
               </div>
-              {i === 0 && <span className="rounded-full bg-[rgba(var(--g-rgb),0.15)] px-2 py-0.5 text-[10px] font-semibold text-[var(--g-light)]">Latest</span>}
+              {i === 0 && <span className="rounded-full bg-[rgba(var(--g-rgb),0.15)] px-2 py-0.5 text-[10px] font-semibold text-[var(--g-light)]">{t("latest")}</span>}
             </li>
           ))
         )}

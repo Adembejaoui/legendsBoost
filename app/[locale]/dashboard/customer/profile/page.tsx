@@ -7,6 +7,7 @@ import { AccountInformationCard } from "@/components/dashboard/profile/AccountIn
 import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { ChangePasswordCard } from "@/components/account/ChangePasswordCard";
 import { EmailPreferencesCard } from "@/components/dashboard/profile/EmailPreferencesCard";
+import { getTranslations } from "next-intl/server";
 
 export default async function CustomerProfilePage() {
   const ctx = await getDashboardContext({ includeCustomerProfile: true });
@@ -70,12 +71,13 @@ export default async function CustomerProfilePage() {
     hasPassword: accounts.some((a) => a.provider === "credentials"),
   };
 
+  const t = await getTranslations("CustomerProfile");
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">Account Settings</p>
-        <h1 className="mt-2 text-2xl font-bold text-white">My Profile</h1>
-        <p className="mt-1 text-sm text-zinc-400">Manage your personal information and account details.</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">{t("eyebrow")}</p>
+        <h1 className="mt-2 text-2xl font-bold text-white">{t("title")}</h1>
+        <p className="mt-1 text-sm text-zinc-400">{t("intro")}</p>
       </div>
       <PersonalInformationForm initial={initial} />
       <EmailPreferencesCard initial={ctx.customerProfile?.orderUpdateEmails ?? true} />

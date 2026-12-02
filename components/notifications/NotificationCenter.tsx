@@ -7,6 +7,7 @@ import { notificationTone, TONE_CLASSES } from "@/lib/notifications/tones";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/toast";
 import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 interface Notification {
   id: string;
@@ -20,6 +21,8 @@ interface Notification {
 }
 
 export default function NotificationCenter({ isAdmin = false }: { isAdmin?: boolean }) {
+  const t = useTranslations("Notifications");
+  const locale = useLocale();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -44,7 +47,7 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
       setTotal(data.total);
       setPage(pageNum);
     } catch {
-      toast({ title: "Error", description: "Failed to load notifications", type: "destructive" });
+      toast({ title: t("error"), description: t("loadFailed"), type: "destructive" });
     } finally {
       setIsLoading(false);
     }
@@ -62,7 +65,7 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
         prev.map((n) => (n.id === notificationId ? { ...n, read: true } : n))
       );
     } catch {
-      toast({ title: "Error", description: "Failed to mark as read", type: "destructive" });
+      toast({ title: t("error"), description: t("markFailed"), type: "destructive" });
     }
   };
 
@@ -71,9 +74,9 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
       const res = await fetch("/api/notifications/read-all", { method: "POST" });
       if (!res.ok) throw new Error("Failed to mark all as read");
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-      toast({ type: "success", title: "All notifications marked as read" });
+      toast({ type: "success", title: t("allMarked") });
     } catch {
-      toast({ title: "Error", description: "Failed to mark all as read", type: "destructive" });
+      toast({ title: t("error"), description: t("markFailed"), type: "destructive" });
     }
   };
 
@@ -100,20 +103,20 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
     const diffHours = Math.floor(diffMs / 3600000);
     const diffDays = Math.floor(diffMs / 86400000);
 
-    if (diffMins < 1) return "Just now";
-    if (diffMins < 60) return `${diffMins}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
-    return date.toLocaleDateString();
+    if (diffMins < 1) return t("justNow");
+    if (diffMins < 60) return t("minutesAgo", { n: diffMins });
+    if (diffHours < 24) return t("hoursAgo", { n: diffHours });
+    if (diffDays < 7) return t("daysAgo", { n: diffDays });
+    return date.toLocaleDateString(locale);
   };
 
   return (
     <div className="space-y-6">
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Notifications</h1>
+          <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
           <p className="mt-1 text-sm text-zinc-400">
-            {total === 0 ? "No notifications yet" : `${total} notification${total !== 1 ? "s" : ""}`}
+            {t("count", { count: total })}
           </p>
         </div>
         {unreadCount > 0 && (
@@ -122,7 +125,7 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
             className="inline-flex items-center gap-2 rounded-xl bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-400 transition-colors hover:bg-violet-500/20"
           >
             <Check className="size-4" />
-            Mark all as read
+            {t("markAll")}
           </button>
         )}
       </header>
@@ -130,8 +133,8 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
       {notifications.length === 0 ? (
         <div className="rounded-xl border border-white/10 bg-white/5 p-12 text-center">
           <Bell className="size-16 text-zinc-600 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-white mb-1">No notifications</h3>
-          <p className="text-zinc-500">You&apos;re all caught up. New notifications will appear here.</p>
+          <h3 className="text-lg font-semibold text-white mb-1">{t("none")}</h3>
+          <p className="text-zinc-500">{t("noneText")}</p>
         </div>
       ) : (
         <>
@@ -206,7 +209,7 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
                 <ChevronLeft className="size-4" />
               </button>
               <span className="text-sm text-zinc-400">
-                Page {page} of {Math.ceil(total / 20) || 1}
+                {t("page", { page, pages: Math.ceil(total / 20) || 1 })}
               </span>
               <button
                 onClick={() => handlePageChange(page + 1)}

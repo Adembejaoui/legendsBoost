@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Send, Loader2, AlertTriangle } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 export default function NewTicketPage() {
+  const t = useTranslations("Support");
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("ORDER_ISSUE");
@@ -25,7 +27,7 @@ export default function NewTicketPage() {
     e.preventDefault();
 
     if (!subject.trim() || !description.trim()) {
-      toast({ title: "Error", description: "Please fill in all required fields", type: "destructive" });
+      toast({ title: t("error"), description: t("fillRequired"), type: "destructive" });
       return;
     }
 
@@ -45,14 +47,14 @@ export default function NewTicketPage() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Failed to create ticket");
+        throw new Error(data.error || t("createFailed"));
       }
 
       const data = await res.json();
-      toast({ type: "success", title: "Ticket created", description: "Our team will review your request shortly" });
+      toast({ type: "success", title: t("created2"), description: t("createdText") });
       window.location.href = `/dashboard/support/${data.ticket.id}`;
     } catch (err: any) {
-      toast({ title: "Error", description: err.message, type: "destructive" });
+      toast({ title: t("error"), description: err.message, type: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
@@ -63,30 +65,30 @@ export default function NewTicketPage() {
       <header className="flex items-center gap-2">
         <Link href="/dashboard/support" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors">
           <ArrowLeft className="size-4" />
-          Back to Tickets
+          {t("back")}
         </Link>
       </header>
 
       <div className="rounded-xl border border-white/10 bg-white/5 p-6">
-        <h1 className="text-2xl font-bold text-white mb-2">Create Support Ticket</h1>
-        <p className="text-zinc-400 mb-6">Fill in the details below to submit a support request.</p>
+        <h1 className="text-2xl font-bold text-white mb-2">{t("newTitle")}</h1>
+        <p className="text-zinc-400 mb-6">{t("newIntro")}</p>
         {orderId && (
           <p className="-mt-3 mb-6 text-sm text-zinc-400">
-            About order <span className="font-mono text-white">#{orderId.slice(-8).toUpperCase()}</span>
+            {t("aboutOrder")} <span className="font-mono text-white">#{orderId.slice(-8).toUpperCase()}</span>
           </p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="subject" className="block text-sm font-medium text-white mb-2">
-              Subject <span className="text-red-400">*</span>
+              {t("colSubject")} <span className="text-red-400">*</span>
             </label>
             <input
               id="subject"
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="Brief summary of your issue"
+              placeholder={t("subjectPlaceholder")}
               className="w-full rounded-lg border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-transparent"
               required
             />
@@ -94,7 +96,7 @@ export default function NewTicketPage() {
 
           <div>
             <label htmlFor="category" className="block text-sm font-medium text-white mb-2">
-              Category <span className="text-red-400">*</span>
+              {t("colCategory")} <span className="text-red-400">*</span>
             </label>
             <select
               id="category"
@@ -103,17 +105,17 @@ export default function NewTicketPage() {
               className="w-full rounded-lg border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-transparent"
               required
             >
-              <option value="ORDER_ISSUE">Order Issue</option>
-              <option value="BOOSTER_ISSUE">Booster Issue</option>
-              <option value="PAYMENT_ISSUE">Payment Issue</option>
-              <option value="TECHNICAL_ISSUE">Technical Issue</option>
-              <option value="OTHER">Other</option>
+              <option value="ORDER_ISSUE">{t("category.ORDER_ISSUE")}</option>
+              <option value="BOOSTER_ISSUE">{t("category.BOOSTER_ISSUE")}</option>
+              <option value="PAYMENT_ISSUE">{t("category.PAYMENT_ISSUE")}</option>
+              <option value="TECHNICAL_ISSUE">{t("category.TECHNICAL_ISSUE")}</option>
+              <option value="OTHER">{t("category.OTHER")}</option>
             </select>
           </div>
 
           <div>
             <label htmlFor="priority" className="block text-sm font-medium text-white mb-2">
-              Priority
+              {t("colPriority")}
             </label>
             <select
               id="priority"
@@ -121,22 +123,22 @@ export default function NewTicketPage() {
               onChange={(e) => setPriority(e.target.value)}
               className="w-full rounded-lg border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-transparent"
             >
-              <option value="LOW">Low</option>
-              <option value="MEDIUM">Medium</option>
-              <option value="HIGH">High</option>
-              <option value="URGENT">Urgent</option>
+              <option value="LOW">{t("priority.LOW")}</option>
+              <option value="MEDIUM">{t("priority.MEDIUM")}</option>
+              <option value="HIGH">{t("priority.HIGH")}</option>
+              <option value="URGENT">{t("priority.URGENT")}</option>
             </select>
           </div>
 
           <div>
             <label htmlFor="description" className="block text-sm font-medium text-white mb-2">
-              Description <span className="text-red-400">*</span>
+              {t("description")} <span className="text-red-400">*</span>
             </label>
             <textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe your issue in detail..."
+              placeholder={t("descriptionPlaceholder")}
               rows={6}
               className="w-full rounded-lg border border-white/10 bg-black/30 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-transparent resize-y"
               required
@@ -148,7 +150,7 @@ export default function NewTicketPage() {
               href="/dashboard/support"
               className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
             >
-              Cancel
+              {t("cancel")}
             </Link>
             <button
               type="submit"
@@ -158,12 +160,12 @@ export default function NewTicketPage() {
               {isSubmitting ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
-                  Submitting...
+                  {t("submitting")}
                 </>
               ) : (
                 <>
                   <Send className="size-4" />
-                  Submit Ticket
+                  {t("submit")}
                 </>
               )}
             </button>

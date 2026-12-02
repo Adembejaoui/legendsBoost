@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Clock, Image as ImageIcon, Undo2 } from "l
 import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const btn =
   "inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
@@ -17,6 +18,7 @@ async function post(url: string, body: unknown) {
 }
 
 function Proofs({ proofs }: { proofs: { id: string; url: string }[] }) {
+  const t = useTranslations("Workspace");
   if (proofs.length === 0) return null;
   return (
     <div className="flex flex-wrap gap-2">
@@ -27,10 +29,10 @@ function Proofs({ proofs }: { proofs: { id: string; url: string }[] }) {
           target="_blank"
           rel="noopener"
           className="group relative block h-20 w-32 overflow-hidden rounded-md border border-white/10 bg-black/40 sm:h-24 sm:w-40"
-          title="Open the screenshot"
+          title={t("openScreenshot")}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- private image served by the app */}
-          <img src={p.url} alt={`Proof screenshot ${i + 1}`} loading="lazy" className="size-full object-cover transition group-hover:scale-105" />
+          <img src={p.url} alt={t("proofAlt", { n: i + 1 })} loading="lazy" className="size-full object-cover transition group-hover:scale-105" />
         </a>
       ))}
     </div>
@@ -43,6 +45,7 @@ function Proofs({ proofs }: { proofs: { id: string; url: string }[] }) {
  * and after the order is Completed.
  */
 export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
   const router = useRouter();
   const { toast } = useToast();
   const { completion, order, viewer } = data;
@@ -68,7 +71,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
       setText("");
       router.refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong. Try again.");
+      setError(e instanceof Error ? e.message : t("tryAgain"));
     } finally {
       setBusy(null);
     }
@@ -77,8 +80,8 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
   const dispute = () =>
     act("dispute", () => post(`/api/orders/${order.id}/completion`, { action: "dispute", reason: text.trim() }), {
       type: "warning",
-      title: "Problem reported",
-      description: "Our team will review the screenshots and get back to you.",
+      title: t("problemReported"),
+      description: t("problemReportedText"),
     });
   const accept = () =>
     act("accept", () => post(`/api/admin/completions/${r.id}`, { action: "accept" }), {
@@ -98,7 +101,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
       <section role="status" className="flex items-start gap-3 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
         <Undo2 className="mt-0.5 size-4 shrink-0 text-amber-300" />
         <div>
-          <p className="font-semibold text-amber-50">Sent back to the booster by our team</p>
+          <p className="font-semibold text-amber-50">{t("sentBack")}</p>
           {r.adminNote ? <p className="mt-0.5 text-amber-100/90">{r.adminNote}</p> : null}
         </div>
       </section>
@@ -107,12 +110,12 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
 
   if (done) {
     return (
-      <section aria-label="Order completion" className="space-y-2 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.06] px-4 py-3.5 text-sm">
+      <section aria-label={t("completionAria")} className="space-y-2 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.06] px-4 py-3.5 text-sm">
         <p className="flex items-center gap-2 font-semibold text-white">
-          <CheckCircle2 className="size-5 text-emerald-300" /> Completed
+          <CheckCircle2 className="size-5 text-emerald-300" /> {t("completed")}
         </p>
         <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-zinc-400">
-          <ImageIcon className="size-3.5" /> Final screenshots
+          <ImageIcon className="size-3.5" /> {t("finalScreenshots")}
         </p>
         <Proofs proofs={r.proofs} />
       </section>
@@ -125,10 +128,8 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
   let title: string;
   let line: React.ReactNode;
   if (viewer.role === "customer") {
-    title = disputed ? "You reported a problem" : "Your booster finished the order";
-    line = disputed
-      ? "Our team is reviewing the screenshots and your message, and will get back to you."
-      : "Here are the screenshots of the result. Our team checks them and marks the order Completed. Something wrong? Report a problem.";
+    title = disputed ? t("youReported") : t("boosterFinished");
+    line = disputed ? t("youReportedText") : t("boosterFinishedText");
   } else if (viewer.role === "booster") {
     title = disputed ? "The customer reported a problem" : "Waiting for review";
     line = disputed
@@ -142,7 +143,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
   }
 
   return (
-    <section aria-label="Order completion" className={cn("space-y-3 rounded-xl border px-4 py-3.5 text-sm", tone)}>
+    <section aria-label={t("completionAria")} className={cn("space-y-3 rounded-xl border px-4 py-3.5 text-sm", tone)}>
       <div className="flex items-start gap-3">
         {disputed ? (
           <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-300" />
@@ -157,12 +158,12 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
 
       <div className="space-y-2 sm:ps-8">
         <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-zinc-400">
-          <ImageIcon className="size-3.5" /> Final rank screenshots
+          <ImageIcon className="size-3.5" /> {t("finalRankScreenshots")}
         </p>
         <Proofs proofs={r.proofs} />
         {r.boosterNote ? (
           <p className="rounded-md border border-white/10 bg-black/20 px-3 py-2 text-zinc-300">
-            <span className="text-zinc-500">Booster: </span>
+            <span className="text-zinc-500">{t("booster")}: </span>
             {r.boosterNote}
           </p>
         ) : null}
@@ -179,7 +180,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
           {mode !== "idle" && (
             <label className="block">
               <span className="mb-1 block text-xs text-zinc-400">
-                {mode === "dispute" ? "What is wrong? (at least 10 characters)" : "What should the booster fix? (sent to the booster and the customer)"}
+                {mode === "dispute" ? t("whatIsWrong") : "What should the booster fix? (sent to the booster and the customer)"}
               </span>
               <textarea
                 value={text}
@@ -195,7 +196,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
           <div className="flex flex-wrap gap-2">
             {completion.canDispute && mode === "idle" && (
               <button type="button" onClick={() => setMode("dispute")} disabled={busy !== null} className={cn(btn, "border border-amber-400/40 text-amber-200 hover:bg-amber-400/10")}>
-                <AlertTriangle className="size-4" /> Report a problem
+                <AlertTriangle className="size-4" /> {t("reportProblem")}
               </button>
             )}
             {completion.canDecide && mode === "idle" && (
@@ -210,7 +211,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
             )}
             {mode === "dispute" && (
               <button type="button" onClick={() => void dispute()} disabled={busy !== null || text.trim().length < 10} className={cn(btn, "bg-amber-400 font-semibold text-black hover:bg-amber-300")}>
-                {busy === "dispute" ? "Sending…" : "Send to our team"}
+                {busy === "dispute" ? t("sending") : t("sendToTeam")}
               </button>
             )}
             {mode === "send_back" && (
@@ -220,7 +221,7 @@ export function CompletionPanel({ data }: { data: WorkspaceDTO }) {
             )}
             {mode !== "idle" && (
               <button type="button" onClick={() => { setMode("idle"); setText(""); setError(null); }} disabled={busy !== null} className={cn(btn, "text-zinc-300 hover:bg-white/[0.06]")}>
-                Cancel
+                {t("cancel")}
               </button>
             )}
           </div>

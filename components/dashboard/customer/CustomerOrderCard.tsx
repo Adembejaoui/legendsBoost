@@ -4,6 +4,8 @@ import { formatRankLabel } from "@/lib/catalog/rank-systems";
 import { getGame, getServiceTemplate, getGameServiceOffer } from "@/lib/catalog/catalog-utils";
 import { ORDER_STATUS_CONFIG, formatStatusLabel } from "@/lib/orders/status-display";
 import { RankDisplay } from "@/components/dashboard/customer/RankDisplay";
+import { useLocale, useTranslations } from "next-intl";
+import { useCatalogText } from "@/lib/i18n/catalog";
 
 interface CustomerOrderCardProps {
   order: {
@@ -40,14 +42,19 @@ function getRankSystemId(gameSlug: string, serviceSlug: string): string | undefi
 }
 
 export function CustomerOrderCard({ order }: CustomerOrderCardProps) {
+  const t = useTranslations("Customer");
+  const ts = useTranslations("OrderStatus");
+  const ct = useCatalogText();
+  const locale = useLocale();
   const game = getGame(order.gameSlug);
+  const offer = getGameServiceOffer(order.gameSlug, order.serviceSlug);
   const template = getServiceTemplate(order.serviceSlug);
   const statusCfg = ORDER_STATUS_CONFIG[order.status];
   const rankSystemId = getRankSystemId(order.gameSlug, order.serviceSlug);
   const currentRank = getRankSelection(order.configuration, "currentRank");
   const targetRank = getRankSelection(order.configuration, "targetRank");
   const displayName = order.id.slice(-6).toUpperCase();
-  const date = new Date(order.createdAt).toLocaleDateString(undefined, {
+  const date = new Date(order.createdAt).toLocaleDateString(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -74,7 +81,7 @@ export function CustomerOrderCard({ order }: CustomerOrderCardProps) {
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-2 mb-1">
           <h3 className="font-semibold text-white truncate">
-            {template?.title ?? order.serviceSlug}
+            {ct(offer?.title ?? template?.title ?? order.serviceSlug)}
           </h3>
           <span
             className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${
@@ -87,7 +94,7 @@ export function CustomerOrderCard({ order }: CustomerOrderCardProps) {
                     : "border-white/20 bg-white/5 text-zinc-400"
             }`}
           >
-            {statusCfg.label}
+            {ts(order.status)}
           </span>
         </div>
 
@@ -99,7 +106,7 @@ export function CustomerOrderCard({ order }: CustomerOrderCardProps) {
           <div className="mt-2 flex items-center gap-2 text-sm text-zinc-400">
             {currentRank && (
               <span className="flex items-center gap-1">
-                <span className="text-white/60">Current:</span>
+                <span className="text-white/60">{t("cardCurrent")}</span>
                 <RankDisplay
                   gameSlug={order.gameSlug}
                   serviceSlug={order.serviceSlug}
@@ -109,7 +116,7 @@ export function CustomerOrderCard({ order }: CustomerOrderCardProps) {
             )}
             {targetRank && (
               <span className="flex items-center gap-1 ms-3">
-                <span className="text-white/60">Target:</span>
+                <span className="text-white/60">{t("cardTarget")}</span>
                 <RankDisplay
                   gameSlug={order.gameSlug}
                   serviceSlug={order.serviceSlug}
@@ -124,14 +131,14 @@ export function CustomerOrderCard({ order }: CustomerOrderCardProps) {
       <div className="flex items-center gap-3">
         {order.price != null && order.currency ? (
           <div className="text-end hidden sm:block">
-            <div className="text-xs text-zinc-500">Total</div>
+            <div className="text-xs text-zinc-500">{t("cardTotal")}</div>
             <div className="text-sm font-bold tabular-nums text-white">
               {order.price.toString()} {order.currency}
             </div>
           </div>
         ) : null}
         <div className="text-xs text-zinc-500 uppercase tracking-wider hidden sm:block">
-          Order #{displayName}
+          {t("cardOrder", { id: displayName })}
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"

@@ -5,6 +5,7 @@ import type { WorkspaceDTO, WorkspaceRankDTO } from "@/lib/orders/workspace-type
 import { cn } from "@/lib/utils";
 import { GameArt, Pill } from "./Panel";
 import { GAME_COUNT_TEXT } from "@/lib/orders/game-count";
+import { useTranslations } from "next-intl";
 
 const SOURCE_LABEL: Record<WorkspaceRankDTO["source"], { text: string; tone: "green" | "neutral" }> = {
   riot: { text: "Riot data", tone: "green" },
@@ -120,46 +121,48 @@ function CountBlock({ heading, total, unit }: { heading: string; total: number; 
 
 /** The hero of the workspace: current rank -> progress -> target rank. */
 export function RankProgressPanel({ data, className }: { data: WorkspaceDTO; className?: string }) {
+  const t = useTranslations("Workspace");
+  const customer = data.viewer.role === "customer";
   const { ranks, progress, order, updates } = data;
   const games = progress.kind === "games" && progress.games ? progress.games : null;
   const pct = progress.percent;
   const unsupported = ranks.tracking === "unsupported";
 
   // Current rank: the booster's latest update (Riot tracking is off).
-  let currentEmptyTitle = "No update yet";
+  let currentEmptyTitle = t("noUpdateYet");
   let currentEmptyText =
-    data.viewer.role === "booster" ? "Post the current rank with “Update rank”." : "Your booster posts the current rank after each session.";
+    data.viewer.role === "booster" ? "Post the current rank with “Update rank”." : t("boosterPostsRank");
   if (unsupported) {
-    currentEmptyTitle = "Not tracked";
-    currentEmptyText = `${order.gameName} has no ranks for this service. Your booster keeps you updated in chat.`;
+    currentEmptyTitle = t("notTrackedTitle");
+    currentEmptyText = t("noRanksForService", { game: order.gameName });
   }
 
   let caption: string;
   if (games) {
     caption =
       progress.status === "waiting"
-        ? `Waiting for the first update (after each game)`
+        ? t("waitingFirstUpdate")
         : progress.status === "complete"
-          ? `All ${games.total} ${games.unit} done`
-          : `${games.done} of ${games.total} ${games.unit} done`;
+          ? t("allDone", { total: games.total, unit: games.unit })
+          : t("countDone", { done: games.done, total: games.total, unit: games.unit });
   } else if (unsupported) {
-    caption = ranks.start ? "Ordered progression" : "Target rank";
+    caption = ranks.start ? t("orderedProgression") : t("targetRank");
   } else {
     switch (progress.status) {
       case "complete":
-        caption = "Target reached (reported by the booster)";
+        caption = t("targetReached");
         break;
       case "in_progress":
-        caption = progress.stepsDelta && progress.stepsDelta > 0 ? `+${progress.stepsDelta} division${progress.stepsDelta === 1 ? "" : "s"} since the start` : "In progress";
+        caption = progress.stepsDelta && progress.stepsDelta > 0 ? t("divisionsSinceStart", { n: progress.stepsDelta }) : t("inProgress");
         break;
       case "invalid":
-        caption = "Target is not above the starting rank";
+        caption = t("targetNotAbove");
         break;
       case "waiting":
-        caption = "Waiting for the first rank update";
+        caption = t("waitingFirstRank");
         break;
       default:
-        caption = ranks.current ? "Latest rank from your booster" : "Progress appears with the first rank update";
+        caption = ranks.current ? t("latestRank") : t("progressAppears");
     }
   }
   const showBar = !!games || (progress.kind !== "none" && !unsupported);
@@ -174,7 +177,7 @@ export function RankProgressPanel({ data, className }: { data: WorkspaceDTO; cla
 
   return (
     <section
-      aria-label="Rank progression"
+      aria-label={t("rankProgression")}
       className={cn(
         "relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#10121a]",
         className
@@ -190,7 +193,7 @@ export function RankProgressPanel({ data, className }: { data: WorkspaceDTO; cla
       <header className="relative flex shrink-0 items-center justify-between gap-2 px-4 pt-3">
         <h2 className="flex items-center gap-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
           <TrendingUp className="size-3.5 text-[var(--g-accent)]" />
-          {games ? GAME_COUNT_TEXT[games.kind].progress : "Rank progression"}
+          {games ? (customer ? t(`countProgress.${games.kind}` as Parameters<typeof t>[0]) : GAME_COUNT_TEXT[games.kind].progress) : t("rankProgression")}
         </h2>
         {updates.selfCheck ? (
           <a
@@ -209,11 +212,11 @@ export function RankProgressPanel({ data, className }: { data: WorkspaceDTO; cla
 
       <div className="relative grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-2 px-3 pb-4 pt-2 sm:gap-4 sm:px-5">
         <RankBlock
-          heading={unsupported || games ? "Starting rank" : "Current rank"}
+          heading={unsupported || games ? t("startingRank") : t("currentRank")}
           points={updates.pointsLabel}
           rank={unsupported || games ? ranks.start : ranks.current}
-          emptyTitle={games ? "Not given" : currentEmptyTitle}
-          emptyText={games ? "The customer did not choose a rank." : currentEmptyText}
+          emptyTitle={games ? t("notGiven") : currentEmptyTitle}
+          emptyText={games ? t("noRankChosen") : currentEmptyText}
           accent="current"
           showLp={!games}
         />
@@ -228,7 +231,7 @@ export function RankProgressPanel({ data, className }: { data: WorkspaceDTO; cla
             <div
               className="relative h-2.5 w-full overflow-hidden rounded-full bg-white/[0.07] ring-1 ring-inset ring-white/[0.04]"
               role="progressbar"
-              aria-label="Order progress"
+              aria-label={t("orderProgress")}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={pct ?? undefined}
@@ -255,19 +258,19 @@ export function RankProgressPanel({ data, className }: { data: WorkspaceDTO; cla
                 {progress.lpDelta} LP
               </Pill>
             )}
-            {progress.demoted && <Pill tone="red" className="px-1.5 py-0 text-[10px]">Below start</Pill>}
-            {progress.stale && <Pill tone="amber" className="px-1.5 py-0 text-[10px]">No update for 24h</Pill>}
+            {progress.demoted && <Pill tone="red" className="px-1.5 py-0 text-[10px]">{t("belowStart")}</Pill>}
+            {progress.stale && <Pill tone="amber" className="px-1.5 py-0 text-[10px]">{t("noUpdate24h")}</Pill>}
           </div>
         </div>
 
         {games ? (
-          <CountBlock heading={GAME_COUNT_TEXT[games.kind].ordered} total={games.total} unit={games.unit} />
+          <CountBlock heading={customer ? t(`countOrdered.${games.kind}` as Parameters<typeof t>[0]) : GAME_COUNT_TEXT[games.kind].ordered} total={games.total} unit={games.unit} />
         ) : (
           <RankBlock
-            heading="Target rank"
+            heading={t("targetRank")}
             rank={ranks.target}
-            emptyTitle="No target rank"
-            emptyText="This service has no rank target."
+            emptyTitle={t("noTargetRank")}
+            emptyText={t("noTargetRankText")}
             accent="target"
             showLp={false}
           />

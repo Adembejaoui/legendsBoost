@@ -3,6 +3,7 @@
 import { Gamepad2, Percent, Trophy, TrendingUp } from "lucide-react";
 import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 function Tile({
   icon,
@@ -42,12 +43,13 @@ function Tile({
  * sessions count, as everywhere else in the workspace.
  */
 export function StatTiles({ data, className }: { data: WorkspaceDTO; className?: string }) {
+  const t = useTranslations("Workspace");
   const page = data.matches;
   const counted = page.matches.filter((m) => m.playedBy === "BOOSTER");
   const wins = counted.filter((m) => m.win).length;
   const losses = counted.length - wins;
   const partial = page.total > page.matches.length;
-  const scope = partial ? `last ${page.matches.length} games` : undefined;
+  const scope = partial ? t("lastGames", { n: page.matches.length }) : undefined;
   const tracked = data.ranks.tracking === "riot";
   const winRate = counted.length ? Math.round((wins / counted.length) * 100) : null;
   const lp = data.progress.lpDelta;
@@ -55,10 +57,10 @@ export function StatTiles({ data, className }: { data: WorkspaceDTO; className?:
 
   return (
     <div className={cn("grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4", className)}>
-      <Tile icon={<Gamepad2 className="size-3" />} label="Games" value={tracked ? page.total : "—"} sub={tracked ? "played for this order" : "not tracked for this game"} />
+      <Tile icon={<Gamepad2 className="size-3" />} label={t("games")} value={tracked ? page.total : "—"} sub={tracked ? t("gamesSub") : t("notTracked")} />
       <Tile
         icon={<Trophy className="size-3" />}
-        label="Record"
+        label={t("record")}
         value={
           tracked ? (
             <>
@@ -72,20 +74,20 @@ export function StatTiles({ data, className }: { data: WorkspaceDTO; className?:
       />
       <Tile
         icon={<Percent className="size-3" />}
-        label="Win rate"
+        label={t("winRate")}
         value={winRate === null ? "—" : `${winRate}%`}
         tone={winRate === null ? "default" : winRate >= 50 ? "good" : "bad"}
         sub={scope}
       />
       {winsOrder ? (
-        <Tile icon={<TrendingUp className="size-3" />} label="Wins done" value={`${winsOrder.attributed}/${winsOrder.ordered ?? "?"}`} sub="ordered wins" />
+        <Tile icon={<TrendingUp className="size-3" />} label={t("winsDone")} value={`${winsOrder.attributed}/${winsOrder.ordered ?? "?"}`} sub={t("orderedWins")} />
       ) : (
         <Tile
           icon={<TrendingUp className="size-3" />}
-          label="LP gained"
+          label={t("lpGained")}
           value={lp === null ? "—" : `${lp > 0 ? "+" : ""}${lp}`}
           tone={lp === null || lp === 0 ? "default" : lp > 0 ? "good" : "bad"}
-          sub={lp === null ? "after the first ranked games" : "since the start"}
+          sub={lp === null ? t("lpAfterFirst") : t("sinceStart")}
         />
       )}
     </div>

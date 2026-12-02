@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter, Link } from "@/i18n/navigation";
 import { $Enums } from "@/app/generated/prisma/client";
 import { formatStatusLabel } from "@/lib/orders/status-display";
+import { useTranslations } from "next-intl";
 
 interface CustomerOrderFilterProps {
   options: Array<{ label: string; value: string }>;
@@ -11,6 +12,7 @@ interface CustomerOrderFilterProps {
 }
 
 export function CustomerOrderFilter({ options, selectedValue }: CustomerOrderFilterProps) {
+  const t = useTranslations("Customer");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -57,7 +59,7 @@ export function CustomerOrderFilter({ options, selectedValue }: CustomerOrderFil
           href={buildClearHref(pathname, searchParams)}
           className="ms-2 rounded-lg px-3 py-2.5 text-sm text-zinc-400 transition hover:bg-white/10 hover:text-white"
         >
-          Clear
+          {t("clear")}
         </Link>
       )}
     </div>

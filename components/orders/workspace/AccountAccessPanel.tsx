@@ -7,6 +7,7 @@ import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { useToast } from "@/components/ui/toast";
 import { OPEN_RANK_UPDATE_EVENT } from "./ProgressUpdatesPanel";
 import { PanelOrSection, Pill } from "./Panel";
+import { useTranslations } from "next-intl";
 
 /** Revealed credentials are wiped from memory after this long. */
 const REVEAL_TTL_MS = 60_000;
@@ -25,6 +26,7 @@ function when(iso: string | null) {
  *  - Admin: status + remove.
  */
 export function AccountAccessPanel({ data, embedded = false }: { data: WorkspaceDTO; embedded?: boolean }) {
+  const t = useTranslations("Workspace");
   const c = data.credentials;
   const router = useRouter();
   const { toast } = useToast();
@@ -59,28 +61,28 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
         body: JSON.stringify({ username, password }),
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error ?? "Could not save");
+      if (!res.ok) throw new Error(body.error ?? t("saveFailed"));
       setUsername("");
       setPassword("");
       setEditing(false);
-      toast({ type: "success", title: "Account details saved securely" });
+      toast({ type: "success", title: t("loginSaved") });
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save");
+      setError(err instanceof Error ? err.message : t("saveFailed"));
     } finally {
       setBusy(null);
     }
   }
 
   async function remove() {
-    if (!window.confirm("Remove the saved account login from this order?")) return;
+    if (!window.confirm(t("removeLoginConfirm"))) return;
     setBusy("delete");
     setError(null);
     try {
       const res = await fetch(`/api/orders/${data.order.id}/account-credentials`, { method: "DELETE" });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? "Could not remove");
-      toast({ type: "info", title: "Account details removed" });
+      toast({ type: "info", title: t("loginRemoved") });
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not remove");
@@ -177,16 +179,16 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
   const customerSessionNotice =
     isCustomer && s.open ? (
       <p className="mb-3 rounded-lg border border-amber-400/30 bg-amber-400/10 p-2.5 text-xs text-amber-200">
-        Your booster is playing now (since {when(s.open.startedAt)}). Please do not log in to your account until the session ends.
+        {t("boosterPlayingNow", { since: when(s.open.startedAt) ?? "" })}
       </p>
     ) : null;
 
   if (c.duo) {
     return (
-      <PanelOrSection embedded={embedded} dense title="Account login" icon={<KeyRound className="size-3.5" />}>
+      <PanelOrSection embedded={embedded} dense title={t("accountLogin")} icon={<KeyRound className="size-3.5" />}>
         {sessionBlock}
         {customerSessionNotice}
-        <p className="text-sm text-zinc-400">Duo order: you play together, so no account login is shared.</p>
+        <p className="text-sm text-zinc-400">{t("duoNoLogin")}</p>
       </PanelOrSection>
     );
   }
@@ -206,24 +208,24 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
     <PanelOrSection
       embedded={embedded}
       dense
-      title="Account login"
+      title={t("accountLogin")}
       icon={<KeyRound className="size-3.5" />}
-      action={c.saved ? <Pill tone="green"><ShieldCheck className="size-3" /> Saved</Pill> : <Pill tone="amber">Missing</Pill>}
+      action={c.saved ? <Pill tone="green"><ShieldCheck className="size-3" /> {t("saved")}</Pill> : <Pill tone="amber">{t("missing")}</Pill>}
     >
       {sessionBlock}
       {customerSessionNotice}
       {!c.configured && (
-        <p role="alert" className="mb-2 text-xs text-rose-300">Secure storage is not configured on the server yet.</p>
+        <p role="alert" className="mb-2 text-xs text-rose-300">{t("storageMissing")}</p>
       )}
 
       {showForm ? (
         <form onSubmit={save} className="space-y-2.5" autoComplete="off">
           <label className="block">
-            <span className="mb-1 block text-xs text-zinc-500">Login username (not your Riot ID)</span>
+            <span className="mb-1 block text-xs text-zinc-500">{t("loginUsername")}</span>
             <input className={input} value={username} onChange={(e) => setUsername(e.target.value)} required maxLength={100} autoComplete="off" spellCheck={false} />
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs text-zinc-500">Password</span>
+            <span className="mb-1 block text-xs text-zinc-500">{t("password")}</span>
             <div className="relative">
               <input
                 className={`${input} pe-9`}
@@ -234,26 +236,24 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
                 maxLength={200}
                 autoComplete="new-password"
               />
-              <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute end-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300" aria-label={showPw ? "Hide password" : "Show password"}>
+              <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute end-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300" aria-label={showPw ? t("hidePassword") : t("showPassword")}>
                 {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
             </div>
           </label>
           <p className="flex gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5 text-[11px] leading-relaxed text-zinc-400">
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-[var(--g-accent)]" />
-            Encrypted before it is stored. Only your booster can open it while working on this order, every view is logged
-            below, and it is deleted automatically when the order is completed or cancelled. Turn off 2-step verification
-            for the boost and change your password afterwards.
+            {t("loginEncrypted")}
           </p>
           {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
           <div className="flex gap-2">
             <button type="submit" disabled={busy !== null || !c.configured} className="inline-flex items-center gap-2 rounded-lg bg-[var(--g-accent)] px-3.5 py-2 text-sm font-semibold text-[#0A0E14] hover:bg-[var(--g-hover)] disabled:opacity-60">
               {busy === "save" && <Loader2 className="size-4 animate-spin" />}
-              Save securely
+              {t("saveSecurely")}
             </button>
             {c.saved && (
               <button type="button" onClick={() => setEditing(false)} className="rounded-lg border border-white/10 px-3.5 py-2 text-sm text-zinc-300 hover:bg-white/5">
-                Cancel
+                {t("cancel")}
               </button>
             )}
           </div>
@@ -275,14 +275,14 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
             </div>
           ) : (
             <p className="text-sm text-zinc-300">
-              Username <span className="font-mono text-white">{c.usernameHint}</span> · password hidden
+              {t("username")} <span className="font-mono text-white">{c.usernameHint}</span> · {t("passwordHidden")}
             </p>
           )}
           <p className="text-[11px] text-zinc-500">
-            Updated {when(c.updatedAt)}
+            {t("updatedOn", { date: when(c.updatedAt) ?? "" })}
             {c.revealCount > 0
-              ? ` · viewed by the booster ${c.revealCount} time${c.revealCount > 1 ? "s" : ""}, last ${when(c.lastRevealedAt)}`
-              : " · not viewed yet"}
+              ? ` · ${t("viewedTimes", { count: c.revealCount, last: when(c.lastRevealedAt) ?? "" })}`
+              : ` · ${t("notViewed")}`}
           </p>
           {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
           <div className="flex flex-wrap gap-2">
@@ -294,12 +294,12 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
             )}
             {c.canEdit && (
               <button type="button" onClick={() => setEditing(true)} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-200 hover:bg-white/5">
-                Replace
+                {t("replace")}
               </button>
             )}
             {c.canDelete && (
               <button type="button" onClick={() => void remove()} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-400 hover:bg-white/5 hover:text-rose-300 disabled:opacity-60">
-                <Trash2 className="size-3.5" /> Remove
+                <Trash2 className="size-3.5" /> {t("remove")}
               </button>
             )}
           </div>
@@ -314,7 +314,7 @@ export function AccountAccessPanel({ data, embedded = false }: { data: Workspace
       ) : (
         <p className="text-sm text-zinc-500">
           {isCustomer
-            ? "This order is finished; account details are no longer kept."
+            ? t("loginGone")
             : "The customer has not added the account login yet. Ask them in the chat."}
         </p>
       )}

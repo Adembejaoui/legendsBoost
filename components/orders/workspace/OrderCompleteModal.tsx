@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PartyPopper, X } from "lucide-react";
 import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { CashbackEarned, ReviewForm, TipForm } from "./FeedbackPanel";
+import { useTranslations } from "next-intl";
 
 /**
  * Customer, completed order (client 2026-11-24): "Your order is complete"
@@ -12,6 +13,7 @@ import { CashbackEarned, ReviewForm, TipForm } from "./FeedbackPanel";
  * same review, tip and cashback stay in the order's "Review and tip" panel.
  */
 export function OrderCompleteModal({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
   const f = data.feedback;
   const eligible = data.viewer.role === "customer" && data.order.status === "COMPLETED" && f.canReview;
   // Closed by the customer for this visit; gone for good once reviewed (eligible turns false).
@@ -48,7 +50,7 @@ export function OrderCompleteModal({ data }: { data: WorkspaceDTO }) {
       className="m-auto max-h-[calc(100dvh-32px)] w-[min(480px,calc(100vw-32px))] overflow-y-auto rounded-2xl border border-white/10 bg-[#13151d] p-0 text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-[2px]"
     >
       <div className="relative space-y-4 p-5 text-sm">
-        <button type="button" onClick={close} aria-label="Close" className="absolute end-3 top-3 rounded-md p-1 text-zinc-400 hover:bg-white/5 hover:text-white">
+        <button type="button" onClick={close} aria-label={t("close")} className="absolute end-3 top-3 rounded-md p-1 text-zinc-400 hover:bg-white/5 hover:text-white">
           <X className="size-4" />
         </button>
         <div className="flex items-center gap-3 pe-6">
@@ -57,9 +59,9 @@ export function OrderCompleteModal({ data }: { data: WorkspaceDTO }) {
           </span>
           <div>
             <h2 id="order-complete-title" className="text-base font-semibold">
-              Your order is complete
+              {t("completeTitle")}
             </h2>
-            <p className="text-xs text-zinc-400">Order #{data.order.id.slice(-8).toUpperCase()}. Thanks for trusting us.</p>
+            <p className="text-xs text-zinc-400">{t("completeText", { id: data.order.id.slice(-8).toUpperCase() })}</p>
           </div>
         </div>
 
@@ -72,7 +74,7 @@ export function OrderCompleteModal({ data }: { data: WorkspaceDTO }) {
         ) : null}
         <div className="flex justify-end">
           <button type="button" onClick={close} className="rounded-lg border border-white/10 px-3.5 py-2 text-xs text-zinc-300 hover:bg-white/5">
-            Later
+            {t("later")}
           </button>
         </div>
       </div>

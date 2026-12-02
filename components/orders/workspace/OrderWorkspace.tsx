@@ -21,6 +21,8 @@ import { ProgressUpdatesPanel } from "./ProgressUpdatesPanel";
 import { OrderControls } from "./OrderControls";
 import { Pill, ORDER_STATUS_TONE } from "./Panel";
 import { gameThemeStyle } from "./game-theme";
+import { useLocale, useTranslations } from "next-intl";
+import { useCatalogText } from "@/lib/i18n/catalog";
 
 const STATUS_POLL_MS = 15_000;
 
@@ -72,6 +74,8 @@ const BACK_HREF = {
 };
 
 function PausedBanner({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
+  const locale = useLocale();
   if (data.order.status !== "PAUSED") return null;
   const since = data.pause?.since ? new Date(data.pause.since) : null;
   const byCustomer = data.pause?.byCustomer ?? false;
@@ -80,14 +84,14 @@ function PausedBanner({ data }: { data: WorkspaceDTO }) {
   let headline: string;
   let body: string;
   if (role === "booster") {
-    headline = byCustomer ? "Order paused by the customer. Stop boosting immediately." : "This order is paused. Stop boosting.";
-    body = "Do not continue playing on the customer's account until the order is resumed. Completing and abandoning are disabled while paused.";
+    headline = byCustomer ? t("pausedBoosterByCustomer") : t("pausedBooster");
+    body = t("pausedBoosterBody");
   } else if (role === "customer") {
-    headline = "You paused this order.";
-    body = "Your booster has been told to stop playing on your account. Resume whenever you're ready; your progress is kept.";
+    headline = t("pausedCustomer");
+    body = t("pausedCustomerBody");
   } else {
-    headline = byCustomer ? "Paused by the customer." : "This order is paused.";
-    body = "The booster cannot complete or abandon it until the customer resumes it.";
+    headline = byCustomer ? t("pausedAdminByCustomer") : t("pausedAdmin");
+    body = t("pausedAdminBody");
   }
 
   return (
@@ -96,13 +100,13 @@ function PausedBanner({ data }: { data: WorkspaceDTO }) {
       className="flex shrink-0 items-start gap-3 rounded-xl border border-amber-400/40 bg-amber-400/[0.09] px-3 py-2 sm:items-center"
     >
       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-black tracking-[0.12em] text-[#0A0E14] sm:mt-0">
-        <PauseCircle className="size-3.5" /> PAUSED
+        <PauseCircle className="size-3.5" /> {t("pausedBadge")}
       </span>
       <p className="min-w-0 text-[13px] leading-snug text-amber-100">
         <span className="font-semibold">{headline}</span> <span className="text-amber-100/80">{body}</span>
         {since && (
           <span className="ms-1 whitespace-nowrap text-[11px] text-amber-200/60">
-            Since {since.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
+            {t("since", { date: since.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }) })}
           </span>
         )}
       </p>
@@ -137,6 +141,7 @@ type DetailsTab = "order" | "account";
 /** Order details and account, as one card with two tabs (no long scrolling column). */
 function DetailsCard({ data, className }: { data: WorkspaceDTO; className?: string }) {
   // Boosters mostly need the account (login, Riot ID); customers the order.
+  const tw = useTranslations("Workspace");
   const [tab, setTab] = useState<DetailsTab>(data.viewer.role === "booster" ? "account" : "order");
   // Client PDF 2026-11-21: the first time a customer opens a paid order, show
   // the Account tab (where they add their login). Remembered per browser.
@@ -155,15 +160,15 @@ function DetailsCard({ data, className }: { data: WorkspaceDTO; className?: stri
   }, [data.viewer.role, data.order.id]);
   const hasPrefs = data.preferences.roles.length > 0 || data.preferences.champions.length > 0;
   const tabs: { id: DetailsTab; label: string; icon: React.ReactNode }[] = [
-    { id: "order", label: "Order", icon: <ClipboardList className="size-3.5" /> },
-    { id: "account", label: "Account", icon: <KeyRound className="size-3.5" /> },
+    { id: "order", label: tw("tabOrder"), icon: <ClipboardList className="size-3.5" /> },
+    { id: "account", label: tw("tabAccount"), icon: <KeyRound className="size-3.5" /> },
   ];
   return (
     <section
-      aria-label="Order details and account"
+      aria-label={tw("detailsAria")}
       className={cn("min-h-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0f15]", className)}
     >
-      <div role="tablist" aria-label="Details" className="m-2 grid shrink-0 grid-cols-2 gap-1 rounded-xl bg-black/30 p-1">
+      <div role="tablist" aria-label={tw("details")} className="m-2 grid shrink-0 grid-cols-2 gap-1 rounded-xl bg-black/30 p-1">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -219,6 +224,9 @@ export default function OrderWorkspace({
     const t = setTimeout(() => setView("chat"), 0);
     return () => clearTimeout(t);
   }, []);
+  const t = useTranslations("Workspace");
+  const ts = useTranslations("OrderStatus");
+  const ct = useCatalogText();
   const router = useRouter();
   const { toast } = useToast();
   useLiveOrderRefresh(data.order.id);
@@ -247,15 +255,15 @@ export default function OrderWorkspace({
 
   const participant =
     role === "customer"
-      ? { name: data.people.boosterName, roleLabel: data.people.boosterName ? "Your booster" : "A booster will join once the order is claimed" }
+      ? { name: data.people.boosterName, roleLabel: data.people.boosterName ? t("yourBooster") : t("boosterWillJoin") }
       : role === "booster"
         ? { name: data.people.customerName, roleLabel: "Customer" }
         : { name: `${data.people.customerName ?? "Customer"} · ${data.people.boosterName ?? "no booster"}`, roleLabel: "Customer and booster" };
 
   const views: { id: View; label: string; icon: React.ReactNode }[] = [
-    { id: "progress", label: "Progress", icon: <TrendingUp className="size-4" /> },
-    { id: "details", label: "Details", icon: <LayoutGrid className="size-4" /> },
-    ...(showChat ? [{ id: "chat" as View, label: "Chat", icon: <MessageSquare className="size-4" /> }] : []),
+    { id: "progress", label: t("progress"), icon: <TrendingUp className="size-4" /> },
+    { id: "details", label: t("details"), icon: <LayoutGrid className="size-4" /> },
+    ...(showChat ? [{ id: "chat" as View, label: t("chat"), icon: <MessageSquare className="size-4" /> }] : []),
   ];
   const activeView: View = view === "chat" && !showChat ? "progress" : view;
   const otherName = role === "customer" ? data.people.boosterName : role === "booster" ? data.people.customerName : null;
@@ -300,27 +308,27 @@ export default function OrderWorkspace({
           <Link
             href={BACK_HREF[role]}
             className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-black/20 text-zinc-400 hover:bg-white/5 hover:text-white"
-            aria-label="Back to orders"
+            aria-label={t("backToOrders")}
           >
             <ArrowLeft className="size-4" />
           </Link>
           <div className="min-w-[12rem] flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--g-light)]">
               {data.order.gameName}
-              {data.order.platformLabel ? ` · ${data.order.platformLabel}` : ""}
+              {data.order.platformLabel ? ` · ${ct(data.order.platformLabel)}` : ""}
             </p>
             <div className="flex min-w-0 items-center gap-2">
               <h1 className="truncate text-lg font-extrabold tracking-tight sm:text-xl">
-                {data.order.serviceName} <span className="font-semibold text-zinc-500">#{data.order.shortId}</span>
+                {ct(data.order.serviceName)} <span className="font-semibold text-zinc-500">#{data.order.shortId}</span>
               </h1>
               <Pill tone={ORDER_STATUS_TONE[data.order.status] ?? "neutral"} className="shrink-0">
-                {data.order.statusLabel}
+                {role === "customer" ? ts(data.order.status as Parameters<typeof ts>[0]) : data.order.statusLabel}
               </Pill>
             </div>
             <p className="truncate text-xs text-zinc-400">
               {otherName ? (
                 <>
-                  <span className="text-zinc-500">{role === "customer" ? "Booster" : "Customer"}:</span> <span className="text-zinc-200">{otherName}</span>
+                  <span className="text-zinc-500">{role === "customer" ? t("booster") : t("customer")}:</span> <span className="text-zinc-200">{otherName}</span>
                   {" · "}
                 </>
               ) : null}
@@ -337,7 +345,7 @@ export default function OrderWorkspace({
       <CompletionPanel data={data} />
 
       {/* lg only: switch the left area between progress and details (chat is always visible). */}
-      <div role="tablist" aria-label="Workspace sections" className="hidden shrink-0 gap-1 lg:flex xl:hidden">
+      <div role="tablist" aria-label={t("sections")} className="hidden shrink-0 gap-1 lg:flex xl:hidden">
         {views
           .filter((v) => v.id !== "chat")
           .map((v) => {
@@ -375,7 +383,7 @@ export default function OrderWorkspace({
         <div
           id="ws-progress"
           role="region"
-          aria-label="Progress"
+          aria-label={t("progress")}
           className={cn("min-h-0 flex-col gap-3 [grid-area:main]", progressCls)}
         >
           <RankProgressPanel data={data} />
@@ -383,7 +391,7 @@ export default function OrderWorkspace({
         </div>
 
         {showChat && (
-          <aside id="ws-chat" aria-label="Order chat" className={cn("min-h-0 flex-col [grid-area:main] lg:[grid-area:chat]", chatCls)}>
+          <aside id="ws-chat" aria-label={t("orderChat")} className={cn("min-h-0 flex-col [grid-area:main] lg:[grid-area:chat]", chatCls)}>
             <OrderChat
               fill
               orderId={data.order.id}
@@ -404,7 +412,7 @@ export default function OrderWorkspace({
       {/* Phones and tablets: bottom tab bar. */}
       <nav
         role="tablist"
-        aria-label="Workspace sections"
+        aria-label={t("sections")}
         className="grid shrink-0 grid-flow-col gap-1 rounded-2xl border border-white/[0.08] bg-[#0d0f15] p-1 lg:hidden"
       >
         {views.map((v) => (

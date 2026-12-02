@@ -20,6 +20,7 @@ import {
 import type { ChatConnectionState, OrderLifecycleEvent } from "@/lib/chat/realtime-sync";
 import { useOrderChatRealtime } from "./useOrderChatRealtime";
 import { playMessageSound } from "@/components/realtime/new-order-alert";
+import { useLocale, useTranslations } from "next-intl";
 
 interface OrderChatProps {
   orderId: string;
@@ -41,15 +42,6 @@ interface OrderChatProps {
 const PAGE_SIZE = 50;
 /** Distance from the bottom (px) within which we keep the view pinned. */
 const NEAR_BOTTOM_PX = 120;
-
-const STATUS_LABEL: Record<ChatConnectionState, string> = {
-  connecting: "Connecting…",
-  live: "Live",
-  reconnecting: "Reconnecting…",
-  offline: "Offline",
-  unauthorized: "No access",
-  unavailable: "Live updates unavailable",
-};
 
 const STATUS_DOT: Record<ChatConnectionState, string> = {
   connecting: "bg-amber-400 animate-pulse",
@@ -73,6 +65,8 @@ export function OrderChat({
   fill = false,
   onOrderEvent,
 }: OrderChatProps) {
+  const t = useTranslations("Chat");
+  const locale = useLocale();
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     mergeMessages([], initialMessages.map(normalizeServerMessage))
   );
@@ -167,7 +161,7 @@ export function OrderChat({
 
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
-          throw new Error(data.error || "Failed to send message");
+          throw new Error(data.error || t("sendFailed"));
         }
 
         const data = await res.json();
@@ -176,13 +170,13 @@ export function OrderChat({
           setMessages((prev) => mergeMessages(prev, [confirmed]));
         }
         if (data?.moderated) {
-          toast({ title: "Part of your message was hidden", description: data.notice, type: "destructive" });
+          toast({ title: t("partHidden"), description: data.notice, type: "destructive" });
         }
       } catch (err: unknown) {
         const network = err instanceof TypeError; // fetch() network failure
         const description = network
-          ? "Network error. Check your connection and retry."
-          : (err instanceof Error && err.message) || "Failed to send message";
+          ? t("networkError")
+          : (err instanceof Error && err.message) || t("sendFailed");
         setMessages((prev) => {
           // The realtime echo may already have confirmed it; only mark if still pending.
           const stillPending = prev.some(
@@ -198,7 +192,7 @@ export function OrderChat({
         // A network failure is ambiguous (the server may have committed it);
         // a catch-up shows the message if it was in fact stored.
         if (network) resync();
-        toast({ title: "Message not sent", description, type: "destructive" });
+        toast({ title: t("notSent"), description, type: "destructive" });
       }
     },
     [orderId, resync, toast]
@@ -270,7 +264,7 @@ export function OrderChat({
       setMessages((prev) => mergeMessages(prev, older));
     } catch {
       setOlderError(true);
-      toast({ title: "Error", description: "Failed to load more messages", type: "destructive" });
+      toast({ title: t("error"), description: t("loadMoreFailed"), type: "destructive" });
     } finally {
       setIsLoadingOlder(false);
     }
@@ -289,16 +283,16 @@ export function OrderChat({
     const msgDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
     if (msgDate.getTime() === today.getTime()) {
-      return "Today";
+      return t("today");
     }
 
     const yesterday = new Date(today);
     yesterday.setDate(yesterday.getDate() - 1);
     if (msgDate.getTime() === yesterday.getTime()) {
-      return "Yesterday";
+      return t("yesterday");
     }
 
-    return date.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+    return date.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" });
   };
 
   const shouldShowDateSeparator = (index: number) => {
@@ -331,17 +325,17 @@ export function OrderChat({
               {(participant.name ?? "?").slice(0, 2).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-semibold text-white">{participant.name ?? "Not assigned yet"}</h3>
+              <h3 className="truncate text-sm font-semibold text-white">{participant.name ?? t("notAssigned")}</h3>
               <p className="truncate text-[11px] text-zinc-500">{participant.roleLabel}</p>
             </div>
           </div>
         ) : (
-          <h3 className="font-semibold text-white">Chat</h3>
+          <h3 className="font-semibold text-white">{t("title")}</h3>
         )}
         <div className="flex items-center gap-2 text-xs text-zinc-500" aria-live="polite">
-          <span className="flex items-center gap-1" title={STATUS_LABEL[connectionState]}>
+          <span className="flex items-center gap-1" title={t(`status.${connectionState}` as Parameters<typeof t>[0])}>
             <span className={cn("relative flex h-2 w-2 rounded-full", STATUS_DOT[connectionState])} />
-            {STATUS_LABEL[connectionState]}
+            {t(`status.${connectionState}` as Parameters<typeof t>[0])}
           </span>
         </div>
       </div>
@@ -356,8 +350,8 @@ export function OrderChat({
         <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2 text-xs text-zinc-400">
           <AlertCircle className="size-4 flex-shrink-0" />
           {connectionState === "offline"
-            ? "You're offline. New messages will appear when the connection is restored."
-            : "Live updates are unavailable. Refresh to see new messages."}
+            ? t("offlineBanner")
+            : t("unavailableBanner")}
         </div>
       )}
 
@@ -378,8 +372,8 @@ export function OrderChat({
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-zinc-500">
               <Paperclip className="size-12 mb-2" />
-              <p className="text-sm">No messages yet</p>
-              <p className="text-xs">Start the conversation!</p>
+              <p className="text-sm">{t("noMessages")}</p>
+              <p className="text-xs">{t("startConversation")}</p>
             </div>
           ) : (
             <>
@@ -470,7 +464,7 @@ export function OrderChat({
                                 type="button"
                                 onClick={() => discardMessage(message)}
                                 className="flex items-center gap-0.5 underline hover:text-white"
-                                aria-label="Discard message"
+                                aria-label={t("discard")}
                               >
                                 <X className="size-3" />
                               </button>
@@ -523,7 +517,7 @@ export function OrderChat({
             <textarea
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
-              placeholder={canSend ? "Type a message..." : "You can no longer send messages here"}
+              placeholder={canSend ? t("placeholder") : t("closed")}
               rows={1}
               maxLength={5000}
               className={cn(
@@ -550,7 +544,7 @@ export function OrderChat({
               "bg-violet-500 text-white hover:bg-violet-400",
               "disabled:opacity-50 disabled:cursor-not-allowed"
             )}
-            aria-label="Send message"
+            aria-label={t("send")}
           >
             <Send className="size-4" />
           </button>

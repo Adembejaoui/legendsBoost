@@ -3,6 +3,7 @@
 import { Swords } from "lucide-react";
 import type { WorkspaceDTO } from "@/lib/orders/workspace-types";
 import { Panel, GameArt } from "./Panel";
+import { useTranslations } from "next-intl";
 
 /** League roles; other games can pass their own role list later. */
 const LOL_ROLES = [
@@ -14,6 +15,7 @@ const LOL_ROLES = [
 ];
 
 export function ChampionRolesPanel({ data }: { data: WorkspaceDTO }) {
+  const t = useTranslations("Workspace");
   const { roles, champions } = data.preferences;
   const roleOrder = roles.map((r) => r.id);
   const [primary, secondary, ...rest] = roleOrder;
@@ -21,17 +23,17 @@ export function ChampionRolesPanel({ data }: { data: WorkspaceDTO }) {
   const hasAny = roles.length > 0 || champions.length > 0;
 
   return (
-    <Panel dense title="Champions & roles" icon={<Swords className="size-3.5" />}>
+    <Panel dense title={t("championsRoles")} icon={<Swords className="size-3.5" />}>
       {!hasAny ? (
-        <p className="text-sm text-zinc-500">No champion or role preference — the booster may play any.</p>
+        <p className="text-sm text-zinc-500">{t("noPreference")}</p>
       ) : (
         <>
           {roles.length > 0 && (
             <div className="mb-3">
-              <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">Roles</p>
+              <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">{t("roles")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {(known.length ? known : roles.map((r) => ({ ...r, glyph: r.label[0] }))).map((r) => {
-                  const rank = r.id === primary ? "Primary" : r.id === secondary ? "Secondary" : rest.includes(r.id) ? "Also" : null;
+                  const rank = r.id === primary ? t("primary") : r.id === secondary ? t("secondary") : rest.includes(r.id) ? t("also") : null;
                   const active = rank !== null;
                   return (
                     <div
@@ -56,7 +58,7 @@ export function ChampionRolesPanel({ data }: { data: WorkspaceDTO }) {
           )}
           {champions.length > 0 && (
             <div>
-              <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">Champions</p>
+              <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">{t("champions")}</p>
               <ul className="grid grid-cols-4 gap-2">
                 {champions.map((c) => (
                   <li key={c.id} className="flex flex-col items-center gap-1">

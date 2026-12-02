@@ -8,6 +8,7 @@ import { iconMap, getNavigation } from "@/lib/dashboard/navigation";
 import type { UserRole } from "@/lib/dashboard/navigation";
 import { ToastProvider } from "@/components/ui/toast";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { useTranslations } from "next-intl";
 
 export interface DashboardUser {
   id: string;
@@ -26,6 +27,7 @@ function isActive(pathname: string, href: string) {
 }
 
 export function DashboardSidebar({ role, user, onNavigate }: { role: UserRole; user: DashboardUser; onNavigate?: () => void }) {
+  const t = useTranslations("Customer");
   const pathname = usePathname();
   const nav = getNavigation(role);
   const initials = (user.name || user.email || "?").slice(0, 2).toUpperCase();
@@ -54,7 +56,8 @@ export function DashboardSidebar({ role, user, onNavigate }: { role: UserRole; u
               )}
             >
               {Icon && <Icon className="size-5" />}
-              {item.label}
+              {/* Customer screens are translated (2026-12-02); booster and admin stay in English. */}
+              {role === "CUSTOMER" ? t(`nav.${item.id}` as Parameters<typeof t>[0]) : item.label}
             </Link>
           );
         })}
@@ -76,7 +79,7 @@ export function DashboardSidebar({ role, user, onNavigate }: { role: UserRole; u
         <form action="/api/auth/signout" method="POST" className="mt-3 w-full">
           <button className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200">
             <LogOut className="size-4" />
-            Sign out
+            {t("signOut")}
           </button>
         </form>
       </div>
@@ -103,16 +106,17 @@ function formatMinor(amount: number, currency: string) {
 
 /** Small header card: the customer's cashback balance, links to the cashback page. */
 function CashbackBadge({ balances }: { balances: { amount: number; currency: string }[] }) {
+  const t = useTranslations("Customer");
   const text = balances.map((b) => formatMinor(b.amount, b.currency)).join(" · ");
   return (
     <Link
       href="/dashboard/customer/cashback"
-      title="Cashback balance: use it at checkout"
+      title={t("cashbackBadgeTitle")}
       className="flex items-center gap-2 rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1.5 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15"
     >
       <Wallet className="size-4 shrink-0 text-emerald-300" />
       <span className="flex flex-col leading-tight">
-        <span className="hidden text-[10px] uppercase tracking-[0.12em] text-emerald-300/80 sm:block">Cashback</span>
+        <span className="hidden text-[10px] uppercase tracking-[0.12em] text-emerald-300/80 sm:block">{t("cashbackTitle")}</span>
         <span className="text-sm font-semibold tabular-nums text-emerald-100">{text}</span>
       </span>
     </Link>
@@ -120,6 +124,7 @@ function CashbackBadge({ balances }: { balances: { amount: number; currency: str
 }
 
 export function DashboardShell({ role, user, children, initialUnreadCount = 0, cashback = null }: DashboardShellProps) {
+  const t = useTranslations("Customer");
   const [open, setOpen] = useState(false);
   return (
     <ToastProvider>
@@ -145,7 +150,7 @@ export function DashboardShell({ role, user, children, initialUnreadCount = 0, c
                   <button className="md:hidden p-2 text-zinc-200" onClick={() => setOpen(true)} aria-label="Open navigation">
                     <Menu className="size-5" />
                   </button>
-                  <span className="text-sm font-medium text-zinc-300">Dashboard</span>
+                  <span className="text-sm font-medium text-zinc-300">{role === "CUSTOMER" ? t("dashboard") : "Dashboard"}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   {role === "CUSTOMER" && cashback && cashback.length > 0 ? <CashbackBadge balances={cashback} /> : null}
