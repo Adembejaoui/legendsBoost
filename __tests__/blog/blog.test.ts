@@ -27,7 +27,7 @@ import {
   updateBlogPost,
 } from "@/lib/blog/service";
 import { setBlogImageStoreForTest, uploadBlogImage } from "@/lib/blog/images";
-import { splitBody, tableOfContents, isAllowedImage } from "@/lib/blog/content";
+import { splitBody, tableOfContents, isAllowedImage, slugify } from "@/lib/blog/content";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 import { POST as createRoute } from "@/app/api/admin/blog/route";
 import { GET as imageRoute } from "@/app/api/blog/images/[imageId]/route";
@@ -159,6 +159,12 @@ describe("content", () => {
       { id: "ete-lp-gains", text: "Été & LP gains!" },
       { id: "second", text: "Second" },
     ]);
+    // Arabic headings keep their letters, so each gets its own anchor.
+    const ar = tableOfContents("## من أين تأتي نقاط LP\n## كيف تصلح قلة نقاط LP\n## ملخص سريع");
+    expect(new Set(ar.map((h) => h.id)).size).toBe(3);
+    expect(ar[2].id).toBe("ملخص-سريع");
+    expect(slugify("Été & LP gains!")).toBe("ete-lp-gains");
+    expect(slugify("ملخص سريع")).toBe("section");
     expect(readingMinutes("word ".repeat(1100))).toBe(5);
   });
 

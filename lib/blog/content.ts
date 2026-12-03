@@ -32,17 +32,22 @@ export function splitBody(body: string): BodyBlock[] {
   return blocks;
 }
 
-/** Anchor id for a heading ("LP gains, explained!" -> "lp-gains-explained"). */
+/** Letters and digits of any script, accents and vowel marks dropped, joined by "-". */
+function dashed(text: string, keep: RegExp): string {
+  return text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(keep, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Anchor id for a heading ("LP gains, explained!" -> "lp-gains-explained").
+ * Non-Latin letters are kept, so Arabic headings get distinct ids.
+ */
 export function headingId(text: string): string {
-  return (
-    text
-      .normalize("NFKD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 80) || "section"
-  );
+  return dashed(text, /[^\p{L}\p{N}]+/gu).slice(0, 80) || "section";
 }
 
 /** "## " headings for the table of contents (code blocks skipped). */
@@ -72,5 +77,6 @@ export function isInternalHref(href: string): boolean {
 
 /** Plain-text summary length for search results. */
 export function slugify(text: string): string {
-  return headingId(text).slice(0, 100);
+  // Post addresses stay Latin-only (the slug rule allows a-z, 0-9 and "-").
+  return dashed(text, /[^a-z0-9]+/g).slice(0, 100) || "section";
 }
