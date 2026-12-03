@@ -45,3 +45,6 @@ vi.mock("@/lib/pricing/volume-discount", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/pricing/volume-discount")>()),
   DEFAULT_VOLUME_TIERS: [],
 }));
+
+// next/font only works inside Next.js: components get plain class names in tests.
+vi.mock("@/lib/fonts", () => ({ display: { className: "font-display" }, reading: { className: "font-reading" } }));

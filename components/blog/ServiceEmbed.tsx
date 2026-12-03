@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getOfferWithTemplate } from '@/lib/catalog/catalog-utils'
@@ -18,11 +17,11 @@ export async function ServiceEmbed({ gameSlug, serviceSlug }: { gameSlug: string
   const title = ct(entry.offer.title ?? entry.template.title)
   return (
     <aside
-      className="not-prose my-8 flex flex-col gap-4 rounded-xl border border-violet-400/25 bg-gradient-to-br from-[#1d1634] to-[#12131a] p-5 sm:flex-row sm:items-center sm:justify-between"
+      className="not-prose my-10 flex flex-col gap-4 rounded-xl border border-white/[0.08] bg-[#11131a] p-5 font-sans shadow-[inset_3px_0_0_var(--accent)] sm:flex-row sm:items-center sm:justify-between"
       aria-label={title}
     >
       <div className="min-w-0">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-violet-300">{entry.game.name}</p>
+        <p className="text-sm font-semibold text-[var(--accent)]">{entry.game.name}</p>
         <p className="mt-1 text-lg font-semibold text-white">{title}</p>
         <p className="mt-1 text-sm text-zinc-400">{ct(entry.offer.description ?? entry.template.description)}</p>
       </div>
@@ -38,7 +37,6 @@ export async function ServiceEmbed({ gameSlug, serviceSlug }: { gameSlug: string
           className="inline-flex items-center gap-1.5 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-400"
         >
           {t('order')}
-          <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
     </aside>

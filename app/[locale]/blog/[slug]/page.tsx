@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server'
-import { ArrowRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { BlogMarkdown } from '@/components/blog/BlogMarkdown'
 import { ServiceEmbed } from '@/components/blog/ServiceEmbed'
-import { PostCard } from '@/components/blog/PostCard'
+import { PostCard, postAccent } from '@/components/blog/PostCard'
+import { ArticleContents, ReadingProgress, ShareActions } from '@/components/blog/ArticleChrome'
+import { display, reading } from '@/lib/fonts'
+import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { getGame } from '@/lib/catalog/games'
@@ -80,93 +83,142 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     publisher: { '@type': 'Organization', name: 'LegendsBoost' },
   }
 
+  const accent = postAccent(post.gameSlug)
+  const url = new URL(localizedPath(`/blog/${post.slug}`, locale), base).toString()
+
   return (
     <>
       <SiteHeader />
-      <main className="pb-24 pt-28 sm:pt-32">
+      <main className="pb-24 pt-24 sm:pt-28" style={{ ['--accent' as string]: accent }}>
         {/* Structured data for search engines (escaped: no "<" can close the script). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-        <article className="mx-auto max-w-3xl px-5 sm:px-8">
-          <Link href="/blog" className="text-sm text-zinc-400 hover:text-white">
-            ← {t('backToBlog')}
-          </Link>
-          <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+        <ReadingProgress targetId="article-body" />
+
+        <header className="mx-auto max-w-6xl px-4 pt-6 sm:px-8">
+          <nav aria-label={t('breadcrumb')} className="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
+            <Link href="/blog" className="inline-flex items-center gap-1.5 hover:text-white">
+              <ArrowLeft className="size-4" aria-hidden />
+              {t('backToBlog')}
+            </Link>
             {game ? (
-              <Link
-                href={`/blog?game=${game.slug}`}
-                className="rounded-full px-2 py-0.5 font-medium uppercase tracking-[0.12em]"
-                style={{ backgroundColor: `${game.accent}22`, color: game.accent }}
-              >
-                {game.name}
-              </Link>
-            ) : null}
-            <time dateTime={post.publishedAt}>{format.dateTime(published, { dateStyle: 'long' })}</time>
-            <span aria-hidden>·</span>
-            <span>{t('minutes', { count: post.readingMinutes })}</span>
-            {showUpdated ? (
               <>
-                <span aria-hidden>·</span>
-                <span>{t('updated', { date: format.dateTime(updated, { dateStyle: 'long' }) })}</span>
+                <span aria-hidden className="text-zinc-700">/</span>
+                <Link href={`/blog?game=${game.slug}`} className="font-semibold hover:underline" style={{ color: accent }}>
+                  {game.name}
+                </Link>
               </>
             ) : null}
-          </div>
-          <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">{post.title}</h1>
-          <p className="mt-4 text-lg leading-8 text-zinc-400">{post.excerpt}</p>
-          {post.authorName ? <p className="mt-4 text-sm text-zinc-500">{t('by', { name: post.authorName })}</p> : null}
-
-          {post.coverImageId ? (
-            // eslint-disable-next-line @next/next/no-img-element -- uploaded blog image, served by our own route
-            <img src={blogImageUrl(post.coverImageId)} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-white/10 object-cover" />
-          ) : null}
-
-          {toc.length >= 2 ? (
-            <nav className="mt-10 rounded-xl border border-white/10 bg-[#111319] p-5" aria-label={t('contents')}>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">{t('contents')}</p>
-              <ol className="mt-3 space-y-1.5 text-sm">
-                {toc.map((h) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`} className="text-zinc-300 hover:text-white">
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          ) : null}
-
-          <div className="mt-6">
-            {blocks.map((b, i) =>
-              b.type === 'markdown' ? <BlogMarkdown key={i} text={b.text} /> : <ServiceEmbed key={i} gameSlug={b.gameSlug} serviceSlug={b.serviceSlug} />,
-            )}
-          </div>
-
-          {post.tags.length ? (
-            <div className="mt-10 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`} className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400 hover:text-white">
-                  #{tag}
-                </Link>
-              ))}
+          </nav>
+          <h1 className={cn(display.className, 'mt-5 max-w-[20ch] text-[2.75rem] font-semibold leading-[0.92] tracking-tight text-white sm:text-7xl')}>{post.title}</h1>
+          <p className="mt-5 max-w-[60ch] text-lg leading-8 text-zinc-400">{post.excerpt}</p>
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            {post.authorName ? (
+              <div>
+                <dt className="text-zinc-500">{t('writtenBy')}</dt>
+                <dd className="font-medium text-zinc-200">{post.authorName}</dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="text-zinc-500">{t('published')}</dt>
+              <dd className="font-medium text-zinc-200">
+                <time dateTime={post.publishedAt}>{format.dateTime(published, { dateStyle: 'long' })}</time>
+              </dd>
             </div>
-          ) : null}
+            {showUpdated ? (
+              <div>
+                <dt className="text-zinc-500">{t('lastUpdated')}</dt>
+                <dd className="font-medium text-zinc-200">
+                  <time dateTime={post.updatedAt}>{format.dateTime(updated, { dateStyle: 'long' })}</time>
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="text-zinc-500">{t('readingTime')}</dt>
+              <dd className="font-medium text-zinc-200">{t('minutes', { count: post.readingMinutes })}</dd>
+            </div>
+          </dl>
+        </header>
 
-          <div className="mt-12 rounded-2xl border border-violet-400/20 bg-gradient-to-br from-[#1d1634] to-[#12131a] p-6 text-center sm:p-8">
-            <p className="text-2xl font-semibold text-white">{t('ctaTitle')}</p>
-            <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">{t('ctaText')}</p>
-            <Link
-              href={game ? `/games/${game.slug}` : '/games'}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-violet-100"
-            >
-              {t('ctaButton')}
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
+        {post.coverImageId ? (
+          <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-8">
+            {/* eslint-disable-next-line @next/next/no-img-element -- uploaded blog image, served by our own route */}
+            <img src={blogImageUrl(post.coverImageId)} alt="" className="aspect-[21/9] w-full rounded-2xl object-cover" style={{ boxShadow: `0 0 0 1px ${accent}33` }} />
           </div>
-        </article>
+        ) : (
+          <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-8">
+            <div className="h-[3px] w-24 rounded-full bg-[var(--accent)]" aria-hidden />
+          </div>
+        )}
+
+        <div className="mx-auto mt-10 grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
+          <aside className="lg:order-none">
+            <div className="space-y-8 lg:sticky lg:top-28">
+              {toc.length >= 2 ? (
+                <>
+                  <details className="rounded-xl border border-white/[0.08] bg-[#11131a] p-4 lg:hidden">
+                    <summary className="cursor-pointer text-sm font-semibold text-white">{t('contents')}</summary>
+                    <ol className="mt-3 space-y-2 text-sm">
+                      {toc.map((h) => (
+                        <li key={h.id}>
+                          <a href={`#${h.id}`} className="text-zinc-400 hover:text-white">
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                  <div className="hidden lg:block">
+                    <ArticleContents items={toc} title={t('contents')} />
+                  </div>
+                </>
+              ) : null}
+              <div className="hidden lg:block">
+                <p className="mb-3 text-sm font-semibold text-white">{t('shareTitle')}</p>
+                <ShareActions title={post.title} url={url} />
+              </div>
+            </div>
+          </aside>
+
+          <div id="article-body" className="min-w-0 max-w-[68ch]">
+            <div className={reading.className}>
+              {blocks.map((b, i) =>
+                b.type === 'markdown' ? <BlogMarkdown key={i} text={b.text} /> : <ServiceEmbed key={i} gameSlug={b.gameSlug} serviceSlug={b.serviceSlug} />,
+              )}
+            </div>
+
+            {post.tags.length ? (
+              <div className="mt-12 flex flex-wrap gap-2">
+                {post.tags.map((tag) => (
+                  <Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-xs text-zinc-300 hover:bg-white/10 hover:text-white">
+                    #{tag}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="mt-8 lg:hidden">
+              <ShareActions title={post.title} url={url} />
+            </div>
+
+            <section className="mt-14 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11131a] p-6 sm:p-8" style={{ boxShadow: `inset 0 3px 0 ${accent}` }}>
+              <h2 className={cn(display.className, 'text-3xl font-semibold leading-none text-white sm:text-4xl')}>{t('ctaTitle')}</h2>
+              <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">{t('ctaText')}</p>
+              <Link
+                href={game ? `/games/${game.slug}` : '/games'}
+                className="mt-5 inline-flex h-11 items-center rounded-lg bg-orange-500 px-5 text-sm font-semibold text-white hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {game ? t('ctaGame', { game: game.name }) : t('ctaButton')}
+              </Link>
+            </section>
+          </div>
+        </div>
 
         {related.length ? (
-          <section className="mx-auto mt-20 max-w-7xl px-5 sm:px-8 lg:px-10">
-            <h2 className="mb-6 text-2xl font-semibold text-white">{t('related')}</h2>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-8" aria-labelledby="related">
+            <h2 id="related" className={cn(display.className, 'text-3xl font-semibold text-white')}>
+              {t('related')}
+            </h2>
+            <div className="mt-4 grid gap-x-10 md:grid-cols-2 [&>*]:border-t [&>*]:border-white/[0.06]">
               {related.map((p) => (
                 <PostCard key={p.id} post={p} />
               ))}
