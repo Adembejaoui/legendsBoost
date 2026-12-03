@@ -1,7 +1,7 @@
 {
   "Site": {
-    "defaultTitle": "LegendsBoost — العب بذكاء. اصعد إلى المستوى التالي.",
-    "description": "اكتشف خدمات الألعاب بأسعار واضحة وقواعد شفافة ودعم طوال فترة طلبك."
+    "defaultTitle": "بوست LoL وVALORANT وTFT من لاعبين موثوقين | LegendsBoost",
+    "description": "بوست الرتب والانتصارات ومباريات التصنيف والتدريب في League of Legends وVALORANT وTFT. بوسترز موثوقون، متابعة مباشرة، دفع آمن واسترداد نقدي."
   },
   "Language": {
     "label": "اللغة"
@@ -35,7 +35,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "مصمم للصعود",
+      "eyebrow": "بوست LoL وVALORANT وTFT",
       "title": "العب بذكاء.<br></br><muted>واصعد إلى</muted><br></br>المستوى التالي.",
       "text": "اكتشف خدمات الألعاب بأسعار واضحة وقواعد شفافة ودعم طوال فترة طلبك.",
       "explore": "استكشف الألعاب",
@@ -127,8 +127,8 @@
     "completed": "(مكتمل، رجوع)"
   },
   "Games": {
-    "metaTitle": "اختر لعبتك — LegendsBoost",
-    "metaDescription": "الخطوة 1 من 4: اختر لعبتك، ثم خدمة، وأعدّها وادفع بأمان عبر Stripe.",
+    "metaTitle": "خدمات البوست لـ LoL وVALORANT وTFT | LegendsBoost",
+    "metaDescription": "اختر لعبتك: League of Legends أو VALORANT أو Teamfight Tactics. بوست الرتب والانتصارات ومباريات التصنيف والتدريب بأسعار مباشرة ودفع آمن.",
     "title": "اختر لعبتك",
     "text": "اختر لعبة لترى خدماتها. بعد ذلك تُعدّ طلبك وتدفع بأمان عبر Stripe.",
     "viewServices": "عرض الخدمات",
@@ -390,7 +390,7 @@
     "label": "العملة"
   },
   "Blog": {
-    "metaTitle": "المدونة — LegendsBoost",
+    "metaTitle": "أدلة ونصائح مصنفة لـ LoL وVALORANT وTFT | LegendsBoost",
     "metaDescription": "أدلة ونصائح للتصنيف وأخبار عن League of Legends وVALORANT وTeamfight Tactics.",
     "eyebrow": "المدونة",
     "title": "أدلة وأخبار",
@@ -439,16 +439,17 @@
   "Seo": {
     "home": "الرئيسية",
     "serviceTitle": "{service} {game} — بوسترز موثّقون | LegendsBoost",
-    "serviceDescription": "{description} شاهد سعرك مباشرة، وادفع بأمان، وتابع كل مباراة من صفحة طلبك.",
-    "serviceDescriptionPrice": "{description} ابتداءً من {price}. ادفع بأمان وتابع كل مباراة من صفحة طلبك.",
+    "serviceDescription": "{description} بوسترز موثوقون، سعر مباشر، دفع آمن ومتابعة الطلب.",
+    "serviceDescriptionPrice": "ابتداءً من {price}. {description} بوسترز موثوقون، دفع آمن ومتابعة مباشرة.",
     "gameTitle": "بوستينغ {game} — الرتبة والانتصارات والمزيد | LegendsBoost",
-    "gameDescription": "بوستينغ {game} بواسطة لاعبين موثّقين: {services}. أسعار مباشرة ومتابعة كاملة للطلب.",
+    "gameDescription": "بوست {game} من لاعبين موثوقين: {services} والمزيد. أسعار مباشرة، دفع آمن ومتابعة كاملة.",
     "boostersTitle": "البوسترز لدينا — لاعبون موثّقون وتقييمات | LegendsBoost",
     "boostersDescription": "تعرّف على البوسترز الموثّقين لدينا: ألعابهم ورتبهم وتقييماتهم ومراجعات من طلبات حقيقية.",
     "boosterTitle": "{name} — بوستر في LegendsBoost",
     "boosterDescription": "ألعاب {name} وتقييماته ومراجعاته من طلبات حقيقية في LegendsBoost.",
     "termsTitle": "شروط الخدمة — LegendsBoost",
-    "privacyTitle": "سياسة الخصوصية — LegendsBoost"
+    "privacyTitle": "سياسة الخصوصية — LegendsBoost",
+    "serviceTitleOwn": "{service} — لاعبون موثوقون | LegendsBoost"
   },
   "CustomerProfile": {
     "emailsTitle": "رسائل تحديث الطلب",

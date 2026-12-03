@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { languageAlternates } from "@/lib/i18n/alternates";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { getPublicBooster } from "@/lib/boosters/public-profile";
@@ -17,11 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ name: str
   const [t, locale, b] = await Promise.all([getTranslations("Seo"), getLocale(), getPublicBooster(display).catch(() => null)]);
   // Unknown or hidden booster: the page is a 404, never indexed.
   if (!b) return { title: t("boosterTitle", { name: display }), robots: { index: false } };
-  return {
+  return pageMetadata({
     title: t("boosterTitle", { name: display }),
     description: t("boosterDescription", { name: display }),
-    alternates: languageAlternates(`/boosters/${encodeURIComponent(display)}`, locale),
-  };
+    path: `/boosters/${encodeURIComponent(display)}`,
+    locale,
+  });
 }
 
 /** Public booster profile: games, rating, reviews, and a way to choose them. */

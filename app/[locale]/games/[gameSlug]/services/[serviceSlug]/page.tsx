@@ -13,7 +13,7 @@ import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { catalogText, localizeField } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
-import { languageAlternates } from '@/lib/i18n/alternates'
+import { pageMetadata } from '@/lib/seo/metadata'
 import { servicePath } from '@/lib/seo/short-paths'
 import { serviceReviews } from '@/lib/reviews/service'
 import { breadcrumbLd, faqLd, serviceLd } from '@/lib/seo/structured-data'
@@ -38,16 +38,15 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const price = storefront?.availability === 'available' ? storefront.startingPrice : null
   const service = ct(entry.offer.title ?? entry.template.title)
   const description = ct(entry.offer.description ?? entry.template.description)
-  const title = t('serviceTitle', { service, game: entry.game.name })
+  // "LoL Coaching" already names the game: no "League of Legends" after it.
+  const namesGame = [entry.game.name, entry.game.shortName, 'LoL', 'TFT'].some((n) => n && service.toLowerCase().split(/[\s-]+/).includes(n.toLowerCase())) || service.toLowerCase().includes(entry.game.name.toLowerCase())
+  const title = namesGame ? t('serviceTitleOwn', { service }) : t('serviceTitle', { service, game: entry.game.name })
   const desc = price
     ? t('serviceDescriptionPrice', { description, price: formatMoney(price.amount, price.currency) })
     : t('serviceDescription', { description })
   return {
-    title,
-    description: desc,
     // One indexed address per service: the short one when it exists.
-    alternates: languageAlternates(servicePath(gameSlug, serviceSlug), locale),
-    openGraph: { title, description: desc, url: servicePath(gameSlug, serviceSlug) },
+    ...pageMetadata({ title, description: desc, path: servicePath(gameSlug, serviceSlug), locale }),
   }
 }
 

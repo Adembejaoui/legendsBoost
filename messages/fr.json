@@ -1,7 +1,7 @@
 {
   "Site": {
-    "defaultTitle": "LegendsBoost — Jouez mieux. Atteignez le niveau suivant.",
-    "description": "Découvrez des services gaming aux prix transparents, aux règles claires, avec un support tout au long de votre commande."
+    "defaultTitle": "Boosting LoL, VALORANT et TFT par des joueurs vérifiés | LegendsBoost",
+    "description": "Boost de rang, victoires, placements et coaching pour League of Legends, VALORANT et TFT. Boosters vérifiés, suivi en direct, paiement sécurisé et cashback."
   },
   "Language": {
     "label": "Langue"
@@ -35,7 +35,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Pensé pour grimper",
+      "eyebrow": "Boosting LoL, VALORANT et TFT",
       "title": "Jouez mieux.<br></br><muted>Montez</muted><br></br>de niveau.",
       "text": "Découvrez des services gaming aux prix transparents, aux règles claires, avec un support tout au long de votre commande.",
       "explore": "Voir les jeux",
@@ -127,8 +127,8 @@
     "completed": "(terminé, revenir)"
   },
   "Games": {
-    "metaTitle": "Choisissez votre jeu — LegendsBoost",
-    "metaDescription": "Étape 1 sur 4 : choisissez votre jeu, puis un service, configurez-le et payez en toute sécurité avec Stripe.",
+    "metaTitle": "Services de boosting LoL, VALORANT et TFT | LegendsBoost",
+    "metaDescription": "Choisissez votre jeu : League of Legends, VALORANT ou Teamfight Tactics. Boost de rang, victoires, placements et coaching, prix en direct et paiement sécurisé.",
     "title": "Choisissez votre jeu",
     "text": "Choisissez un jeu pour voir ses services. Vous configurez ensuite votre commande et payez en toute sécurité avec Stripe.",
     "viewServices": "Voir les services",
@@ -390,7 +390,7 @@
     "label": "Devise"
   },
   "Blog": {
-    "metaTitle": "Blog — LegendsBoost",
+    "metaTitle": "Guides et conseils classés LoL, VALORANT et TFT | LegendsBoost",
     "metaDescription": "Guides, conseils de classement et actualités pour League of Legends, VALORANT et Teamfight Tactics.",
     "eyebrow": "Blog",
     "title": "Guides & actualités",
@@ -439,16 +439,17 @@
   "Seo": {
     "home": "Accueil",
     "serviceTitle": "{service} {game} — Boosters vérifiés | LegendsBoost",
-    "serviceDescription": "{description} Voyez votre prix en direct, payez en toute sécurité et suivez chaque partie depuis votre commande.",
-    "serviceDescriptionPrice": "{description} Dès {price}. Payez en toute sécurité et suivez chaque partie depuis votre commande.",
+    "serviceDescription": "{description} Boosters vérifiés, prix en direct, paiement sécurisé et suivi de commande.",
+    "serviceDescriptionPrice": "Dès {price}. {description} Boosters vérifiés, paiement sécurisé et suivi en direct.",
     "gameTitle": "Boosting {game} — Rang, victoires et plus | LegendsBoost",
-    "gameDescription": "Boosting {game} par des joueurs vérifiés : {services}. Prix en direct et suivi complet de la commande.",
+    "gameDescription": "Boosting {game} par des joueurs vérifiés : {services} et plus. Prix en direct, paiement sécurisé et suivi complet.",
     "boostersTitle": "Nos boosters — Joueurs vérifiés et avis | LegendsBoost",
     "boostersDescription": "Découvrez nos boosters vérifiés : leurs jeux, rangs, notes et avis de vraies commandes.",
     "boosterTitle": "{name} — Booster LegendsBoost",
     "boosterDescription": "Jeux, notes et avis de {name} sur de vraies commandes LegendsBoost.",
     "termsTitle": "Conditions d'utilisation — LegendsBoost",
-    "privacyTitle": "Politique de confidentialité — LegendsBoost"
+    "privacyTitle": "Politique de confidentialité — LegendsBoost",
+    "serviceTitleOwn": "{service} — Joueurs vérifiés | LegendsBoost"
   },
   "CustomerProfile": {
     "emailsTitle": "E-mails de suivi de commande",

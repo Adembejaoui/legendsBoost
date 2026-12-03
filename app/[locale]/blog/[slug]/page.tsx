@@ -18,6 +18,7 @@ import { splitBody, tableOfContents } from '@/lib/blog/content'
 import { blogImageUrl } from '@/lib/blog/image-url'
 import { localizedPath } from '@/lib/i18n/alternates'
 import { siteUrl } from '@/lib/site/url'
+import { clipDescription } from '@/lib/seo/metadata'
 
 type Params = Promise<{ slug: string }>
 
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const en = translations.find((tr) => tr.locale === routing.defaultLocale)
   languages['x-default'] = locale === routing.defaultLocale ? path : en ? `/blog/${en.slug}` : localizedPath(path, locale)
   const title = post.seoTitle ?? `${post.title} — LegendsBoost`
-  const description = post.seoDescription ?? post.excerpt
+  const description = clipDescription(post.seoDescription ?? post.excerpt)
   const image = post.coverImageId ? blogImageUrl(post.coverImageId) : '/images/og.jpg'
   return {
     title,

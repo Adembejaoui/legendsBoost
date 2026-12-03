@@ -7,7 +7,9 @@ import { LeadStory, PostCard } from '@/components/blog/PostCard'
 import { Link } from '@/i18n/navigation'
 import { getGames } from '@/lib/catalog/games'
 import { listPublishedPosts } from '@/lib/blog/service'
-import { languageAlternates } from '@/lib/i18n/alternates'
+import { pageMetadata } from '@/lib/seo/metadata'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { blogLd } from '@/lib/seo/structured-data'
 import { display } from '@/lib/fonts'
 import { cn } from '@/lib/utils'
 
@@ -22,9 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   if (page) qs.set('page', String(page))
   const path = qs.size ? `/blog?${qs}` : '/blog'
   return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: languageAlternates(path, locale),
+    ...pageMetadata({ title: t('metaTitle'), description: t('metaDescription'), path, locale }),
     // Search results and tag lists are thin duplicates: followed, not indexed.
     ...(sp.q || sp.tag ? { robots: { index: false, follow: true } } : {}),
   }
@@ -64,6 +64,9 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
 
   return (
     <>
+      {!filtered && result.page === 1 ? (
+        <JsonLd data={[blogLd({ name: t('metaTitle'), description: t('metaDescription'), locale, posts: result.posts.map((p) => ({ title: p.title, slug: p.slug, publishedAt: p.publishedAt })) })]} />
+      ) : null}
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-8 sm:pt-32">
         <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

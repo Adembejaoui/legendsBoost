@@ -94,3 +94,33 @@ export function serviceLd(p: {
 export function ldScript(data: Json | Json[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/** A list of links (the services of a game), for search engines. */
+export function itemListLd(name: string, items: { name: string; path: string }[], locale: string): Json | null {
+  if (items.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: absoluteUrl(it.path, locale) })),
+  };
+}
+
+/** The blog and its latest articles. */
+export function blogLd(p: { name: string; description: string; locale: string; posts: { title: string; slug: string; publishedAt: string }[] }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: p.name,
+    description: p.description,
+    url: absoluteUrl("/blog", p.locale),
+    inLanguage: p.locale,
+    publisher: { "@id": absoluteUrl("/#organization") },
+    blogPost: p.posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      datePublished: post.publishedAt,
+      url: absoluteUrl(`/blog/${post.slug}`, p.locale),
+    })),
+  };
+}

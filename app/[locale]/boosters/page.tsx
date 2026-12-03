@@ -1,14 +1,14 @@
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { languageAlternates } from "@/lib/i18n/alternates";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { listPublicBoosters } from "@/lib/boosters/public-profile";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations("Seo"), getLocale()]);
-  return { title: t("boostersTitle"), description: t("boostersDescription"), alternates: languageAlternates("/boosters", locale) };
+  return pageMetadata({ title: t("boostersTitle"), description: t("boostersDescription"), path: "/boosters", locale });
 }
 export const dynamic = "force-dynamic";
 

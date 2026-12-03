@@ -6,7 +6,7 @@ import { FaqSection, FinalCta, GameShowcase, HeroSection, HowItWorks, TrustSecti
 import { JsonLd } from '@/components/seo/JsonLd'
 import { games } from '@/lib/games'
 import { getGamePurchaseLabel } from '@/lib/orders/order-eligibility'
-import { languageAlternates } from '@/lib/i18n/alternates'
+import { pageMetadata } from '@/lib/seo/metadata'
 import { routing, type Locale } from '@/i18n/routing'
 import { faqLd, organizationLd, websiteLd } from '@/lib/seo/structured-data'
 import { HOME_FAQ } from '@/lib/content/home-faq'
@@ -15,7 +15,8 @@ type Params = Promise<{ locale: string }>
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
-  return { alternates: languageAlternates('/', locale) }
+  const t = await getTranslations({ locale: (routing.locales as readonly string[]).includes(locale) ? (locale as Locale) : routing.defaultLocale, namespace: 'Site' })
+  return pageMetadata({ title: t('defaultTitle'), description: t('description'), path: '/', locale, absoluteTitle: true })
 }
 
 export default async function Page({ params }: { params: Params }) {

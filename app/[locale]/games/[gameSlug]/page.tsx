@@ -14,8 +14,9 @@ import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { catalogText } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
-import { languageAlternates } from '@/lib/i18n/alternates'
-import { breadcrumbLd, faqLd } from '@/lib/seo/structured-data'
+import { pageMetadata } from '@/lib/seo/metadata'
+import { breadcrumbLd, faqLd, itemListLd } from '@/lib/seo/structured-data'
+import { servicePath } from '@/lib/seo/short-paths'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getOffersWithTemplate as offersFor } from '@/lib/catalog/catalog-utils'
 import type { Game } from '@/types/game'
@@ -37,14 +38,17 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
   const locale = await getLocale()
   const ct = catalogText(locale)
   const seo = await getTranslations('Seo')
+  // The first services only: the description must fit in search results.
   const services = offersFor(gameSlug)
+    .slice(0, 4)
     .map(({ offer, template }) => ct(offer.title ?? template.title))
     .join(', ')
-  return {
+  return pageMetadata({
     title: seo('gameTitle', { game: game.name }),
     description: seo('gameDescription', { game: game.name, services }),
-    alternates: languageAlternates(`/games/${game.slug}`, locale),
-  }
+    path: `/games/${game.slug}`,
+    locale,
+  })
 }
 
 /** Checkout step 2 of 4: choose a service of the selected game. */
@@ -85,6 +89,11 @@ export default async function GamePage({ params }: GamePageProps) {
             locale,
           ),
           faqLd(faqs),
+          itemListLd(
+            seo('gameTitle', { game: game.name }),
+            offersFor(game.slug).map(({ offer, template }) => ({ name: ct(offer.title ?? template.title), path: servicePath(game.slug, offer.serviceSlug) })),
+            locale,
+          ),
         ]}
       />
       <SiteHeader />
