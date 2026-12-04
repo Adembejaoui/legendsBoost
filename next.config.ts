@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { MOVED_SERVICE_PATHS, SHORT_SERVICE_PATHS } from "./lib/seo/short-paths";
 import { routing } from "./i18n/routing";
+import { OLD_SITE_REDIRECTS } from "./lib/seo/old-site-redirects";
 
 /** "en|fr|es|..." for route patterns; OTHER_LOCALES has no English (no prefix). */
 const ALL_LOCALES = routing.locales.join("|");
@@ -69,10 +70,14 @@ const nextConfig: NextConfig = {
   // short addresses are matched with the language in front.
   // Moved short addresses: permanent redirect, with or without a language prefix.
   async redirects() {
-    return Object.entries(MOVED_SERVICE_PATHS).flatMap(([from, to]) => [
-      { source: from, destination: to, permanent: true },
-      { source: `/:locale(${ALL_LOCALES})${from}`, destination: `/:locale${to}`, permanent: true },
-    ]);
+    return [
+      ...Object.entries(MOVED_SERVICE_PATHS).flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: true },
+        { source: `/:locale(${ALL_LOCALES})${from}`, destination: `/:locale${to}`, permanent: true },
+      ]),
+      // Old WordPress site addresses (English only): lib/seo/old-site-redirects.ts.
+      ...Object.entries(OLD_SITE_REDIRECTS).map(([from, to]) => ({ source: from, destination: to, permanent: true })),
+    ];
   },
   async rewrites() {
     // One list (lib/seo/short-paths.ts) for these rewrites, links, the sitemap and canonical tags.

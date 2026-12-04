@@ -21,10 +21,14 @@ export function isSiteCurrency(v: unknown): v is SiteCurrency {
   return typeof v === "string" && (SITE_CURRENCIES as readonly string[]).includes(v);
 }
 
-/** Languages whose visitors mostly pay in euros. */
-const EURO_LOCALES = ["fr", "es", "de"];
+/** Languages whose visitors are closest to euros among the site currencies. */
+const EURO_LOCALES = ["fr", "es", "de", "it", "sv", "nb"];
 
-/** Before the visitor picks one: euros on the French, Spanish and German sites, dollars otherwise. */
+/**
+ * Before the visitor picks one: euros on the European sites (SEK and NOK are
+ * not offered, so Swedish and Norwegian visitors also start in euros),
+ * dollars otherwise.
+ */
 export function defaultCurrencyFor(locale: string): SiteCurrency {
   return EURO_LOCALES.includes(locale) ? "EUR" : "USD";
 }

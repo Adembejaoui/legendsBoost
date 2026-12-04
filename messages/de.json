@@ -31,7 +31,8 @@
     "faq": "FAQ",
     "support": "Support folgt in Kürze",
     "riot": "LegendsBoost wird nicht von Riot Games unterstützt und spiegelt nicht die Ansichten oder Meinungen von Riot Games oder von Personen wider, die offiziell an der Produktion oder Verwaltung von Riot-Games-Eigentum beteiligt sind. Riot Games und alle zugehörigen Eigentümer sind Marken oder eingetragene Marken von Riot Games, Inc.",
-    "blog": "Blog"
+    "blog": "Blog",
+    "about": "Über uns"
   },
   "Home": {
     "hero": {
@@ -76,21 +77,15 @@
       "policiesTitle": "Bedingungen im Blick",
       "policiesText": "Lies die Infos zu Erstattung und Stornierung vor der Bestellung."
     },
+    "lol": {
+      "eyebrow": "League of Legends"
+    },
+    "guide": {
+      "eyebrow": "Vor dem Kauf"
+    },
     "faq": {
       "eyebrow": "Deine Fragen",
-      "title": "Gut zu<br></br><muted>wissen.</muted>",
-      "q1": "Wie funktioniert LegendsBoost?",
-      "a1": "Wähle Spiel und Service, gib deinen aktuellen Rang und deinen Zielrang (oder die Anzahl der Siege) an und sieh zu, wie sich der Preis live aktualisiert. Nach der sicheren Zahlung mit Stripe übernimmt ein verifizierter Booster deine Bestellung und du verfolgst alles auf deiner Bestellseite: Chat, Fortschritt und Rang-Updates.",
-      "q2": "Wie wird der Preis berechnet?",
-      "a2": "Der Preis hängt vom Service und deiner Auswahl ab: Ränge oder Anzahl der Spiele, deine LP-Gewinne, Solo oder Duo und Extras. Unser Server berechnet ihn und zeigt ihn vor der Zahlung an, in US-Dollar, Euro oder Pfund. Der angezeigte Preis ist der Preis, den du zahlst.",
-      "q3": "Welche Spiele und Services gibt es?",
-      "a3": "League of Legends, VALORANT und Teamfight Tactics: Rank Boost, Win Boost, Platzierungsspiele und mehr je nach Spiel (Arena, Champion-Meisterschaft, normale Spiele, Double Up). Jede Spielseite zeigt, was du jetzt bestellen kannst, mit Startpreis.",
-      "q4": "Wie verfolge ich meine Bestellung?",
-      "a4": "Deine Bestellseite zeigt den Status, deinen Booster, einen privaten Chat und den Rang, den dein Booster nach jeder Session einträgt. Bei jeder Änderung bekommst du eine Benachrichtigung, und du kannst die Bestellung pausieren, wann immer du spielen willst.",
-      "q5": "Was, wenn ich unzufrieden bin oder eine Erstattung brauche?",
-      "a5": "Wenn der Boost fertig ist, lädt dein Booster Screenshots des Ergebnisses hoch und unser Team prüft sie, bevor die Bestellung abgeschlossen wird. Wenn etwas nicht stimmt, melde ein Problem oder eröffne ein Support-Ticket aus deiner Bestellung: Unser Team prüft jeden Fall, Erstattungen inklusive.",
-      "q6": "Ist mein Konto sicher?",
-      "a6": "Deine Zugangsdaten sind verschlüsselt, nur dein Booster sieht sie während einer Spielsession, und jeder Zugriff wird protokolliert. VPN und Offline erscheinen sind verfügbar. Boosting verstößt gegen die Regeln von Riot Games, daher kann kein Service null Risiko versprechen, aber unsere Booster spielen vorsichtig, um es gering zu halten."
+      "title": "Gut zu<br></br><muted>wissen.</muted>"
     },
     "cta": {
       "eyebrow": "Starte mit Klarheit",
@@ -449,7 +444,9 @@
     "boosterDescription": "Spiele, Bewertungen und Rezensionen von {name} aus echten LegendsBoost-Bestellungen.",
     "termsTitle": "Nutzungsbedingungen — LegendsBoost",
     "privacyTitle": "Datenschutzerklärung — LegendsBoost",
-    "serviceTitleOwn": "{service} — Geprüfte Spieler | LegendsBoost"
+    "serviceTitleOwn": "{service} — Geprüfte Spieler | LegendsBoost",
+    "aboutTitle": "Über LegendsBoost: Dein League-of-Legends-Boosting-Team",
+    "aboutDescription": "Wer wir sind: verifizierte High-Elo-Booster und ein Support-Team, die League-of-Legends- und TFT-Spielern beim Aufstieg, Gewinnen und Besserwerden helfen."
   },
   "CustomerProfile": {
     "emailsTitle": "E-Mails zum Bestellstatus",
@@ -944,5 +941,30 @@
       "unauthorized": "Kein Zugriff",
       "unavailable": "Live-Updates nicht verfügbar"
     }
+  },
+  "About": {
+    "eyebrow": "Über uns",
+    "title": "Starte deinen Aufstieg mit Legends Boost",
+    "welcomeTitle": "Willkommen bei Legends Boost",
+    "welcome1": "Bei Legends Boost helfen wir dir nicht nur beim Aufstieg: Wir helfen dir, in jedem Spiel dein volles Potenzial zu nutzen. Jede Bestellung richtet sich nach deinem Account, deinen Zielen und deinem Zeitplan, damit der Weg zu einem höheren Rang reibungslos und lohnend ist.",
+    "welcome2": "Steckst du im selben Rang fest und hast das Gefühl, dass die Solo Queue dich bremst? Dieses Gefühl kennen wir. Deshalb haben wir unsere League-of-Legends-Services für Spieler wie dich gebaut: talentiert, ehrgeizig und bereit für den Durchbruch.",
+    "welcome3": "Unsere Booster spielen präzise und mit tiefem Spielverständnis, damit dein Aufstieg erfolgreich und zufriedenstellend ist. Spiel im Duo oder buche Coaching, um von Top-Spielern zu lernen und dein eigenes Niveau zu steigern.",
+    "whyTitle": "Warum Legends Boost?",
+    "why1": "Uns geht es um mehr als einen höheren Rang. Unser Ziel ist, dass du besser spielst und jedes Spiel zu einem Schritt nach vorn wird.",
+    "why2": "Ob du eine neue Division erreichen oder deine Fähigkeiten schärfen willst: Wir helfen dir dabei.",
+    "why3": "Wahrer Erfolg in League of Legends ist nicht nur der Rang: Es sind der Fortschritt, der Weg und die gemeisterten Herausforderungen. Lass Legends Boost dein Begleiter sein, Sieg für Sieg.",
+    "teamTitle": "Unser Team",
+    "teamIntro": "Unser Team ist das Herz von Legends Boost. Jedes Mitglied bringt eigene Stärken, echte Leidenschaft fürs Gaming und dasselbe Ziel mit: unseren Kunden zu helfen, ihre Ziele zu erreichen.",
+    "boostersTitle": "Unsere Booster",
+    "boosters1": "Elite-Spieler, von unserem Team geprüft, bevor sie eine Bestellung annehmen",
+    "boosters2": "Hohe Qualität in jedem Spiel",
+    "boosters3": "Leidenschaft für League of Legends und TFT",
+    "supportTitle": "Unser Support-Team",
+    "support1": "Freundlich und schnell",
+    "support2": "Erreichbar über den Bestell-Chat und Support-Tickets",
+    "support3": "Geleitet von erfahrenen Spielern, die das Spiel kennen",
+    "ctaTitle": "Bereit für den Aufstieg?",
+    "ctaGames": "Spiele ansehen",
+    "ctaBoosters": "Unsere Booster kennenlernen"
   }
 }

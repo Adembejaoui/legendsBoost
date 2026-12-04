@@ -25,16 +25,10 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   idleTimeoutMillis: Number(process.env.DATABASE_POOL_IDLE_MS) || 2000,
   // 2 suits serverless (many small instances behind the Supabase pooler).
-  // On an always-on server (Railway, VPS) set DATABASE_POOL_MAX=10.
+  // On an always-on server (Hostinger, Railway, VPS) set DATABASE_POOL_MAX=10.
   max: Number(process.env.DATABASE_POOL_MAX) || 2,
   connectionTimeoutMillis: 5000,
 });
-
-/**
- * Let Vercel Fluid Compute manage idle database connections
- * when a function instance is suspended.
- */
-
 
 /**
  * Preserve database pool error logging.

@@ -6,7 +6,7 @@ import { defineRouting } from "next-intl/routing";
  * Add a language here and a matching messages/<code>.json file.
  */
 export const routing = defineRouting({
-  locales: ["en", "fr", "es", "de", "ar"],
+  locales: ["en", "fr", "es", "de", "it", "sv", "nb", "ar"],
   defaultLocale: "en",
   localePrefix: "as-needed",
   // Remembered for a year once a visitor picks a language.
@@ -21,6 +21,9 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   fr: "Français",
   es: "Español",
   de: "Deutsch",
+  it: "Italiano",
+  sv: "Svenska",
+  nb: "Norsk bokmål",
   ar: "العربية",
 };
 

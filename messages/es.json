@@ -31,7 +31,8 @@
     "faq": "Preguntas",
     "support": "Soporte próximamente",
     "riot": "LegendsBoost no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente involucrado en la producción o gestión de las propiedades de Riot Games. Riot Games y todas las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.",
-    "blog": "Blog"
+    "blog": "Blog",
+    "about": "Sobre nosotros"
   },
   "Home": {
     "hero": {
@@ -76,21 +77,15 @@
       "policiesTitle": "Condiciones a la vista",
       "policiesText": "Consulta la información de reembolso y cancelación antes de pedir."
     },
+    "lol": {
+      "eyebrow": "League of Legends"
+    },
+    "guide": {
+      "eyebrow": "Antes de comprar"
+    },
     "faq": {
       "eyebrow": "Tus preguntas",
-      "title": "Es bueno<br></br><muted>saberlo.</muted>",
-      "q1": "¿Cómo funciona LegendsBoost?",
-      "a1": "Elige tu juego y servicio, indica tu rango actual y el rango objetivo (o el número de victorias) y mira cómo el precio se actualiza al instante. Tras pagar de forma segura con Stripe, un booster verificado toma tu pedido y lo sigues todo desde la página del pedido: chat, progreso y rangos.",
-      "q2": "¿Cómo se calcula el precio?",
-      "a2": "El precio depende del servicio y de tus elecciones: rangos o número de partidas, tus ganancias de LP, Solo o Duo y los extras. Nuestro servidor lo calcula y lo muestra antes de pagar, en dólares, euros o libras. El precio que ves es el precio que pagas.",
-      "q3": "¿Qué juegos y servicios hay disponibles?",
-      "a3": "League of Legends, VALORANT y Teamfight Tactics: rank boost, win boost, partidas de clasificación y más según el juego (Arena, maestría de campeón, partidas normales, Double Up). Cada página de juego muestra lo que puedes pedir ahora, con su precio inicial.",
-      "q4": "¿Cómo sigo mi pedido?",
-      "a4": "La página de tu pedido muestra el estado, tu booster, un chat privado y el rango que tu booster publica tras cada sesión. Recibes una notificación con cada cambio y puedes pausar el pedido cuando quieras jugar.",
-      "q5": "¿Y si no estoy satisfecho o necesito un reembolso?",
-      "a5": "Al terminar el boost, tu booster sube capturas del resultado y nuestro equipo las revisa antes de completar el pedido. Si algo va mal, informa de un problema o abre un ticket de soporte desde tu pedido: nuestro equipo revisa cada caso, reembolsos incluidos.",
-      "q6": "¿Está segura mi cuenta?",
-      "a6": "Tus datos de acceso están cifrados, solo tu booster puede verlos durante una sesión de juego y cada consulta queda registrada. VPN y Aparecer desconectado están disponibles. El boosting va en contra de las reglas de Riot Games, así que ningún servicio puede prometer riesgo cero, pero nuestros boosters juegan con cuidado para mantenerlo bajo."
+      "title": "Es bueno<br></br><muted>saberlo.</muted>"
     },
     "cta": {
       "eyebrow": "Empieza con claridad",
@@ -449,7 +444,9 @@
     "boosterDescription": "Juegos, valoraciones y opiniones de {name} en pedidos reales de LegendsBoost.",
     "termsTitle": "Términos del servicio — LegendsBoost",
     "privacyTitle": "Política de privacidad — LegendsBoost",
-    "serviceTitleOwn": "{service} — Jugadores verificados | LegendsBoost"
+    "serviceTitleOwn": "{service} — Jugadores verificados | LegendsBoost",
+    "aboutTitle": "Sobre LegendsBoost: equipo de boosting de League of Legends",
+    "aboutDescription": "Quiénes somos: boosters high elo verificados y un equipo de soporte que ayudan a jugadores de League of Legends y TFT a subir, ganar y mejorar."
   },
   "CustomerProfile": {
     "emailsTitle": "Correos de seguimiento del pedido",
@@ -944,5 +941,30 @@
       "unauthorized": "Sin acceso",
       "unavailable": "Directo no disponible"
     }
+  },
+  "About": {
+    "eyebrow": "Sobre nosotros",
+    "title": "Empieza tu ascenso con Legends Boost",
+    "welcomeTitle": "Bienvenido a Legends Boost",
+    "welcome1": "En Legends Boost no solo te ayudamos a subir de rango: te ayudamos a sacar todo tu potencial en cada partida. Cada pedido se adapta a tu cuenta, tus objetivos y tu horario, para que el camino a un rango más alto sea fluido y valga la pena.",
+    "welcome2": "¿Atascado en el mismo rango, sintiendo que la solo queue te frena? Conocemos esa sensación. Por eso creamos nuestros servicios de League of Legends para jugadores como tú: con talento, motivados y listos para dar el salto.",
+    "welcome3": "Nuestros boosters juegan con precisión y un profundo conocimiento del juego, para que tu ascenso sea exitoso y satisfactorio. Juega en Duo o reserva coaching para aprender de los mejores y subir tu propio nivel.",
+    "whyTitle": "¿Por qué Legends Boost?",
+    "why1": "Buscamos algo más que un rango más alto. Nuestro objetivo es ayudarte a jugar mejor y convertir cada partida en un paso adelante.",
+    "why2": "Tanto si quieres alcanzar una nueva división como pulir tus habilidades, estamos aquí para ayudarte.",
+    "why3": "El verdadero éxito en League of Legends no es solo el rango: es el progreso, el camino y los retos superados. Deja que Legends Boost te guíe, victoria tras victoria.",
+    "teamTitle": "Nuestro equipo",
+    "teamIntro": "Nuestro equipo es el corazón de Legends Boost. Cada miembro aporta sus habilidades, una verdadera pasión por los videojuegos y un mismo objetivo: ayudar a nuestros clientes a alcanzar los suyos.",
+    "boostersTitle": "Nuestros boosters",
+    "boosters1": "Jugadores de élite, verificados por nuestro equipo antes de aceptar un pedido",
+    "boosters2": "Comprometidos con la calidad en cada partida",
+    "boosters3": "Apasionados por League of Legends y TFT",
+    "supportTitle": "Nuestro equipo de soporte",
+    "support1": "Amable y rápido",
+    "support2": "Disponible a través del chat de tu pedido y los tickets de soporte",
+    "support3": "Dirigido por jugadores con experiencia que conocen el juego",
+    "ctaTitle": "¿Listo para subir?",
+    "ctaGames": "Ver los juegos",
+    "ctaBoosters": "Conoce a nuestros boosters"
   }
 }

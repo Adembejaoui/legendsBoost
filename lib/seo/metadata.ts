@@ -13,7 +13,7 @@ export function clipDescription(text: string, max = DESCRIPTION_MAX): string {
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:—-]+$/, "")}…`;
 }
 
-const OG_LOCALE: Record<string, string> = { en: "en_US", fr: "fr_FR", de: "de_DE", es: "es_ES", ar: "ar_AR" };
+const OG_LOCALE: Record<string, string> = { en: "en_US", fr: "fr_FR", de: "de_DE", es: "es_ES", it: "it_IT", sv: "sv_SE", nb: "nb_NO", ar: "ar_AR" };
 export const DEFAULT_OG_IMAGE = "/images/og.jpg";
 
 /**

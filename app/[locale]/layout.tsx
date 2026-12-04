@@ -62,7 +62,8 @@ export default async function LocaleLayout({
           <Providers>{children}</Providers>
           <CookieNotice />
         </NextIntlClientProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {/* Vercel Analytics only exists on Vercel (VERCEL=1); on other hosts its script would 404. */}
+        {process.env.NODE_ENV === 'production' && process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   )
