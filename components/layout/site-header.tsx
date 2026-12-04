@@ -11,7 +11,6 @@ import { CurrencySwitcher } from '@/components/layout/CurrencySwitcher'
 
 const links = [
   { key: 'games', href: '/games' },
-  { key: 'boosters', href: '/boosters' },
   { key: 'blog', href: '/blog' },
   { key: 'howItWorks', href: '#how-it-works' },
   { key: 'faq', href: '#faq' },

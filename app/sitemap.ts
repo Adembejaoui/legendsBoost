@@ -34,7 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The main address of each service page (short one when it has one).
     ...gameServices.filter((s) => s.visibility !== "hidden").map((s) => page(servicePath(s.gameSlug, s.serviceSlug), "weekly", 0.7)),
     page("/blog", "daily", 0.6),
-    page("/boosters", "weekly", 0.5),
     page("/about", "weekly", 0.4),
   ];
 

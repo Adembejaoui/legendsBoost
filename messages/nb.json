@@ -11,7 +11,6 @@
     "mainNav": "Hovedmeny",
     "mobileNav": "Mobilmeny",
     "games": "Spill",
-    "boosters": "Boostere",
     "howItWorks": "Slik fungerer det",
     "faq": "Vanlige spørsmål",
     "dashboard": "Kundeside",
@@ -438,8 +437,6 @@
     "serviceDescriptionPrice": "Fra {price}. {description} Verifiserte boostere, sikker betaling og følg bestillingen live.",
     "gameTitle": "Boosttjenester for {game} — Rank, seire og mer | LegendsBoost",
     "gameDescription": "Boost i {game} fra verifiserte spillere: {services} og mer. Livepriser, sikker betaling og full oversikt over bestillingen.",
-    "boostersTitle": "Våre boostere — Verifiserte spillere og omtaler | LegendsBoost",
-    "boostersDescription": "Møt de verifiserte boosterne våre: spill, rank, vurderinger og omtaler fra ekte bestillinger.",
     "boosterTitle": "{name} — Booster hos LegendsBoost",
     "boosterDescription": "Spill, vurderinger og omtaler for {name} fra ekte bestillinger hos LegendsBoost.",
     "termsTitle": "Vilkår for bruk — LegendsBoost",
@@ -964,7 +961,6 @@
     "support2": "Kan nås via bestillingschatten og supportsaker",
     "support3": "Ledet av erfarne spillere som kan spillet",
     "ctaTitle": "Klar til å klatre?",
-    "ctaGames": "Se spillene",
-    "ctaBoosters": "Møt boosterne våre"
+    "ctaGames": "Se spillene"
   }
 }

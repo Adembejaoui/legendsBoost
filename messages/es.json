@@ -11,7 +11,6 @@
     "mainNav": "Navegación principal",
     "mobileNav": "Navegación móvil",
     "games": "Juegos",
-    "boosters": "Boosters",
     "howItWorks": "Cómo funciona",
     "faq": "Preguntas",
     "dashboard": "Panel",
@@ -438,8 +437,6 @@
     "serviceDescriptionPrice": "Desde {price}. {description} Boosters verificados, pago seguro y seguimiento en directo.",
     "gameTitle": "Boosting de {game} — Rango, victorias y más | LegendsBoost",
     "gameDescription": "Boosting de {game} por jugadores verificados: {services} y más. Precios en directo, pago seguro y seguimiento completo.",
-    "boostersTitle": "Nuestros boosters — Jugadores verificados y opiniones | LegendsBoost",
-    "boostersDescription": "Conoce a nuestros boosters verificados: sus juegos, rangos, valoraciones y opiniones de pedidos reales.",
     "boosterTitle": "{name} — Booster de LegendsBoost",
     "boosterDescription": "Juegos, valoraciones y opiniones de {name} en pedidos reales de LegendsBoost.",
     "termsTitle": "Términos del servicio — LegendsBoost",
@@ -964,7 +961,6 @@
     "support2": "Disponible a través del chat de tu pedido y los tickets de soporte",
     "support3": "Dirigido por jugadores con experiencia que conocen el juego",
     "ctaTitle": "¿Listo para subir?",
-    "ctaGames": "Ver los juegos",
-    "ctaBoosters": "Conoce a nuestros boosters"
+    "ctaGames": "Ver los juegos"
   }
 }

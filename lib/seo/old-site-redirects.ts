@@ -21,7 +21,7 @@ export const OLD_SITE_REDIRECTS: Record<string, string> = {
   // Other pages
   "/privacy-policy-2": "/privacy",
   "/terms-of-service": "/terms",
-  "/reviews": "/boosters",
+  "/reviews": "/about",
   "/booster-application": "/dashboard/customer/become-booster",
   "/user-dashboard": "/dashboard",
   "/password-reset": "/forgot-password",

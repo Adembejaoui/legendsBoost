@@ -11,7 +11,6 @@
     "mainNav": "Hauptnavigation",
     "mobileNav": "Mobile Navigation",
     "games": "Spiele",
-    "boosters": "Booster",
     "howItWorks": "So funktioniert's",
     "faq": "FAQ",
     "dashboard": "Dashboard",
@@ -438,8 +437,6 @@
     "serviceDescriptionPrice": "Ab {price}. {description} Geprüfte Booster, sichere Zahlung und Live-Tracking.",
     "gameTitle": "{game} Boosting — Rang, Siege und mehr | LegendsBoost",
     "gameDescription": "{game}-Boosting von geprüften Spielern: {services} und mehr. Live-Preise, sichere Zahlung und volles Tracking.",
-    "boostersTitle": "Unsere Booster — Verifizierte Spieler & Bewertungen | LegendsBoost",
-    "boostersDescription": "Lerne unsere verifizierten Booster kennen: ihre Spiele, Ränge, Bewertungen und Rezensionen aus echten Bestellungen.",
     "boosterTitle": "{name} — LegendsBoost Booster",
     "boosterDescription": "Spiele, Bewertungen und Rezensionen von {name} aus echten LegendsBoost-Bestellungen.",
     "termsTitle": "Nutzungsbedingungen — LegendsBoost",
@@ -964,7 +961,6 @@
     "support2": "Erreichbar über den Bestell-Chat und Support-Tickets",
     "support3": "Geleitet von erfahrenen Spielern, die das Spiel kennen",
     "ctaTitle": "Bereit für den Aufstieg?",
-    "ctaGames": "Spiele ansehen",
-    "ctaBoosters": "Unsere Booster kennenlernen"
+    "ctaGames": "Spiele ansehen"
   }
 }

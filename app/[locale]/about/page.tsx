@@ -84,9 +84,6 @@ export default async function AboutPage({ params }: { params: Params }) {
             <Link href="/games" className="rounded-lg bg-violet-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-violet-400">
               {t('ctaGames')}
             </Link>
-            <Link href="/boosters" className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/5">
-              {t('ctaBoosters')}
-            </Link>
           </div>
         </section>
       </main>

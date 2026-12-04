@@ -11,7 +11,6 @@
     "mainNav": "القائمة الرئيسية",
     "mobileNav": "قائمة الجوال",
     "games": "الألعاب",
-    "boosters": "البوسترز",
     "howItWorks": "كيف يعمل",
     "faq": "الأسئلة الشائعة",
     "dashboard": "لوحة التحكم",
@@ -438,8 +437,6 @@
     "serviceDescriptionPrice": "ابتداءً من {price}. {description} بوسترز موثوقون، دفع آمن ومتابعة مباشرة.",
     "gameTitle": "بوستينغ {game} — الرتبة والانتصارات والمزيد | LegendsBoost",
     "gameDescription": "بوست {game} من لاعبين موثوقين: {services} والمزيد. أسعار مباشرة، دفع آمن ومتابعة كاملة.",
-    "boostersTitle": "البوسترز لدينا — لاعبون موثّقون وتقييمات | LegendsBoost",
-    "boostersDescription": "تعرّف على البوسترز الموثّقين لدينا: ألعابهم ورتبهم وتقييماتهم ومراجعات من طلبات حقيقية.",
     "boosterTitle": "{name} — بوستر في LegendsBoost",
     "boosterDescription": "ألعاب {name} وتقييماته ومراجعاته من طلبات حقيقية في LegendsBoost.",
     "termsTitle": "شروط الخدمة — LegendsBoost",
@@ -964,7 +961,6 @@
     "support2": "يمكن التواصل معه عبر دردشة طلبك وتذاكر الدعم",
     "support3": "يقوده لاعبون ذوو خبرة يعرفون اللعبة",
     "ctaTitle": "مستعد للصعود؟",
-    "ctaGames": "تصفّح الألعاب",
-    "ctaBoosters": "تعرّف على معزّزينا"
+    "ctaGames": "تصفّح الألعاب"
   }
 }

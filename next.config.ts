@@ -75,6 +75,9 @@ const nextConfig: NextConfig = {
         { source: from, destination: to, permanent: true },
         { source: `/:locale(${ALL_LOCALES})${from}`, destination: `/:locale${to}`, permanent: true },
       ]),
+      // Public booster list and profiles, removed 2026-12-04: send old links to the About page.
+      { source: "/boosters/:name*", destination: "/about", permanent: true },
+      { source: `/:locale(${OTHER_LOCALES})/boosters/:name*`, destination: "/:locale/about", permanent: true },
       // Old WordPress site addresses (English only): lib/seo/old-site-redirects.ts.
       ...Object.entries(OLD_SITE_REDIRECTS).map(([from, to]) => ({ source: from, destination: to, permanent: true })),
     ];

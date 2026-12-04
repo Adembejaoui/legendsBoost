@@ -11,7 +11,6 @@
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
     "games": "Games",
-    "boosters": "Boosters",
     "howItWorks": "How it works",
     "faq": "FAQ",
     "dashboard": "Dashboard",
@@ -438,8 +437,6 @@
     "serviceDescriptionPrice": "From {price}. {description} Verified boosters, secure payment and live order tracking.",
     "gameTitle": "{game} Boosting Services — Rank, Wins & More | LegendsBoost",
     "gameDescription": "{game} boosting by verified players: {services} and more. Live prices, secure payment and full order tracking.",
-    "boostersTitle": "Our Boosters — Verified Players & Reviews | LegendsBoost",
-    "boostersDescription": "Meet our verified boosters: their games, ranks, ratings and reviews from real orders.",
     "boosterTitle": "{name} — LegendsBoost Booster",
     "boosterDescription": "{name}'s games, ratings and reviews from real LegendsBoost orders.",
     "termsTitle": "Terms of Service — LegendsBoost",
@@ -964,7 +961,6 @@
     "support2": "Reachable through your order chat and support tickets",
     "support3": "Led by experienced players who know the game",
     "ctaTitle": "Ready to climb?",
-    "ctaGames": "Browse the games",
-    "ctaBoosters": "Meet our boosters"
+    "ctaGames": "Browse the games"
   }
 }
