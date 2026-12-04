@@ -6,12 +6,15 @@
  * pages already pointed at this app's pages). Each post goes through
  * createBlogPost (same checks and audit log as the admin editor) and keeps its
  * original publication date. Posts whose address already exists are skipped,
- * so the script can be run again safely.
+ * so the script can be run again safely; with --update, an existing post whose
+ * text differs from the file is updated instead (title, summary, body, SEO).
+ * The text was reworded on 2026-12-04 to drop promises the service cannot
+ * make (guaranteed wins, "100% secure", 24/7 support).
  *
  * Usage (from the project root):
- *   npx tsx scripts/import-old-blog-posts.ts                 # dry run, no writes
- *   npx tsx scripts/import-old-blog-posts.ts --list-admins   # admin ids (no emails)
- *   npx tsx scripts/import-old-blog-posts.ts --apply \
+ *   npx tsx scripts/import-old-blog-posts.ts [--update]          # dry run, no writes
+ *   npx tsx scripts/import-old-blog-posts.ts --list-admins       # admin ids (no emails)
+ *   npx tsx scripts/import-old-blog-posts.ts --apply [--update] \
  *       --admin-id <ADMIN_USER_ID> --confirm-host <DATABASE HOSTNAME>
  */
 import "dotenv/config";
@@ -40,7 +43,8 @@ interface OldPost {
 
 async function main() {
   const { default: prisma } = await import("@/lib/prisma");
-  const { createBlogPost, blogPostInputSchema } = await import("@/lib/blog/service");
+  const { createBlogPost, updateBlogPost, blogPostInputSchema } = await import("@/lib/blog/service");
+  const update = flag("--update");
 
   const url = new URL(process.env.DATABASE_URL ?? "postgres://unset/unset");
   console.log(`Target database: host=${url.hostname} db=${url.pathname.slice(1)}`);
@@ -69,18 +73,38 @@ async function main() {
 
     let invalid = 0;
     const todo: typeof inputs = [];
+    const changed: { id: string; input: (typeof inputs)[number] }[] = [];
     for (const input of inputs) {
       const check = blogPostInputSchema.safeParse(input);
-      const exists = await prisma.blogPost.findFirst({ where: { locale: "en", slug: input.slug }, select: { id: true } });
-      const status = !check.success ? `INVALID: ${check.error.issues[0]?.message}` : exists ? "exists, skipped" : "create";
+      const exists = await prisma.blogPost.findFirst({
+        where: { locale: "en", slug: input.slug },
+        select: { id: true, title: true, excerpt: true, body: true, seoTitle: true, seoDescription: true },
+      });
+      const differs =
+        !!exists &&
+        (exists.title !== input.title ||
+          exists.excerpt !== input.excerpt ||
+          exists.body !== input.body ||
+          exists.seoTitle !== input.seoTitle ||
+          exists.seoDescription !== input.seoDescription);
+      const status = !check.success
+        ? `INVALID: ${check.error.issues[0]?.message}`
+        : !exists
+          ? "create"
+          : !differs
+            ? "exists, unchanged"
+            : update
+              ? "update"
+              : "exists, text differs (use --update)";
       if (!check.success) invalid++;
       else if (!exists) todo.push(input);
+      else if (differs && update) changed.push({ id: exists.id, input });
       console.log(`  /blog/${input.slug} [${status}] ${input.publishedAt.slice(0, 10)} ${input.body.split(/\s+/).length} words`);
     }
     if (invalid) throw new Error(`${invalid} post(s) are invalid; nothing written.`);
 
     if (!flag("--apply")) {
-      console.log(`\nDry run: ${todo.length} post(s) would be created. Re-run with --apply --admin-id <id> --confirm-host <host>.`);
+      console.log(`\nDry run: ${todo.length} post(s) would be created, ${changed.length} updated. Re-run with --apply --admin-id <id> --confirm-host <host>.`);
       return;
     }
     const adminId = value("--admin-id");
@@ -93,7 +117,11 @@ async function main() {
       const post = await createBlogPost(adminId, input);
       console.log(`  created /blog/${post.slug} (${post.id})`);
     }
-    console.log(`\nDone: ${todo.length} post(s) created.`);
+    for (const { id, input } of changed) {
+      const post = await updateBlogPost(adminId, id, input);
+      console.log(`  updated /blog/${post.slug}`);
+    }
+    console.log(`\nDone: ${todo.length} post(s) created, ${changed.length} updated.`);
   } finally {
     await prisma.$disconnect();
   }
