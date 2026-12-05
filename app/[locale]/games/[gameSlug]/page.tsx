@@ -21,6 +21,18 @@ import { servicePath } from '@/lib/seo/short-paths'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getOffersWithTemplate as offersFor } from '@/lib/catalog/catalog-utils'
 import type { Game } from '@/types/game'
+import { GameHero } from '@/components/game/GameHero'
+import { RankLadder, type LadderTier } from '@/components/game/RankLadder'
+import { GameSection, OrderJourney, OrderPreview, PlayStyles, TrustStrip } from '@/components/game/GameSections'
+import { getRankSystemsByGame } from '@/lib/catalog/rank-systems'
+import { formatMoney } from '@/lib/money'
+
+// Services you can also order as Duo (you play with the booster, no login shared).
+const DUO_SERVICES: Record<string, string[]> = {
+  'league-of-legends': ['rank-boost', 'win-boost', 'placement-boost', 'arena-boost'],
+  valorant: ['rank-boost', 'unrated-matches'],
+  'teamfight-tactics': ['double-up-boost'],
+}
 
 interface GamePageProps {
   params: Promise<{ gameSlug: string }>
@@ -77,6 +89,28 @@ export default async function GamePage({ params }: GamePageProps) {
   const tService = await getTranslations('Service')
   const guide = gameSeo[game.slug]
   const faqs = (gameFaqs[game.slug] ?? []).map((f) => ({ question: ct(f.q), answer: ct(f.a) }))
+  const tPage = await getTranslations('GamePage')
+
+  // Lowest live starting price (all services share the request currency).
+  const prices = storefront.filter((s) => s.availability === 'available' && s.startingPrice).map((s) => s.startingPrice!)
+  const cheapest = prices.length ? prices.reduce((a, b) => (b.amount < a.amount ? b : a)) : null
+  const titleOf = (slug: string) => entries.find((e) => e.offer.serviceSlug === slug)
+  const serviceTitle = (slug: string) => {
+    const e = titleOf(slug)
+    return e ? (e.offer.title ?? e.template.title) : null
+  }
+  const ladder: LadderTier[] = (getRankSystemsByGame(game.slug)[0]?.tiers ?? [])
+    .filter((tier) => tier.iconSrc)
+    .map((tier) => ({
+      id: tier.id,
+      name: ct(tier.name),
+      icon: tier.iconSrc!,
+      divisions: tier.divisions?.length ?? 0,
+    }))
+  const hasRankBoost = !!titleOf('rank-boost')
+  const duoServices = (DUO_SERVICES[game.slug] ?? [])
+    .filter((slug) => titleOf(slug))
+    .map((slug) => ({ title: serviceTitle(slug)!, href: servicePath(game.slug, slug) }))
 
   return (
     <>
@@ -101,14 +135,18 @@ export default async function GamePage({ params }: GamePageProps) {
       <SiteHeader />
       <main className="pt-24 sm:pt-28">
         <CheckoutSteps current={2} gameSlug={game.slug} />
-        <section id="services" className="mx-auto mt-8 max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:px-10">
+        <GameHero
+          game={game}
+          title={t('h1', { game: game.name })}
+          description={ct(game.shortDescription) + ' ' + tPage('heroText', { game: game.name })}
+          fromPrice={cheapest ? formatMoney(cheapest.amount, cheapest.currency) : null}
+          serviceCount={entries.length}
+        />
+        <section id="services" className="mx-auto mt-10 max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:px-10">
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <div className="mb-2 text-xs font-medium uppercase tracking-[0.2em]" style={{ color: game.accent }}>
-                {game.name}
-              </div>
-              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('h1', { game: game.name })}</h1>
-              <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">{ct(game.shortDescription)}</p>
+              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{tPage('servicesTitle')}</h2>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">{tPage('servicesText')}</p>
             </div>
             <span className="text-sm text-zinc-500">
               {t('availableCount', { available, total: entries.length })}
@@ -116,6 +154,39 @@ export default async function GamePage({ params }: GamePageProps) {
           </div>
           <ServiceGrid game={game} entries={entries as never} storefront={storefront} />
         </section>
+
+        {ladder.length > 1 && (
+          <GameSection id="ladder" title={tPage('ladderTitle')} intro={tPage('ladderText', { game: game.name })}>
+            <RankLadder tiers={ladder} accent={game.accent} rankBoostHref={hasRankBoost ? servicePath(game.slug, 'rank-boost') : null} />
+          </GameSection>
+        )}
+
+        <GameSection id="play-styles" title={tPage('waysTitle')} intro={tPage('waysText')}>
+          <PlayStyles
+            accent={game.accent}
+            hasVpn={game.slug === 'league-of-legends'}
+            duoServices={duoServices}
+            coachingHref={titleOf('coaching') ? servicePath(game.slug, 'coaching') : null}
+          />
+        </GameSection>
+
+        <GameSection id="journey" title={tPage('journeyTitle')} intro={tPage('journeyText')}>
+          <OrderJourney accent={game.accent} />
+        </GameSection>
+
+        {ladder.length > 4 && hasRankBoost && (
+          <GameSection id="order-page" title={tPage('previewTitle')} intro={tPage('previewText')}>
+            <OrderPreview
+              accent={game.accent}
+              gameName={game.name}
+              serviceTitle={serviceTitle('rank-boost')!}
+              from={ladder[3]}
+              goal={ladder[4]}
+            />
+          </GameSection>
+        )}
+
+        <TrustStrip accent={game.accent} />
 
         {guide ? (
           <section aria-labelledby="game-guide" className="border-t border-white/[0.06]">
