@@ -13,6 +13,8 @@ import { CheckoutPanel } from '@/components/checkout/CheckoutPanel'
 import { ServiceFaq } from '@/components/service-configurator/ServiceFaq'
 import { ServiceAbout } from '@/components/service-configurator/ServiceAbout'
 import { ServiceReviews } from '@/components/service-configurator/ServiceReviews'
+import { ServiceGuide } from '@/components/service-configurator/ServiceGuide'
+import type { ServiceSeo } from '@/lib/content/seoContent'
 import type { ServiceReviews as ServiceReviewsData } from '@/lib/reviews/service'
 import { faqFor } from '@/lib/content/faqAC'
 import { ChampionPicker } from '@/components/configurator/ChampionPicker'
@@ -38,9 +40,11 @@ interface ServiceConfiguratorNewProps {
   champions: Champion[]
   /** Customer reviews shown under the form (2026-12-02); null = none yet. */
   reviews?: ServiceReviewsData | null
+  /** Written guide under the form (lib/content/seoContent.ts), already translated. */
+  guide?: ServiceSeo | null
 }
 
-export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null }: ServiceConfiguratorNewProps) {
+export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null, guide = null }: ServiceConfiguratorNewProps) {
   const t = useTranslations('Service')
   const ct = useCatalogText()
   const [values, setValues] = useState<Record<string, unknown>>(() => {
@@ -293,6 +297,7 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
       footer={
         <>
           <ServiceReviews data={reviews} />
+          {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} /> : null}
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
             <ServiceAbout game={game.name} />

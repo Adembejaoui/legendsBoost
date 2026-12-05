@@ -10,6 +10,7 @@ import { gameServices } from "@/lib/catalog/game-services";
 import { serviceTemplates } from "@/lib/catalog/service-templates";
 import { gameFaqs } from "@/lib/game-faqs";
 import { faqAC } from "@/lib/content/faqAC";
+import { seoContentStrings } from "@/lib/content/seoContent";
 import { AVAILABILITY_LABEL } from "@/lib/catalog/storefront-types";
 import { RIOT_PLATFORM_LABELS } from "@/lib/services/games/league-of-legends/routing";
 import { rankSystems } from "@/lib/catalog/rank-systems";
@@ -51,6 +52,7 @@ export function catalogStrings(): string[] {
   }
   for (const list of Object.values(gameFaqs)) for (const f of list) (add(f.q), add(f.a));
   for (const list of Object.values(faqAC)) for (const f of list) (add(f.question), add(f.answer));
+  for (const text of seoContentStrings()) add(text);
   for (const l of Object.values(AVAILABILITY_LABEL)) add(l);
   for (const l of Object.values(RIOT_PLATFORM_LABELS)) add(l);
   for (const rs of rankSystems) for (const t of rs.tiers) add(t.name);

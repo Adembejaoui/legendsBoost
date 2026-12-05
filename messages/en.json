@@ -146,7 +146,8 @@
     "viewGame": "View game",
     "artwork": "{name} artwork",
     "faqEyebrow": "Questions",
-    "faqTitle": "Good to know"
+    "faqTitle": "Good to know",
+    "h1": "{game} Boosting Services"
   },
   "Service": {
     "notFound": "Service not found — LegendsBoost",
@@ -183,7 +184,13 @@
     "about3": "Our team knows the game in depth and plays with care. You follow every step on your order page and can chat with your booster at any time.",
     "whyTitle": "Why choose us?",
     "why1": "We care about more than rank: we want every game to show your progress. You get fair prices, clear rules and a team that answers you in the order chat and through support tickets.",
-    "why2": "Winning is about the journey, the progress you make and the challenges you overcome, not only the rank. Let LegendsBoost support you on the way, one win at a time."
+    "why2": "Winning is about the journey, the progress you make and the challenges you overcome, not only the rank. Let LegendsBoost support you on the way, one win at a time.",
+    "guideIncluded": "What's included",
+    "guideHowTitle": "How it works",
+    "guideStep1": "Set up your {service}: choose your goal and the options you want.",
+    "guideStep2": "Pay securely through Stripe checkout.",
+    "guideStep3": "A verified booster or coach takes your order, usually within an hour.",
+    "guideStep4": "Follow the progress on your order page until your order is completed."
   },
   "Checkout": {
     "priceError": "The price could not be calculated.",

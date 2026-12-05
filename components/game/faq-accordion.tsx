@@ -64,9 +64,10 @@ export function FaqAccordion({
                   className={`shrink-0 text-zinc-500 transition-transform ${active === index ? 'rotate-180' : ''}`}
                 />
               </button>
-              {active === index && (
-                <p className="max-w-2xl pb-5 pe-10 text-sm leading-6 text-zinc-500">{faq.answer}</p>
-              )}
+              {/* Always in the page (hidden when closed) so search engines read the answers. */}
+              <p hidden={active !== index} className="max-w-2xl pb-5 pe-10 text-sm leading-6 text-zinc-500">
+                {faq.answer}
+              </p>
             </div>
           ))}
         </div>

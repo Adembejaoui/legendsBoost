@@ -19,6 +19,7 @@ import { serviceReviews } from '@/lib/reviews/service'
 import { breadcrumbLd, faqLd, serviceLd } from '@/lib/seo/structured-data'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { faqFor } from '@/lib/content/faqAC'
+import { seoForService } from '@/lib/content/seoContent'
 import { formatMoney } from '@/lib/money'
 
 interface ServicePageProps {
@@ -118,6 +119,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
   // Customer reviews (2026-12-02); a database error only hides the section.
   const reviews = await serviceReviews(game.slug, offer.serviceSlug).catch(() => null)
   const faqs = faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))
+  const seoText = seoForService(game.slug, offer.serviceSlug)
+  const guide = seoText
+    ? { heading: ct(seoText.heading), paragraphs: seoText.paragraphs.map((p) => ct(p)), included: seoText.included.map((i) => ct(i)) }
+    : null
 
   return (
     <>
@@ -153,6 +158,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           rankSystems={rankSystems}
           champions={champions}
           reviews={reviews}
+          guide={guide}
         />
       </main>
       <SiteFooter />

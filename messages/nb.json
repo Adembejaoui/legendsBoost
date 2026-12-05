@@ -146,7 +146,8 @@
     "viewGame": "Se spillet",
     "artwork": "Bilde fra {name}",
     "faqEyebrow": "Spørsmål",
-    "faqTitle": "Greit å vite"
+    "faqTitle": "Greit å vite",
+    "h1": "Boostingtjenester for {game}"
   },
   "Service": {
     "notFound": "Fant ikke tjenesten — LegendsBoost",
@@ -183,7 +184,13 @@
     "about3": "Teamet vårt kan spillet i dybden og spiller med omhu. Du følger hvert steg på bestillingssiden og kan chatte med boosteren din når som helst.",
     "whyTitle": "Hvorfor velge oss?",
     "why1": "Vi bryr oss om mer enn rank: hver kamp skal vise fremgangen din. Du får rimelige priser, tydelige regler og et team som svarer deg i bestillingschatten og via supportsaker.",
-    "why2": "Å vinne er en reise: fremgangen du gjør og utfordringene du overvinner, ikke bare ranken. La LegendsBoost støtte deg på veien, én seier om gangen."
+    "why2": "Å vinne er en reise: fremgangen du gjør og utfordringene du overvinner, ikke bare ranken. La LegendsBoost støtte deg på veien, én seier om gangen.",
+    "guideIncluded": "Dette er inkludert",
+    "guideHowTitle": "Slik fungerer det",
+    "guideStep1": "Sett opp {service}: velg målet ditt og tilleggene du vil ha.",
+    "guideStep2": "Betal trygt gjennom Stripes kasse.",
+    "guideStep3": "En verifisert booster eller coach tar bestillingen din, vanligvis innen en time.",
+    "guideStep4": "Følg fremgangen på bestillingssiden til bestillingen er fullført."
   },
   "Checkout": {
     "priceError": "Prisen kunne ikke beregnes.",

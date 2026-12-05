@@ -146,7 +146,8 @@
     "viewGame": "Voir le jeu",
     "artwork": "Illustration de {name}",
     "faqEyebrow": "Questions",
-    "faqTitle": "Bon à savoir"
+    "faqTitle": "Bon à savoir",
+    "h1": "Services de boosting {game}"
   },
   "Service": {
     "notFound": "Service introuvable — LegendsBoost",
@@ -183,7 +184,13 @@
     "about3": "Notre équipe connaît le jeu en profondeur et joue avec soin. Vous suivez chaque étape sur la page de votre commande et pouvez discuter avec votre booster à tout moment.",
     "whyTitle": "Pourquoi nous choisir ?",
     "why1": "Le rang n’est pas tout : nous voulons que chaque partie montre vos progrès. Vous profitez de prix justes, de règles claires et d’une équipe qui vous répond dans le chat de la commande et par tickets de support.",
-    "why2": "Gagner, c’est un parcours : les progrès réalisés et les défis surmontés, pas seulement le rang. Laissez LegendsBoost vous accompagner, une victoire à la fois."
+    "why2": "Gagner, c’est un parcours : les progrès réalisés et les défis surmontés, pas seulement le rang. Laissez LegendsBoost vous accompagner, une victoire à la fois.",
+    "guideIncluded": "Ce qui est inclus",
+    "guideHowTitle": "Comment ça marche",
+    "guideStep1": "Configurez votre {service} : choisissez votre objectif et les options voulues.",
+    "guideStep2": "Payez en toute sécurité via le paiement Stripe.",
+    "guideStep3": "Un booster ou un coach vérifié prend votre commande, généralement en moins d’une heure.",
+    "guideStep4": "Suivez la progression sur la page de votre commande jusqu’à ce qu’elle soit terminée."
   },
   "Checkout": {
     "priceError": "Le prix n'a pas pu être calculé.",

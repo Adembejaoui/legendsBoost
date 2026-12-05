@@ -9,6 +9,7 @@ import { ServiceGrid } from '@/components/games/ServiceGrid'
 import { FaqAccordion } from '@/components/game/faq-accordion'
 import { RelatedGames } from '@/components/game/related-games'
 import { gameFaqs } from '@/lib/game-faqs'
+import { gameSeo } from '@/lib/content/seoContent'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -74,6 +75,7 @@ export default async function GamePage({ params }: GamePageProps) {
   const locale = await getLocale()
   const seo = await getTranslations('Seo')
   const tService = await getTranslations('Service')
+  const guide = gameSeo[game.slug]
   const faqs = (gameFaqs[game.slug] ?? []).map((f) => ({ question: ct(f.q), answer: ct(f.a) }))
 
   return (
@@ -105,7 +107,7 @@ export default async function GamePage({ params }: GamePageProps) {
               <div className="mb-2 text-xs font-medium uppercase tracking-[0.2em]" style={{ color: game.accent }}>
                 {game.name}
               </div>
-              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('chooseService')}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('h1', { game: game.name })}</h1>
               <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">{ct(game.shortDescription)}</p>
             </div>
             <span className="text-sm text-zinc-500">
@@ -114,6 +116,21 @@ export default async function GamePage({ params }: GamePageProps) {
           </div>
           <ServiceGrid game={game} entries={entries as never} storefront={storefront} />
         </section>
+
+        {guide ? (
+          <section aria-labelledby="game-guide" className="border-t border-white/[0.06]">
+            <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:px-10">
+              <h2 id="game-guide" className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                {ct(guide.heading)}
+              </h2>
+              <div className="max-w-[70ch] space-y-4 text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">
+                {guide.paragraphs.map((p) => (
+                  <p key={p}>{ct(p)}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <FaqAccordion
           gameFaqs={(gameFaqs[game.slug] ?? []).map((f) => ({ q: ct(f.q), a: ct(f.a) }))}
