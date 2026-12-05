@@ -21,7 +21,9 @@
     "signOut": "Logga ut",
     "openNav": "Öppna menyn",
     "closeNav": "Stäng menyn",
-    "blog": "Blogg"
+    "blog": "Blogg",
+    "homeLink": "Hem",
+    "account": "Kontomeny"
   },
   "Footer": {
     "tagline": "Ett tydligare sätt att välja speltjänster. Byggt för spelare som bryr sig om detaljerna.",
@@ -1099,12 +1101,23 @@
     "trustRefundText": "En godkänd avbokning återbetalas för det arbete som inte är gjort."
   },
   "GamesPage": {
-    "matrixTitle": "Jämför alla tjänster",
-    "matrixText": "Alla tjänster för de tre spelen sida vid sida, med aktuella startpriser. Välj ett pris för att konfigurera din beställning.",
-    "matrixService": "Tjänst",
-    "notOffered": "Erbjuds inte för det här spelet",
-    "view": "Visa",
-    "duoBadge": "Duo",
-    "duoLegend": "Duo: du kan också spela matcherna själv, med en booster i ditt lag."
+    "seoTitle": "Boosting och coaching för alla spel",
+    "intro1": "Vi erbjuder boosting och coaching för League of Legends, VALORANT och Teamfight Tactics. Varje beställning sköts av en verifierad booster eller coach, och du följer den på din egen beställningssida.",
+    "intro2": "Välj ett spel och en tjänst och ange din nuvarande rank, ditt mål och dina tillval. Du ser hela priset innan du betalar, och du kan pausa beställningen när du vill spela själv.",
+    "gameHeading": "{game}-boosting",
+    "lolText": "Klättra på rankingstegen, vinn rankade matcher, gör klart dina placeringsmatcher eller höj ditt kontos nivå och din champion mastery. Arena och vanliga matcher ingår också, och coaching hjälper dig att bli bättre på egen hand.",
+    "valorantText": "Nå din målrank, få rankade vinster, gör klart dina placeringsmatcher eller spela unrated-matcher. Rank boost och unrated-matcher kan också spelas som Duo, med en booster i ditt lag.",
+    "tftText": "Klättra på rankingstegen, vinn rankade matcher, gör klart dina placeringar eller spela Double Up med en booster som partner. Coaching hjälper dig att förbättra dina brädor och din ekonomi.",
+    "faqTitle": "Frågor om våra spel",
+    "faq1Q": "Vilka spel kan jag beställa för?",
+    "faq1A": "League of Legends, VALORANT och Teamfight Tactics. Varje spel har rank boosts, vinster, placeringar och coaching, plus egna tjänster som Arena i League of Legends, unrated-matcher i VALORANT och Double Up i TFT.",
+    "faq2Q": "Måste jag dela mitt konto?",
+    "faq2A": "Inte för Duo och coaching: du spelar varje match själv. För Solo-tjänster spelar en booster på ditt konto. Dina inloggningsuppgifter är krypterade och bara din booster kan se dem under en session.",
+    "faq3Q": "Hur väljer jag rätt tjänst?",
+    "faq3A": "Välj rank boost för att nå en målrank, en win boost för ett bestämt antal rankade vinster, en placement boost för dina placeringsmatcher, eller coaching för att bli bättre själv. Varje tjänstesida förklarar vad som ingår.",
+    "faq4Q": "Kan jag följa min beställning?",
+    "faq4A": "Ja. Din beställningssida visar framstegen, låter dig chatta med din booster och pausa beställningen när du vill spela.",
+    "faq5Q": "Hur betalar jag?",
+    "faq5A": "Du betalar säkert via Stripe i USD, EUR, GBP eller AED. Du kan lägga till en kupong i kassan, och beställningen startar när betalningen är bekräftad."
   }
 }

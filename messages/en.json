@@ -21,7 +21,9 @@
     "signOut": "Sign out",
     "openNav": "Open navigation",
     "closeNav": "Close navigation",
-    "blog": "Blog"
+    "blog": "Blog",
+    "homeLink": "Home",
+    "account": "Account menu"
   },
   "Footer": {
     "tagline": "A clearer way to explore gaming services. Built for players who care about the details.",
@@ -1099,12 +1101,23 @@
     "trustRefundText": "An approved cancellation is refunded for the work not yet done."
   },
   "GamesPage": {
-    "matrixTitle": "Compare every service",
-    "matrixText": "All services of all three games side by side, with live starting prices. Pick a price to configure your order.",
-    "matrixService": "Service",
-    "notOffered": "Not offered for this game",
-    "view": "View",
-    "duoBadge": "Duo",
-    "duoLegend": "Duo: you can also play these games yourself, with a booster on your team."
+    "seoTitle": "Boosting and coaching for every game",
+    "intro1": "We offer boosting and coaching for League of Legends, VALORANT and Teamfight Tactics. Every order is handled by a verified booster or coach, and you follow it from your own order page.",
+    "intro2": "Pick a game, choose a service and set your current rank, your goal and your options. You see the full price before you pay, and you can pause your order whenever you want to play.",
+    "gameHeading": "{game} boosting",
+    "lolText": "Climb the ranked ladder, win ranked games, finish your placement matches, or level up your account and champion mastery. Arena and normal games are covered too, and coaching helps you improve on your own.",
+    "valorantText": "Reach your target rank, get ranked wins, finish your placement matches or play unrated matches. Rank boosts and unrated matches can also be played as Duo, with a booster on your team.",
+    "tftText": "Climb the ranked ladder, win ranked games, finish your placements, or play Double Up with a booster as your partner. Coaching helps you improve your boards and your economy.",
+    "faqTitle": "Questions about our games",
+    "faq1Q": "Which games can I order for?",
+    "faq1A": "League of Legends, VALORANT and Teamfight Tactics. Each game has rank boosts, wins, placements and coaching, plus its own services such as Arena on League of Legends, unrated matches on VALORANT and Double Up on TFT.",
+    "faq2Q": "Do I have to share my account?",
+    "faq2A": "Not for Duo and coaching: you play every game yourself. For Solo services a booster plays on your account. Your login is encrypted and only your booster can see it during a session.",
+    "faq3Q": "How do I choose the right service?",
+    "faq3A": "Choose Rank Boost to reach a target rank, a win boost for a set number of ranked wins, a placement boost for your placement matches, or coaching to improve yourself. Each service page explains what is included.",
+    "faq4Q": "Can I follow my order?",
+    "faq4A": "Yes. Your order page shows the progress, lets you chat with your booster and lets you pause the order whenever you want to play.",
+    "faq5Q": "How do I pay?",
+    "faq5A": "You pay securely through Stripe in USD, EUR, GBP or AED. You can add a coupon at checkout, and your order starts once the payment is confirmed."
   }
 }

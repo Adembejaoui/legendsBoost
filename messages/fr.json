@@ -21,7 +21,9 @@
     "signOut": "Se déconnecter",
     "openNav": "Ouvrir le menu",
     "closeNav": "Fermer le menu",
-    "blog": "Blog"
+    "blog": "Blog",
+    "homeLink": "Accueil",
+    "account": "Menu du compte"
   },
   "Footer": {
     "tagline": "Une façon plus claire de découvrir les services gaming. Pensé pour les joueurs attentifs aux détails.",
@@ -1099,12 +1101,23 @@
     "trustRefundText": "Une annulation acceptée est remboursée pour le travail non encore réalisé."
   },
   "GamesPage": {
-    "matrixTitle": "Comparez tous les services",
-    "matrixText": "Tous les services des trois jeux côte à côte, avec les prix de départ en direct. Choisissez un prix pour configurer votre commande.",
-    "matrixService": "Service",
-    "notOffered": "Non proposé pour ce jeu",
-    "view": "Voir",
-    "duoBadge": "Duo",
-    "duoLegend": "Duo : vous pouvez aussi jouer ces parties vous-même, avec un booster dans votre équipe."
+    "seoTitle": "Boosting et coaching pour chaque jeu",
+    "intro1": "Nous proposons du boosting et du coaching pour League of Legends, VALORANT et Teamfight Tactics. Chaque commande est prise en charge par un booster ou un coach vérifié, et vous la suivez depuis votre propre page de commande.",
+    "intro2": "Choisissez un jeu, un service, puis indiquez votre rang actuel, votre objectif et vos options. Vous voyez le prix total avant de payer, et vous pouvez mettre votre commande en pause dès que vous voulez jouer.",
+    "gameHeading": "Boosting {game}",
+    "lolText": "Montez dans le classement, gagnez des parties classées, terminez vos matchs de placement, ou augmentez le niveau de votre compte et la maîtrise de vos champions. L'Arène et les parties normales sont aussi couvertes, et le coaching vous aide à progresser par vous-même.",
+    "valorantText": "Atteignez le rang visé, obtenez des victoires classées, terminez vos matchs de placement ou jouez des parties non classées. Le boost de rang et les parties non classées peuvent aussi se jouer en Duo, avec un booster dans votre équipe.",
+    "tftText": "Montez dans le classement, gagnez des parties classées, terminez vos placements, ou jouez en Double Up avec un booster comme partenaire. Le coaching vous aide à améliorer vos compositions et votre économie.",
+    "faqTitle": "Questions sur nos jeux",
+    "faq1Q": "Pour quels jeux puis-je commander ?",
+    "faq1A": "League of Legends, VALORANT et Teamfight Tactics. Chaque jeu propose des boosts de rang, des victoires, des placements et du coaching, ainsi que ses propres services comme l'Arène sur League of Legends, les parties non classées sur VALORANT et le Double Up sur TFT.",
+    "faq2Q": "Dois-je partager mon compte ?",
+    "faq2A": "Pas pour le Duo et le coaching : vous jouez chaque partie vous-même. Pour les services Solo, un booster joue sur votre compte. Vos identifiants sont chiffrés et seul votre booster peut les voir pendant une session.",
+    "faq3Q": "Comment choisir le bon service ?",
+    "faq3A": "Choisissez le boost de rang pour atteindre un rang visé, un boost de victoires pour un nombre défini de victoires classées, un boost de placement pour vos matchs de placement, ou le coaching pour progresser vous-même. Chaque page de service explique ce qui est inclus.",
+    "faq4Q": "Puis-je suivre ma commande ?",
+    "faq4A": "Oui. Votre page de commande affiche la progression, vous permet de discuter avec votre booster et de mettre la commande en pause dès que vous voulez jouer.",
+    "faq5Q": "Comment payer ?",
+    "faq5A": "Vous payez en toute sécurité via Stripe en USD, EUR, GBP ou AED. Vous pouvez ajouter un code promo au paiement, et votre commande démarre dès que le paiement est confirmé."
   }
 }

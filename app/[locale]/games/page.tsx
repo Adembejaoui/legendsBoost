@@ -11,7 +11,10 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
 import { catalogText } from '@/lib/i18n/catalog'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { ServicesMatrix } from '@/components/games/ServicesMatrix'
+import { GamesSeoContent } from '@/components/games/GamesSeoContent'
+import { FaqAccordion } from '@/components/game/faq-accordion'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { faqLd } from '@/lib/seo/structured-data'
 import { GameSection, OrderJourney, PlayStyles, TrustStrip } from '@/components/game/GameSections'
 
 // Orange, like the game cards' buttons on this page.
@@ -33,9 +36,12 @@ export default async function GamesPage() {
   const ct = catalogText(await getLocale())
   const tPage = await getTranslations('GamesPage')
   const tGame = await getTranslations('GamePage')
+  const tFaq = await getTranslations('Game')
+  const faqs = ([1, 2, 3, 4, 5] as const).map((n) => ({ question: tPage(`faq${n}Q`), answer: tPage(`faq${n}A`) }))
 
   return (
     <>
+      <JsonLd data={[faqLd(faqs)]} />
       <SiteHeader />
       <main className="pt-24 sm:pt-28">
         <CheckoutSteps current={1} />
@@ -52,8 +58,8 @@ export default async function GamesPage() {
         </section>
 
         <div className="mt-20">
-          <GameSection id="compare" title={tPage('matrixTitle')} intro={tPage('matrixText')}>
-            <ServicesMatrix />
+          <GameSection id="about-games" title={tPage('seoTitle')}>
+            <GamesSeoContent />
           </GameSection>
           <GameSection id="play-styles" title={tGame('waysTitle')} intro={tGame('waysText')}>
             <PlayStyles accent={ACCENT} hasVpn={false} duoServices={[]} coachingHref={null} />
@@ -62,6 +68,7 @@ export default async function GamesPage() {
             <OrderJourney accent={ACCENT} />
           </GameSection>
           <TrustStrip accent={ACCENT} />
+          <FaqAccordion faqs={faqs} eyebrow={tFaq('faqEyebrow')} title={tPage('faqTitle')} />
         </div>
       </main>
       <SiteFooter />
