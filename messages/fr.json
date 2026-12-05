@@ -175,7 +175,15 @@
     "reviewsScopeGame": "Avis sur nos services pour ce jeu",
     "reviewsCount": "{count, plural, one {# avis} other {# avis}}",
     "reviewsAverage": "Note moyenne {average} sur 5",
-    "reviewsVerified": "Commande vérifiée"
+    "reviewsVerified": "Commande vérifiée",
+    "aboutTitle": "À propos de nous",
+    "aboutIntro": "Faites grimper votre rang sur {game}, dès aujourd’hui.",
+    "about1": "Chez LegendsBoost, notre objectif va au-delà d’un rang plus élevé : nous voulons vous aider à jouer à votre meilleur niveau. Chaque commande est confiée à un booster ou un coach vérifié, pour une progression fluide, bien préparée et qui en vaut la peine.",
+    "about2": "Bloqué au même rang, avec l’impression que la file solo vous freine ? Nous avons conçu nos services {game} pour les joueurs comme vous, prêts à passer à l’étape suivante.",
+    "about3": "Notre équipe connaît le jeu en profondeur et joue avec soin. Vous suivez chaque étape sur la page de votre commande et pouvez discuter avec votre booster à tout moment.",
+    "whyTitle": "Pourquoi nous choisir ?",
+    "why1": "Le rang n’est pas tout : nous voulons que chaque partie montre vos progrès. Vous profitez de prix justes, de règles claires et d’une équipe qui vous répond dans le chat de la commande et par tickets de support.",
+    "why2": "Gagner, c’est un parcours : les progrès réalisés et les défis surmontés, pas seulement le rang. Laissez LegendsBoost vous accompagner, une victoire à la fois."
   },
   "Checkout": {
     "priceError": "Le prix n'a pas pu être calculé.",

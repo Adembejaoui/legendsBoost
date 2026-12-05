@@ -175,7 +175,15 @@
     "reviewsScopeGame": "Reseñas de nuestros servicios para este juego",
     "reviewsCount": "{count, plural, one {# reseña} other {# reseñas}}",
     "reviewsAverage": "Valoración media {average} de 5",
-    "reviewsVerified": "Pedido verificado"
+    "reviewsVerified": "Pedido verificado",
+    "aboutTitle": "Sobre nosotros",
+    "aboutIntro": "Lleva tu rango de {game} más lejos, desde hoy.",
+    "about1": "En LegendsBoost, nuestro objetivo va más allá de un rango más alto: queremos ayudarte a jugar a tu mejor nivel. Cada pedido lo lleva un booster o coach verificado, para que tu subida sea fluida, bien planificada y valga la pena.",
+    "about2": "¿Atascado en el mismo rango y sientes que la cola solo te frena? Creamos nuestros servicios de {game} para jugadores como tú, listos para dar el siguiente paso.",
+    "about3": "Nuestro equipo conoce el juego a fondo y juega con cuidado. Sigues cada paso en la página de tu pedido y puedes chatear con tu booster cuando quieras.",
+    "whyTitle": "¿Por qué elegirnos?",
+    "why1": "Nos importa más que el rango: queremos que cada partida muestre tu progreso. Tienes precios justos, reglas claras y un equipo que te responde en el chat del pedido y por tickets de soporte.",
+    "why2": "Ganar es un camino: el progreso que haces y los retos que superas, no solo el rango. Deja que LegendsBoost te acompañe, victoria a victoria."
   },
   "Checkout": {
     "priceError": "No se pudo calcular el precio.",

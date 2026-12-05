@@ -175,7 +175,15 @@
     "reviewsScopeGame": "Recensioni dei nostri servizi per questo gioco",
     "reviewsCount": "{count, plural, one {# recensione} other {# recensioni}}",
     "reviewsAverage": "Valutazione media {average} su 5",
-    "reviewsVerified": "Ordine verificato"
+    "reviewsVerified": "Ordine verificato",
+    "aboutTitle": "Chi siamo",
+    "aboutIntro": "Porta più in alto il tuo grado su {game}, a partire da oggi.",
+    "about1": "In LegendsBoost il nostro obiettivo va oltre un grado più alto: vogliamo aiutarti a giocare al tuo meglio. Ogni ordine è seguito da un booster o coach verificato, perché la tua scalata sia fluida, ben pianificata e ne valga la pena.",
+    "about2": "Bloccato allo stesso grado e senti che la coda solo ti frena? Abbiamo creato i nostri servizi per {game} per giocatori come te, pronti al passo successivo.",
+    "about3": "Il nostro team conosce a fondo il gioco e gioca con cura. Segui ogni passo nella pagina dell’ordine e puoi scrivere al tuo booster in qualsiasi momento.",
+    "whyTitle": "Perché sceglierci?",
+    "why1": "Ci interessa più del grado: vogliamo che ogni partita mostri i tuoi progressi. Hai prezzi onesti, regole chiare e un team che ti risponde nella chat dell’ordine e tramite i ticket di supporto.",
+    "why2": "Vincere è un percorso: i progressi che fai e le sfide che superi, non solo il grado. Lascia che LegendsBoost ti accompagni, una vittoria alla volta."
   },
   "Checkout": {
     "priceError": "Impossibile calcolare il prezzo.",

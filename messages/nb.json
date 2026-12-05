@@ -175,7 +175,15 @@
     "reviewsScopeGame": "Omtaler av tjenestene våre for dette spillet",
     "reviewsCount": "{count, plural, one {# omtale} other {# omtaler}}",
     "reviewsAverage": "Gjennomsnittlig vurdering {average} av 5",
-    "reviewsVerified": "Bekreftet bestilling"
+    "reviewsVerified": "Bekreftet bestilling",
+    "aboutTitle": "Om oss",
+    "aboutIntro": "Ta ranken din i {game} lenger, fra i dag.",
+    "about1": "Hos LegendsBoost handler det om mer enn en høyere rank: vi vil hjelpe deg å spille på ditt beste. Hver bestilling håndteres av en verifisert booster eller coach, så klatringen blir smidig, godt planlagt og verdt det.",
+    "about2": "Står du fast på samme rank og føler at solo queue holder deg tilbake? Vi har laget {game}-tjenestene våre for spillere som deg, som er klare for neste steg.",
+    "about3": "Teamet vårt kan spillet i dybden og spiller med omhu. Du følger hvert steg på bestillingssiden og kan chatte med boosteren din når som helst.",
+    "whyTitle": "Hvorfor velge oss?",
+    "why1": "Vi bryr oss om mer enn rank: hver kamp skal vise fremgangen din. Du får rimelige priser, tydelige regler og et team som svarer deg i bestillingschatten og via supportsaker.",
+    "why2": "Å vinne er en reise: fremgangen du gjør og utfordringene du overvinner, ikke bare ranken. La LegendsBoost støtte deg på veien, én seier om gangen."
   },
   "Checkout": {
     "priceError": "Prisen kunne ikke beregnes.",

@@ -175,7 +175,15 @@
     "reviewsScopeGame": "Reviews of our services for this game",
     "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
     "reviewsAverage": "Average rating {average} out of 5",
-    "reviewsVerified": "Verified order"
+    "reviewsVerified": "Verified order",
+    "aboutTitle": "About us",
+    "aboutIntro": "Take your {game} rank further, starting today.",
+    "about1": "At LegendsBoost, our goal goes beyond a higher rank: we want to help you play at your best. Every order is handled by a verified booster or coach, so your climb is smooth, well planned and worth it.",
+    "about2": "Stuck at the same rank and feel that solo queue is holding you back? We built our {game} services for players like you who are ready for the next step.",
+    "about3": "Our team knows the game in depth and plays with care. You follow every step on your order page and can chat with your booster at any time.",
+    "whyTitle": "Why choose us?",
+    "why1": "We care about more than rank: we want every game to show your progress. You get fair prices, clear rules and a team that answers you in the order chat and through support tickets.",
+    "why2": "Winning is about the journey, the progress you make and the challenges you overcome, not only the rank. Let LegendsBoost support you on the way, one win at a time."
   },
   "Checkout": {
     "priceError": "The price could not be calculated.",

@@ -11,6 +11,7 @@ import { InlineSelectField, SelectField, ToggleSelectField } from '@/components/
 import { NumberField } from '@/components/service-configurator/NumberField'
 import { CheckoutPanel } from '@/components/checkout/CheckoutPanel'
 import { ServiceFaq } from '@/components/service-configurator/ServiceFaq'
+import { ServiceAbout } from '@/components/service-configurator/ServiceAbout'
 import { ServiceReviews } from '@/components/service-configurator/ServiceReviews'
 import type { ServiceReviews as ServiceReviewsData } from '@/lib/reviews/service'
 import { faqFor } from '@/lib/content/faqAC'
@@ -293,6 +294,7 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
         <>
           <ServiceReviews data={reviews} />
           <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
+          <ServiceAbout game={game.name} />
         </>
       }
       right={
