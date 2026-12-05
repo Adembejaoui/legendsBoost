@@ -1,21 +1,18 @@
 'use client'
 
-import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useSession, signOut } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { BookOpen, CircleHelp, Gamepad2, House, LayoutDashboard, ListChecks, LogIn, LogOut, User, UserPlus } from 'lucide-react'
+import { BookOpen, Gamepad2, House, LayoutDashboard, LogIn, LogOut, User, UserPlus } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
 import { CurrencySwitcher } from '@/components/layout/CurrencySwitcher'
 import { cn } from '@/lib/utils'
 
-/** In-page sections live on the home page, so those links go there first. */
 const links = [
   { key: 'homeLink', href: '/', icon: House },
   { key: 'games', href: '/games', icon: Gamepad2 },
   { key: 'blog', href: '/blog', icon: BookOpen },
-  { key: 'howItWorks', href: '/#how-it-works', icon: ListChecks },
-  { key: 'faq', href: '/#faq', icon: CircleHelp },
 ] as const
 
 // Bar geometry (px). The bar fills the header and its items share the width equally,
@@ -38,32 +35,39 @@ function dashboardHref(role?: string) {
   return '/dashboard'
 }
 
-function activeFromPath(pathname: string, hash: string): number {
-  if (pathname === '/') return hash === '#how-it-works' ? 3 : hash === '#faq' ? 4 : 0
+function activeFromPath(pathname: string): number {
+  if (pathname === '/') return 0
   if (pathname.startsWith('/games')) return 1
   if (pathname.startsWith('/blog')) return 2
   return -1
 }
 
-function subscribeHash(onChange: () => void) {
-  window.addEventListener('hashchange', onChange)
-  return () => window.removeEventListener('hashchange', onChange)
-}
-
-/** The address's #section; empty on the server. */
-function useHash() {
-  return useSyncExternalStore(subscribeHash, () => window.location.hash, () => '')
+/** True while the visitor scrolls down the page; scrolling up (or the top) shows the header again. */
+function useHiddenOnScroll() {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < 80) setHidden(false)
+      else if (y > last + 6) setHidden(true)
+      else if (y < last - 6) setHidden(false)
+      if (Math.abs(y - last) > 6) last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return [hidden, setHidden] as const
 }
 
 export function SiteHeader() {
   const t = useTranslations('Header')
   const rtl = useLocale() === 'ar'
   const pathname = usePathname()
-  const hash = useHash()
-  // A click moves the bubble at once, before the next page shows. Each page has its own
-  // header, so on arrival the address decides (with its #section on the home page).
+  const [hidden, setHidden] = useHiddenOnScroll()
+  // A click moves the bubble at once, before the next page shows.
   const [picked, setPicked] = useState<{ path: string; index: number } | null>(null)
-  const active = picked?.path === pathname ? picked.index : activeFromPath(pathname, hash)
+  const active = picked?.path === pathname ? picked.index : activeFromPath(pathname)
 
   // Centre of the active item, from the bar's left edge (items run right to left in Arabic).
   const slot = rtl ? links.length - 1 - active : active
@@ -75,8 +79,16 @@ export function SiteHeader() {
   const motion = `${400}ms ${EASE}`
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-[#0b0c10] via-[#0b0c10]/80 to-transparent">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
+    <header
+      // Keyboard users always see where focus is.
+      onFocus={() => setHidden(false)}
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-[#0b0c10] via-[#0b0c10]/80 to-transparent transition-transform duration-300 ease-out',
+        // The bubble hangs below the header, so slide a bit further than its height.
+        hidden && '-translate-y-[130%]'
+      )}
+    >
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 animate-in fade-in slide-in-from-top-4 duration-500 sm:px-8 lg:px-10">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={t('home')}>
           <span className="grid size-9 place-items-center rounded-lg bg-violet-500 text-lg font-black text-white shadow-[0_0_28px_rgba(139,92,246,0.45)]">L</span>
           <span className="hidden text-sm font-semibold tracking-tight text-white sm:inline sm:text-base">
@@ -105,7 +117,7 @@ export function SiteHeader() {
           />
           <span
             aria-hidden
-            className="absolute top-0 grid place-items-center rounded-full bg-violet-500 text-white shadow-[0_6px_22px_rgba(139,92,246,0.55)] motion-reduce:transition-none"
+            className="absolute top-0 motion-reduce:transition-none"
             style={{
               width: BUBBLE,
               height: BUBBLE,
@@ -116,7 +128,18 @@ export function SiteHeader() {
           >
             {shown && (() => {
               const Icon = links[active].icon
-              return <Icon key={active} className="size-5 animate-in fade-in zoom-in-50 duration-300" strokeWidth={1.75} />
+              // Keyed by item: each move replays the hop and the ring.
+              return (
+                <>
+                  <span key={`ring-${active}`} className="nav-ring absolute inset-0 rounded-full border-2 border-violet-400" />
+                  <span
+                    key={`hop-${active}`}
+                    className="nav-hop relative grid size-full place-items-center rounded-full bg-violet-500 text-white shadow-[0_6px_22px_rgba(139,92,246,0.55)]"
+                  >
+                    <Icon className="size-5" strokeWidth={1.75} />
+                  </span>
+                </>
+              )
             })()}
           </span>
           <ul className="relative flex h-full" style={{ paddingInline: PAD }}>
@@ -127,13 +150,16 @@ export function SiteHeader() {
                   <Link
                     href={link.href}
                     onClick={() => setPicked({ path: pathname, index: i })}
-                    aria-current={isActive && !link.href.includes('#') ? 'page' : undefined}
-                    className="grid h-full w-full place-items-center rounded-xl text-zinc-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+                    aria-current={isActive ? 'page' : undefined}
+                    className="grid h-full w-full place-items-center rounded-xl text-zinc-400 transition-[color,transform] duration-200 hover:text-white active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
                   >
                     <link.icon
                       aria-hidden
                       strokeWidth={1.5}
-                      className={cn('size-5 transition-all duration-300', isActive ? 'scale-50 opacity-0' : 'opacity-100')}
+                      className={cn(
+                        'size-5 transition-all duration-300',
+                        isActive ? 'scale-50 opacity-0' : 'opacity-100 group-hover/item:-translate-y-0.5 group-hover/item:scale-110'
+                      )}
                     />
                     <span className="sr-only">{t(link.key)}</span>
                   </Link>
