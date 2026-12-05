@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Chat med oss",
-    "loading": "Åpner chatten…"
+    "loading": "Laster…",
+    "close": "Lukk chatten",
+    "title": "LegendsBoost support",
+    "subtitle": "Raske svar, eller snakk med teamet vårt",
+    "humanSubtitle": "Du snakker med teamet vårt",
+    "greeting": "Hei! 👋 Velg et spørsmål for et raskt svar, eller snakk med teamet vårt.",
+    "human": "Snakk med teamet",
+    "signInText": "Logg inn for å snakke med teamet vårt, så ser vi bestillingene dine og svarer her.",
+    "signIn": "Logg inn",
+    "humanIntro": "Skriv meldingen din. Noen i teamet svarer her, og du får også et varsel.",
+    "waiting": "Meldingen er sendt. Vi svarer her så snart vi kan.",
+    "placeholder": "Skriv en melding…",
+    "send": "Send",
+    "sendFailed": "Meldingen kunne ikke sendes. Prøv igjen.",
+    "back": "Tilbake til raske svar",
+    "openDashboard": "Åpne dashbordet mitt",
+    "q": {
+      "order": "Hvor er bestillingen min?",
+      "how": "Hvordan fungerer det?",
+      "safe": "Er kontoen min trygg?",
+      "payment": "Hvordan betaler jeg?",
+      "coaching": "Hvordan foregår coachingen?"
+    },
+    "a": {
+      "order": "Åpne dashbordet ditt og velg bestillingen. Siden viser fremgangen live, din nåværende rank og chatten med boosteren din.",
+      "how": "Velg spill og tjeneste, tilvalgene dine og betal i kassen. De fleste bestillinger starter innen en time, og du følger alt fra bestillingssiden.",
+      "safe": "Ved Solo-bestillinger lagres innloggingen din kryptert, og bare boosteren din kan se den. I League of Legends er VPN og Appear Offline gratis. Vil du heller ikke dele kontoen? Velg Duo og spill sammen med boosteren din.",
+      "payment": "Du betaler trygt via Stripe, i USD, EUR, GBP eller AED. Bestillingen opprettes så snart betalingen er gjennomført.",
+      "coaching": "Coachingen foregår med tale og skjermdeling med en verifisert coach, 1 til 10 timer. Du deler aldri innloggingen din."
+    },
+    "adminText": "Du er logget inn som admin. Kundenes livechatter vises på Support-siden, der du kan svare.",
+    "adminLink": "Åpne Support"
   },
   "Push": {
     "title": "Nettleservarsler",

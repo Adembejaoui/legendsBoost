@@ -7,6 +7,9 @@ import { useToast } from "@/components/ui/toast";
 import { Link } from "@/i18n/navigation";
 import { DELETED_USER_LABEL } from "@/lib/messages/sender";
 import { useLocale, useTranslations } from "next-intl";
+import { LiveChannel } from "@/lib/realtime/live-client";
+import { createBrowserRealtimeClient, fetchRealtimeToken } from "@/lib/chat/realtime-sync";
+import { supportChannel } from "@/lib/realtime/channel-names";
 
 interface Message {
   id: string;
@@ -64,6 +67,38 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
   useEffect(() => {
     fetchTicket();
   }, [fetchTicket, ticketId]);
+
+  // New messages appear without a reload (live chat, 2026-12-05): a signal on
+  // the ticket's private channel triggers a quiet refetch; 15 s polling while
+  // the channel is not live.
+  useEffect(() => {
+    let live = false;
+    const refresh = async () => {
+      const res = await fetch(`/api/support/tickets/${ticketId}`, { cache: "no-store" }).catch(() => null);
+      if (res?.ok) setTicket((await res.json()).ticket);
+    };
+    const poll = setInterval(() => {
+      if (!live && document.visibilityState === "visible") void refresh();
+    }, 15_000);
+    const channel =
+      process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+        ? new LiveChannel({
+            channel: supportChannel(ticketId),
+            events: ["support.message.created"],
+            createClient: createBrowserRealtimeClient,
+            fetchToken: fetchRealtimeToken,
+            onSignal: () => void refresh(),
+            onState: (s) => {
+              live = s === "live";
+            },
+          })
+        : null;
+    void channel?.start();
+    return () => {
+      clearInterval(poll);
+      void channel?.stop();
+    };
+  }, [ticketId]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -189,7 +224,7 @@ export function SupportTicketDetail({ ticketId, isAdmin = false }: SupportTicket
     <div className="space-y-6">
       <header className="flex items-center justify-between">
         <Link
-          href={isAdmin ? "/dashboard/admin/support" : "/dashboard/support"}
+          href={isAdmin ? "/dashboard/admin?tab=support" : "/dashboard/support"}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="size-4" />

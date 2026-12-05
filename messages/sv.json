@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Chatta med oss",
-    "loading": "Öppnar chatten…"
+    "loading": "Laddar…",
+    "close": "Stäng chatten",
+    "title": "LegendsBoost support",
+    "subtitle": "Snabba svar, eller prata med vårt team",
+    "humanSubtitle": "Du pratar med vårt team",
+    "greeting": "Hej! 👋 Välj en fråga för ett snabbt svar, eller prata med vårt team.",
+    "human": "Prata med teamet",
+    "signInText": "Logga in för att prata med vårt team, så ser vi dina beställningar och svarar här.",
+    "signIn": "Logga in",
+    "humanIntro": "Skriv ditt meddelande. Någon i teamet svarar här, och du får också en notis.",
+    "waiting": "Meddelandet är skickat. Vi svarar här så snart vi kan.",
+    "placeholder": "Skriv ett meddelande…",
+    "send": "Skicka",
+    "sendFailed": "Meddelandet kunde inte skickas. Försök igen.",
+    "back": "Tillbaka till snabba svar",
+    "openDashboard": "Öppna min dashboard",
+    "q": {
+      "order": "Var är min beställning?",
+      "how": "Hur fungerar det?",
+      "safe": "Är mitt konto säkert?",
+      "payment": "Hur betalar jag?",
+      "coaching": "Hur går coachningen till?"
+    },
+    "a": {
+      "order": "Öppna din dashboard och välj beställningen. Sidan visar framstegen live, din nuvarande rank och chatten med din booster.",
+      "how": "Välj spel och tjänst, dina tillval och betala i kassan. De flesta beställningar startar inom en timme, och du följer allt på beställningssidan.",
+      "safe": "Vid Solo-beställningar sparas dina inloggningsuppgifter krypterade och bara din booster kan se dem. I League of Legends är VPN och Appear Offline gratis. Vill du hellre inte dela kontot? Välj Duo och spela tillsammans med din booster.",
+      "payment": "Du betalar säkert via Stripe, i USD, EUR, GBP eller AED. Beställningen skapas så fort betalningen har gått igenom.",
+      "coaching": "Coachningen sker via röst och skärmdelning med en verifierad coach, 1 till 10 timmar. Du delar aldrig dina inloggningsuppgifter."
+    },
+    "adminText": "Du är inloggad som admin. Kundernas livechattar visas på Support-sidan, där du kan svara.",
+    "adminLink": "Öppna Support"
   },
   "Push": {
     "title": "Webbläsaraviseringar",

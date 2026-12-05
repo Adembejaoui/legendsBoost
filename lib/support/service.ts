@@ -235,6 +235,14 @@ export async function addSupportMessage(
     });
   }
 
+  // Open ticket pages and the live chat widget refetch (no data in the signal
+  // beyond ids; they reload through the API, which checks access).
+  void import("@/lib/realtime/broadcast")
+    .then(({ broadcastToSupport }) =>
+      broadcastToSupport({ ticketId, event: "support.message.created", payload: { ticketId, messageId: message.id, isAdminReply } })
+    )
+    .catch(() => undefined);
+
   await createNotificationsForEvent({
     type: "SUPPORT_REPLY",
     ticketId,

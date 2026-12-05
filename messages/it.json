@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Chatta con noi",
-    "loading": "Apertura della chat…"
+    "loading": "Caricamento…",
+    "close": "Chiudi chat",
+    "title": "Supporto LegendsBoost",
+    "subtitle": "Risposte rapide o parla con il nostro team",
+    "humanSubtitle": "Stai parlando con il nostro team",
+    "greeting": "Ciao! 👋 Scegli una domanda per una risposta rapida, o parla con il nostro team.",
+    "human": "Parla con il team",
+    "signInText": "Accedi per parlare con il nostro team: vedremo i tuoi ordini e ti risponderemo qui.",
+    "signIn": "Accedi",
+    "humanIntro": "Scrivi il tuo messaggio. Un membro del team ti risponderà qui e riceverai anche una notifica.",
+    "waiting": "Messaggio inviato. Ti risponderemo qui il prima possibile.",
+    "placeholder": "Scrivi un messaggio…",
+    "send": "Invia",
+    "sendFailed": "Impossibile inviare il messaggio. Riprova.",
+    "back": "Torna alle risposte rapide",
+    "openDashboard": "Apri la mia dashboard",
+    "q": {
+      "order": "Dov'è il mio ordine?",
+      "how": "Come funziona?",
+      "safe": "Il mio account è al sicuro?",
+      "payment": "Come pago?",
+      "coaching": "Come funziona il coaching?"
+    },
+    "a": {
+      "order": "Apri la tua dashboard e scegli l'ordine. La sua pagina mostra i progressi in tempo reale, il tuo rango attuale e la chat con il tuo booster.",
+      "how": "Scegli il gioco e il servizio, le opzioni e paga al checkout. La maggior parte degli ordini inizia entro un'ora e segui tutto dalla pagina dell'ordine.",
+      "safe": "Negli ordini Solo le tue credenziali sono salvate cifrate e solo il tuo booster può vederle. Su League of Legends, VPN e Appear Offline sono gratuiti. Preferisci non condividere l'account? Scegli Duo e gioca insieme al tuo booster.",
+      "payment": "Paghi in sicurezza con Stripe, in USD, EUR, GBP o AED. L'ordine viene creato appena il pagamento va a buon fine.",
+      "coaching": "Il coaching si svolge in voce con condivisione schermo, con un coach verificato, da 1 a 10 ore. Non condividi mai le tue credenziali."
+    },
+    "adminText": "Hai effettuato l'accesso come admin. Le chat dei clienti compaiono nella pagina Supporto, dove puoi rispondere.",
+    "adminLink": "Apri Supporto"
   },
   "Push": {
     "title": "Notifiche del browser",

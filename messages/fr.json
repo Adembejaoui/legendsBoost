@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Discuter avec nous",
-    "loading": "Ouverture du chat…"
+    "loading": "Chargement…",
+    "close": "Fermer le chat",
+    "title": "Support LegendsBoost",
+    "subtitle": "Réponses rapides, ou parlez à notre équipe",
+    "humanSubtitle": "Vous parlez à notre équipe",
+    "greeting": "Bonjour ! 👋 Choisissez une question pour une réponse rapide, ou parlez à notre équipe.",
+    "human": "Parler à notre équipe",
+    "signInText": "Connectez-vous pour parler à notre équipe : nous verrons vos commandes et vous répondrons ici.",
+    "signIn": "Se connecter",
+    "humanIntro": "Écrivez votre message. Un membre de l'équipe vous répondra ici, et vous recevrez aussi une notification.",
+    "waiting": "Message envoyé. Nous vous répondrons ici dès que possible.",
+    "placeholder": "Écrire un message…",
+    "send": "Envoyer",
+    "sendFailed": "Impossible d'envoyer votre message. Réessayez.",
+    "back": "Retour aux réponses rapides",
+    "openDashboard": "Ouvrir mon tableau de bord",
+    "q": {
+      "order": "Où en est ma commande ?",
+      "how": "Comment ça marche ?",
+      "safe": "Mon compte est-il en sécurité ?",
+      "payment": "Comment payer ?",
+      "coaching": "Comment se passe le coaching ?"
+    },
+    "a": {
+      "order": "Ouvrez votre tableau de bord et choisissez la commande. Sa page affiche la progression en direct, votre rang actuel et le chat avec votre booster.",
+      "how": "Choisissez votre jeu et votre service, vos options, puis payez au moment du paiement. La plupart des commandes démarrent en moins d'une heure, et vous suivez tout depuis la page de votre commande.",
+      "safe": "Pour les commandes Solo, vos identifiants sont chiffrés et seul votre booster peut les voir. Sur League of Legends, le VPN et Appear Offline sont gratuits. Vous préférez garder votre compte pour vous ? Choisissez Duo et jouez avec votre booster.",
+      "payment": "Vous payez en toute sécurité via Stripe, en USD, EUR, GBP ou AED. Votre commande est créée dès que le paiement est validé.",
+      "coaching": "Le coaching se fait en vocal avec partage d'écran, avec un coach vérifié, de 1 à 10 heures. Vous ne partagez jamais vos identifiants."
+    },
+    "adminText": "Vous êtes connecté en tant qu'admin. Les chats des clients apparaissent sur la page Support, où vous pouvez répondre.",
+    "adminLink": "Ouvrir le Support"
   },
   "Push": {
     "title": "Notifications du navigateur",

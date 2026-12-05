@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Chatea con nosotros",
-    "loading": "Abriendo el chat…"
+    "loading": "Cargando…",
+    "close": "Cerrar chat",
+    "title": "Soporte de LegendsBoost",
+    "subtitle": "Respuestas rápidas o habla con nuestro equipo",
+    "humanSubtitle": "Estás hablando con nuestro equipo",
+    "greeting": "¡Hola! 👋 Elige una pregunta para una respuesta rápida o habla con nuestro equipo.",
+    "human": "Hablar con el equipo",
+    "signInText": "Inicia sesión para hablar con nuestro equipo: veremos tus pedidos y te responderemos aquí.",
+    "signIn": "Iniciar sesión",
+    "humanIntro": "Escribe tu mensaje. Un miembro del equipo te responderá aquí y también recibirás una notificación.",
+    "waiting": "Mensaje enviado. Te responderemos aquí lo antes posible.",
+    "placeholder": "Escribe un mensaje…",
+    "send": "Enviar",
+    "sendFailed": "No se pudo enviar tu mensaje. Inténtalo de nuevo.",
+    "back": "Volver a respuestas rápidas",
+    "openDashboard": "Abrir mi panel",
+    "q": {
+      "order": "¿Dónde está mi pedido?",
+      "how": "¿Cómo funciona?",
+      "safe": "¿Mi cuenta está segura?",
+      "payment": "¿Cómo pago?",
+      "coaching": "¿Cómo funciona el coaching?"
+    },
+    "a": {
+      "order": "Abre tu panel y elige el pedido. Su página muestra el progreso en directo, tu rango actual y el chat con tu booster.",
+      "how": "Elige tu juego y servicio, tus opciones y paga en el checkout. La mayoría de los pedidos empiezan en menos de una hora y lo sigues todo desde la página del pedido.",
+      "safe": "En los pedidos Solo tus datos de acceso se guardan cifrados y solo tu booster puede verlos. En League of Legends, el VPN y Appear Offline son gratis. ¿Prefieres no compartir tu cuenta? Elige Dúo y juega junto a tu booster.",
+      "payment": "Pagas de forma segura con Stripe, en USD, EUR, GBP o AED. Tu pedido se crea en cuanto se confirma el pago.",
+      "coaching": "El coaching se hace por voz y pantalla compartida con un coach verificado, de 1 a 10 horas. Nunca compartes tus datos de acceso."
+    },
+    "adminText": "Has iniciado sesión como admin. Los chats de los clientes aparecen en la página de Soporte, donde puedes responder.",
+    "adminLink": "Abrir Soporte"
   },
   "Push": {
     "title": "Notificaciones del navegador",

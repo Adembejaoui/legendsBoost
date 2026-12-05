@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Chat with us",
-    "loading": "Opening chat…"
+    "loading": "Loading…",
+    "close": "Close chat",
+    "title": "LegendsBoost support",
+    "subtitle": "Quick answers, or talk to our team",
+    "humanSubtitle": "You're talking to our team",
+    "greeting": "Hi! 👋 Pick a question for a quick answer, or talk to our team.",
+    "human": "Talk to our team",
+    "signInText": "Sign in to talk to our team, so we can see your orders and reply right here.",
+    "signIn": "Sign in",
+    "humanIntro": "Write your message. A team member will reply here, and you'll also get a notification.",
+    "waiting": "Message sent. We'll reply here as soon as possible.",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "sendFailed": "Couldn't send your message. Please try again.",
+    "back": "Back to quick answers",
+    "openDashboard": "Open my dashboard",
+    "q": {
+      "order": "Where's my order?",
+      "how": "How does it work?",
+      "safe": "Is my account safe?",
+      "payment": "How do I pay?",
+      "coaching": "How does coaching work?"
+    },
+    "a": {
+      "order": "Open your dashboard and choose the order. Its page shows live progress, your current rank and the chat with your booster.",
+      "how": "Pick your game and service, choose your options and pay at checkout. Most orders start within an hour, and you follow everything from your order page.",
+      "safe": "On Solo orders your login is stored encrypted and only your booster can see it. For League of Legends, VPN and Appear Offline are free. Prefer to keep your account to yourself? Choose Duo and play together with your booster.",
+      "payment": "You pay securely at checkout with Stripe, in USD, EUR, GBP or AED. Your order is created as soon as the payment goes through.",
+      "coaching": "Coaching is done over voice and screen share with a verified coach, for 1 to 10 hours. You never share your login."
+    },
+    "adminText": "You're signed in as an admin. Customers' live chats appear on the Support page, where you can reply.",
+    "adminLink": "Open Support"
   },
   "Push": {
     "title": "Browser notifications",

@@ -981,7 +981,38 @@
   },
   "LiveChat": {
     "open": "Chatte mit uns",
-    "loading": "Chat wird geöffnet…"
+    "loading": "Wird geladen…",
+    "close": "Chat schließen",
+    "title": "LegendsBoost Support",
+    "subtitle": "Schnelle Antworten oder mit unserem Team sprechen",
+    "humanSubtitle": "Du sprichst mit unserem Team",
+    "greeting": "Hallo! 👋 Wähle eine Frage für eine schnelle Antwort oder sprich mit unserem Team.",
+    "human": "Mit dem Team sprechen",
+    "signInText": "Melde dich an, um mit unserem Team zu sprechen. So sehen wir deine Bestellungen und antworten direkt hier.",
+    "signIn": "Anmelden",
+    "humanIntro": "Schreib deine Nachricht. Jemand aus dem Team antwortet hier, und du bekommst auch eine Benachrichtigung.",
+    "waiting": "Nachricht gesendet. Wir antworten hier so schnell wie möglich.",
+    "placeholder": "Nachricht schreiben…",
+    "send": "Senden",
+    "sendFailed": "Deine Nachricht konnte nicht gesendet werden. Bitte versuch es erneut.",
+    "back": "Zurück zu den schnellen Antworten",
+    "openDashboard": "Mein Dashboard öffnen",
+    "q": {
+      "order": "Wo ist meine Bestellung?",
+      "how": "Wie funktioniert es?",
+      "safe": "Ist mein Konto sicher?",
+      "payment": "Wie bezahle ich?",
+      "coaching": "Wie läuft das Coaching ab?"
+    },
+    "a": {
+      "order": "Öffne dein Dashboard und wähle die Bestellung. Ihre Seite zeigt den Fortschritt live, deinen aktuellen Rang und den Chat mit deinem Booster.",
+      "how": "Wähle dein Spiel und deinen Service, deine Optionen und bezahle im Checkout. Die meisten Bestellungen starten innerhalb einer Stunde, und du verfolgst alles auf deiner Bestellseite.",
+      "safe": "Bei Solo-Bestellungen werden deine Login-Daten verschlüsselt gespeichert, und nur dein Booster kann sie sehen. Bei League of Legends sind VPN und Appear Offline kostenlos. Du willst dein Konto lieber nicht teilen? Wähle Duo und spiel zusammen mit deinem Booster.",
+      "payment": "Du bezahlst sicher über Stripe, in USD, EUR, GBP oder AED. Deine Bestellung wird erstellt, sobald die Zahlung durch ist.",
+      "coaching": "Das Coaching läuft per Voice und Bildschirmfreigabe mit einem geprüften Coach, 1 bis 10 Stunden. Du teilst nie deine Login-Daten."
+    },
+    "adminText": "Du bist als Admin angemeldet. Die Live-Chats der Kunden erscheinen auf der Support-Seite, wo du antworten kannst.",
+    "adminLink": "Support öffnen"
   },
   "Push": {
     "title": "Browser-Benachrichtigungen",
