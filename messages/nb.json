@@ -1002,17 +1002,33 @@
       "how": "Hvordan fungerer det?",
       "safe": "Er kontoen min trygg?",
       "payment": "Hvordan betaler jeg?",
-      "coaching": "Hvordan foregår coachingen?"
+      "coaching": "Hvordan foregår coachingen?",
+      "start": "Når starter bestillingen min?",
+      "pause": "Kan jeg spille under boosten?",
+      "cancel": "Kan jeg kansellere og få refusjon?",
+      "discounts": "Finnes det rabatter eller cashback?",
+      "booster": "Kan jeg snakke med eller bytte booster?",
+      "done": "Hvordan fullføres bestillingen min?",
+      "losses": "Hva om boosteren taper en kamp?"
     },
     "a": {
       "order": "Åpne dashbordet ditt og velg bestillingen. Siden viser fremgangen live, din nåværende rank og chatten med boosteren din.",
       "how": "Velg spill og tjeneste, tilvalgene dine og betal i kassen. De fleste bestillinger starter innen en time, og du følger alt fra bestillingssiden.",
-      "safe": "Ved Solo-bestillinger lagres innloggingen din kryptert, og bare boosteren din kan se den. I League of Legends er VPN og Appear Offline gratis. Vil du heller ikke dele kontoen? Velg Duo og spill sammen med boosteren din.",
+      "safe": "Ved Solo-bestillinger lagres innloggingen din kryptert, bare boosteren din kan se den under en økt, og hver visning logges. I League of Legends er VPN og Appear Offline gratis. Boosting bryter med Riot Games' regler, så ingen tjeneste kan love null risiko, men boosterne våre spiller forsiktig. Vil du heller ikke dele kontoen? Velg Duo og spill sammen med boosteren din.",
       "payment": "Du betaler trygt via Stripe, i USD, EUR, GBP eller AED. Bestillingen opprettes så snart betalingen er gjennomført.",
-      "coaching": "Coachingen foregår med tale og skjermdeling med en verifisert coach, 1 til 10 timer. Du deler aldri innloggingen din."
+      "coaching": "Coachingen foregår med tale og skjermdeling med en verifisert coach, 1 til 10 timer. Du deler aldri innloggingen din.",
+      "start": "De fleste bestillinger starter innen en time etter betaling, så snart en booster tar bestillingen og har kontoinformasjonen din.",
+      "pause": "Ja. Sett bestillingen på pause fra siden dens når du vil spille, og gjenoppta den når du er ferdig. Fremgangen beholdes og ingenting belastes. Ikke spill ranked mens boosteren din har en økt i gang.",
+      "cancel": "Du kan sette en bestilling på pause når som helst fra siden dens. For å kansellere, trykk på «Snakk med teamet» nedenfor og fortell oss hvorfor. Teamet vårt vurderer det, og en godkjent kansellering refunderes for den delen av arbeidet som ikke er gjort. En refusjon kan ta 5 til 10 dager før den vises.",
+      "discounts": "Ja. Skriv inn en rabattkode i kassen hvis du har en. Bestillingene dine gir også cashback, som du kan bruke på en senere bestilling.",
+      "booster": "Bestillingssiden har en privat chat med boosteren din, der dere også kan avtale spilletider. Vil du ha en annen booster, kan du be om bytte fra bestillingssiden, så vurderer teamet vårt det.",
+      "done": "Boosteren fullfører bestillingen med skjermbilder som du ser på bestillingssiden. Teamet vårt sjekker dem og markerer bestillingen som fullført. Hvis noe er galt, rapporter et problem fra bestillingssiden.",
+      "losses": "I en Win Boost teller bare seire, så et tap reduserer ikke antallet seire du får."
     },
     "adminText": "Du er logget inn som admin. Kundenes livechatter vises på Support-siden, der du kan svare.",
-    "adminLink": "Åpne Support"
+    "adminLink": "Åpne Support",
+    "more": "Flere spørsmål",
+    "fewer": "Færre spørsmål"
   },
   "Push": {
     "title": "Nettleservarsler",

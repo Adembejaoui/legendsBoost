@@ -16,7 +16,11 @@ import { cn } from '@/lib/utils'
  * answered by admins on the Support page. Talking to a person needs an
  * account. Nothing is requested until the visitor opens the chat.
  */
-const TOPICS = ['order', 'how', 'safe', 'payment', 'coaching'] as const
+// The first FIRST_TOPICS are shown straight away, the rest behind "More questions".
+const TOPICS = ['order', 'how', 'start', 'safe', 'pause', 'cancel', 'payment', 'discounts', 'booster', 'done', 'losses', 'coaching'] as const
+const FIRST_TOPICS = 6
+// Answers that point to the order page get a link to the dashboard.
+const DASHBOARD_TOPICS = new Set<string>(['order', 'pause', 'booster', 'done'])
 type Topic = (typeof TOPICS)[number]
 
 type BotLine = { kind: 'bot' | 'ask'; text: string; link?: 'dashboard' }
@@ -41,10 +45,12 @@ export function LiveChat() {
   const [chat, setChat] = useState<{ id: string; messages: ChatMessage[] } | null | undefined>(undefined)
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [isAdmin, setIsAdmin] = useState(false)
+  const [allTopics, setAllTopics] = useState(false)
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
+  const lastAskRef = useRef<HTMLDivElement>(null)
 
   const load = useCallback(async () => {
     try {
@@ -92,9 +98,14 @@ export function LiveChat() {
     }
   }, [open, chatId, load])
 
+  // Conversation with the team: keep the newest message in view.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'end' })
-  }, [lines, chat, mode, open])
+    if (mode === 'human') endRef.current?.scrollIntoView({ block: 'end' })
+  }, [chat, mode, open])
+  // Quick answers: show the question just asked and its answer, not the buttons below.
+  useEffect(() => {
+    lastAskRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }, [lines])
 
   if (pathname.startsWith('/dashboard/admin')) return null
 
@@ -102,7 +113,7 @@ export function LiveChat() {
     setLines((l) => [
       ...l,
       { kind: 'ask', text: t(`q.${topic}`) },
-      { kind: 'bot', text: t(`a.${topic}`), link: topic === 'order' ? 'dashboard' : undefined },
+      { kind: 'bot', text: t(`a.${topic}`), link: DASHBOARD_TOPICS.has(topic) ? 'dashboard' : undefined },
     ])
   }
 
@@ -180,7 +191,7 @@ export function LiveChat() {
           <>
             <p className={bubble(false)}>{t('greeting')}</p>
             {lines.map((l, i) => (
-              <div key={i} className={bubble(l.kind === 'ask')}>
+              <div key={i} ref={i === lines.length - 2 ? lastAskRef : undefined} className={bubble(l.kind === 'ask')}>
                 {l.text}
                 {l.link === 'dashboard' && (
                   <Link href="/dashboard" className="mt-1 block font-medium text-violet-300 underline-offset-2 hover:underline">
@@ -190,7 +201,7 @@ export function LiveChat() {
               </div>
             ))}
             <div className="flex flex-wrap gap-2 pt-2">
-              {TOPICS.map((topic) => (
+              {(allTopics ? TOPICS : TOPICS.slice(0, FIRST_TOPICS)).map((topic) => (
                 <button
                   key={topic}
                   type="button"
@@ -200,6 +211,13 @@ export function LiveChat() {
                   {t(`q.${topic}`)}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setAllTopics((v) => !v)}
+                className="rounded-full border border-dashed border-white/20 px-3 py-1.5 text-xs text-white/60 hover:text-white"
+              >
+                {allTopics ? t('fewer') : t('more')}
+              </button>
               <button
                 type="button"
                 onClick={() => setMode('human')}

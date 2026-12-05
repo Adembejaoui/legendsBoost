@@ -1002,17 +1002,33 @@
       "how": "¿Cómo funciona?",
       "safe": "¿Mi cuenta está segura?",
       "payment": "¿Cómo pago?",
-      "coaching": "¿Cómo funciona el coaching?"
+      "coaching": "¿Cómo funciona el coaching?",
+      "start": "¿Cuándo empieza mi pedido?",
+      "pause": "¿Puedo jugar durante el boost?",
+      "cancel": "¿Puedo cancelar y recibir un reembolso?",
+      "discounts": "¿Hay descuentos o cashback?",
+      "booster": "¿Puedo hablar con mi booster o cambiarlo?",
+      "done": "¿Cómo se completa mi pedido?",
+      "losses": "¿Y si el booster pierde una partida?"
     },
     "a": {
       "order": "Abre tu panel y elige el pedido. Su página muestra el progreso en directo, tu rango actual y el chat con tu booster.",
       "how": "Elige tu juego y servicio, tus opciones y paga en el checkout. La mayoría de los pedidos empiezan en menos de una hora y lo sigues todo desde la página del pedido.",
-      "safe": "En los pedidos Solo tus datos de acceso se guardan cifrados y solo tu booster puede verlos. En League of Legends, el VPN y Appear Offline son gratis. ¿Prefieres no compartir tu cuenta? Elige Dúo y juega junto a tu booster.",
+      "safe": "En los pedidos Solo tus datos de acceso se guardan cifrados, solo tu booster puede verlos durante una sesión y cada acceso queda registrado. En League of Legends, el VPN y Appear Offline son gratis. El boosting va contra las normas de Riot Games, así que ningún servicio puede prometer riesgo cero, pero nuestros boosters juegan con cuidado. ¿Prefieres no compartir tu cuenta? Elige Dúo y juega junto a tu booster.",
       "payment": "Pagas de forma segura con Stripe, en USD, EUR, GBP o AED. Tu pedido se crea en cuanto se confirma el pago.",
-      "coaching": "El coaching se hace por voz y pantalla compartida con un coach verificado, de 1 a 10 horas. Nunca compartes tus datos de acceso."
+      "coaching": "El coaching se hace por voz y pantalla compartida con un coach verificado, de 1 a 10 horas. Nunca compartes tus datos de acceso.",
+      "start": "La mayoría de los pedidos empiezan en menos de una hora tras el pago, en cuanto un booster acepta tu pedido y tiene los datos de tu cuenta.",
+      "pause": "Sí. Pausa el pedido desde su página cuando quieras jugar y reanúdalo al terminar. El progreso se mantiene y no se cobra nada. No juegues clasificatorias mientras tu booster tenga una sesión en curso.",
+      "cancel": "Puedes pausar un pedido en cualquier momento desde su página. Para cancelarlo, pulsa «Hablar con el equipo» abajo y cuéntanos el motivo. Nuestro equipo lo revisa, y una cancelación aprobada se reembolsa por la parte del trabajo aún no realizada. Un reembolso puede tardar de 5 a 10 días en aparecer.",
+      "discounts": "Sí. Introduce un código de cupón en el checkout si tienes uno. Tus pedidos también generan cashback, que puedes usar en un pedido posterior.",
+      "booster": "La página del pedido tiene un chat privado con tu booster, donde también podéis acordar horarios. Si prefieres otro booster, pide un cambio desde la página del pedido y nuestro equipo lo revisará.",
+      "done": "Tu booster completa el pedido con capturas de pantalla, que ves en la página del pedido. Nuestro equipo las revisa y marca el pedido como completado. Si algo va mal, informa de un problema desde la página del pedido.",
+      "losses": "En un Win Boost solo cuentan las victorias, así que una derrota no reduce el número de victorias que recibes."
     },
     "adminText": "Has iniciado sesión como admin. Los chats de los clientes aparecen en la página de Soporte, donde puedes responder.",
-    "adminLink": "Abrir Soporte"
+    "adminLink": "Abrir Soporte",
+    "more": "Más preguntas",
+    "fewer": "Menos preguntas"
   },
   "Push": {
     "title": "Notificaciones del navegador",
