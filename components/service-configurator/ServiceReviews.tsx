@@ -22,7 +22,7 @@ export function ServiceReviews({ data }: { data: ServiceReviewsData | null }) {
   if (!data) return null
   const date = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })
   return (
-    <section aria-labelledby="service-reviews" className="mb-5 rounded-xl border border-white/10 bg-[#111319] p-4 sm:p-5">
+    <section aria-labelledby="service-reviews" className="rounded-xl border border-white/10 bg-[#111319] p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="service-reviews" className="text-base font-semibold text-white">

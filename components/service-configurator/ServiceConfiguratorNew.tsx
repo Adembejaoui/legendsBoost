@@ -293,8 +293,10 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
       footer={
         <>
           <ServiceReviews data={reviews} />
-          <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
-          <ServiceAbout game={game.name} />
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
+            <ServiceAbout game={game.name} />
+          </div>
         </>
       }
       right={
