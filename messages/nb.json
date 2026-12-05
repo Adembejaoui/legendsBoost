@@ -1040,14 +1040,6 @@
     "error": "Det fungerte ikke. Prøv igjen."
   },
   "GamePage": {
-    "heroText": "Verifiserte boostere og coacher, live oppfølging på bestillingssiden og sikker betaling.",
-    "heroCta": "Se tjenestene",
-    "heroCta2": "Slik foregår en bestilling",
-    "factFrom": "laveste startpris",
-    "factServices": "tjenester for {game}",
-    "factStartValue": "< 1 t",
-    "factStart": "før de fleste bestillinger starter",
-    "servicesTitle": "Velg en tjeneste",
     "servicesText": "Hver tjeneste viser startprisen. Rank, valg og ekstra velger du i neste steg.",
     "ladderTitle": "Finn ranken din på stigen",
     "ladderText": "Velg ranken du har i {game} i dag for å se neste steg i klatringen.",
@@ -1105,5 +1097,14 @@
     "trustPauseText": "Bestillingen venter på deg, fremgangen beholdes.",
     "trustRefundTitle": "Rettferdige refusjoner",
     "trustRefundText": "En godkjent kansellering refunderes for arbeidet som ikke er gjort."
+  },
+  "GamesPage": {
+    "matrixTitle": "Sammenlign alle tjenester",
+    "matrixText": "Alle tjenestene for de tre spillene side om side, med oppdaterte startpriser. Velg en pris for å sette opp bestillingen din.",
+    "matrixService": "Tjeneste",
+    "notOffered": "Tilbys ikke for dette spillet",
+    "view": "Vis",
+    "duoBadge": "Duo",
+    "duoLegend": "Duo: du kan også spille kampene selv, med en booster på laget ditt."
   }
 }

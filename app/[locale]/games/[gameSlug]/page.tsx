@@ -21,18 +21,11 @@ import { servicePath } from '@/lib/seo/short-paths'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getOffersWithTemplate as offersFor } from '@/lib/catalog/catalog-utils'
 import type { Game } from '@/types/game'
-import { GameHero } from '@/components/game/GameHero'
 import { RankLadder, type LadderTier } from '@/components/game/RankLadder'
 import { GameSection, OrderJourney, OrderPreview, PlayStyles, TrustStrip } from '@/components/game/GameSections'
 import { getRankSystemsByGame } from '@/lib/catalog/rank-systems'
-import { formatMoney } from '@/lib/money'
 
-// Services you can also order as Duo (you play with the booster, no login shared).
-const DUO_SERVICES: Record<string, string[]> = {
-  'league-of-legends': ['rank-boost', 'win-boost', 'placement-boost', 'arena-boost'],
-  valorant: ['rank-boost', 'unrated-matches'],
-  'teamfight-tactics': ['double-up-boost'],
-}
+import { DUO_SERVICES } from '@/lib/catalog/duo'
 
 interface GamePageProps {
   params: Promise<{ gameSlug: string }>
@@ -91,9 +84,6 @@ export default async function GamePage({ params }: GamePageProps) {
   const faqs = (gameFaqs[game.slug] ?? []).map((f) => ({ question: ct(f.q), answer: ct(f.a) }))
   const tPage = await getTranslations('GamePage')
 
-  // Lowest live starting price (all services share the request currency).
-  const prices = storefront.filter((s) => s.availability === 'available' && s.startingPrice).map((s) => s.startingPrice!)
-  const cheapest = prices.length ? prices.reduce((a, b) => (b.amount < a.amount ? b : a)) : null
   const titleOf = (slug: string) => entries.find((e) => e.offer.serviceSlug === slug)
   const serviceTitle = (slug: string) => {
     const e = titleOf(slug)
@@ -135,18 +125,16 @@ export default async function GamePage({ params }: GamePageProps) {
       <SiteHeader />
       <main className="pt-24 sm:pt-28">
         <CheckoutSteps current={2} gameSlug={game.slug} />
-        <GameHero
-          game={game}
-          title={t('h1', { game: game.name })}
-          description={ct(game.shortDescription) + ' ' + tPage('heroText', { game: game.name })}
-          fromPrice={cheapest ? formatMoney(cheapest.amount, cheapest.currency) : null}
-          serviceCount={entries.length}
-        />
-        <section id="services" className="mx-auto mt-10 max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:px-10">
+        <section id="services" className="mx-auto mt-8 max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:px-10">
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{tPage('servicesTitle')}</h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">{tPage('servicesText')}</p>
+              <div className="mb-2 text-xs font-medium uppercase tracking-[0.2em]" style={{ color: game.accent }}>
+                {game.name}
+              </div>
+              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('h1', { game: game.name })}</h1>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
+                {ct(game.shortDescription)} {tPage('servicesText')}
+              </p>
             </div>
             <span className="text-sm text-zinc-500">
               {t('availableCount', { available, total: entries.length })}

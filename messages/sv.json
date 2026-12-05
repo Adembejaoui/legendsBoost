@@ -1040,14 +1040,6 @@
     "error": "Det fungerade inte. Försök igen."
   },
   "GamePage": {
-    "heroText": "Verifierade boosters och coacher, liveuppföljning på beställningssidan och säker betalning.",
-    "heroCta": "Se tjänsterna",
-    "heroCta2": "Så går en beställning till",
-    "factFrom": "lägsta startpris",
-    "factServices": "tjänster för {game}",
-    "factStartValue": "< 1 h",
-    "factStart": "innan de flesta beställningar startar",
-    "servicesTitle": "Välj en tjänst",
     "servicesText": "Varje tjänst visar sitt startpris. Rank, tillval och extra väljer du i nästa steg.",
     "ladderTitle": "Hitta din rank på stegen",
     "ladderText": "Välj din nuvarande rank i {game} för att se nästa steg i din klättring.",
@@ -1105,5 +1097,14 @@
     "trustPauseText": "Din beställning väntar på dig, framstegen sparas.",
     "trustRefundTitle": "Rättvisa återbetalningar",
     "trustRefundText": "En godkänd avbokning återbetalas för det arbete som inte är gjort."
+  },
+  "GamesPage": {
+    "matrixTitle": "Jämför alla tjänster",
+    "matrixText": "Alla tjänster för de tre spelen sida vid sida, med aktuella startpriser. Välj ett pris för att konfigurera din beställning.",
+    "matrixService": "Tjänst",
+    "notOffered": "Erbjuds inte för det här spelet",
+    "view": "Visa",
+    "duoBadge": "Duo",
+    "duoLegend": "Duo: du kan också spela matcherna själv, med en booster i ditt lag."
   }
 }

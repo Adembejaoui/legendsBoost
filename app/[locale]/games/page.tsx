@@ -11,6 +11,11 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
 import { catalogText } from '@/lib/i18n/catalog'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { ServicesMatrix } from '@/components/games/ServicesMatrix'
+import { GameSection, OrderJourney, PlayStyles, TrustStrip } from '@/components/game/GameSections'
+
+// Orange, like the game cards' buttons on this page.
+const ACCENT = '#f97316'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Games')
@@ -26,11 +31,13 @@ export default async function GamesPage() {
   const counts = await getAvailableServiceCounts()
   const t = await getTranslations('Games')
   const ct = catalogText(await getLocale())
+  const tPage = await getTranslations('GamesPage')
+  const tGame = await getTranslations('GamePage')
 
   return (
     <>
       <SiteHeader />
-      <main className="pb-24 pt-24 sm:pt-28">
+      <main className="pt-24 sm:pt-28">
         <CheckoutSteps current={1} />
         <section className="mx-auto mt-8 max-w-7xl px-5 sm:px-8 lg:px-10">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('title')}</h1>
@@ -43,6 +50,19 @@ export default async function GamesPage() {
             ))}
           </div>
         </section>
+
+        <div className="mt-20">
+          <GameSection id="compare" title={tPage('matrixTitle')} intro={tPage('matrixText')}>
+            <ServicesMatrix />
+          </GameSection>
+          <GameSection id="play-styles" title={tGame('waysTitle')} intro={tGame('waysText')}>
+            <PlayStyles accent={ACCENT} hasVpn={false} duoServices={[]} coachingHref={null} />
+          </GameSection>
+          <GameSection id="journey" title={tGame('journeyTitle')} intro={tGame('journeyText')}>
+            <OrderJourney accent={ACCENT} />
+          </GameSection>
+          <TrustStrip accent={ACCENT} />
+        </div>
       </main>
       <SiteFooter />
     </>

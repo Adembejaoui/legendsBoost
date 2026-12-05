@@ -1040,14 +1040,6 @@
     "error": "Das hat nicht funktioniert. Bitte versuche es erneut."
   },
   "GamePage": {
-    "heroText": "Verifizierte Booster und Coaches, Live-Tracking auf deiner Bestellseite und sichere Bezahlung.",
-    "heroCta": "Services ansehen",
-    "heroCta2": "So läuft eine Bestellung",
-    "factFrom": "niedrigster Startpreis",
-    "factServices": "Services für {game}",
-    "factStartValue": "< 1 Std.",
-    "factStart": "bis die meisten Bestellungen starten",
-    "servicesTitle": "Wähle einen Service",
     "servicesText": "Jeder Service zeigt seinen Startpreis. Rang, Optionen und Extras legst du im nächsten Schritt fest.",
     "ladderTitle": "Finde deinen Rang auf der Leiter",
     "ladderText": "Wähle deinen aktuellen Rang in {game}, um den nächsten Schritt deines Aufstiegs zu sehen.",
@@ -1105,5 +1097,14 @@
     "trustPauseText": "Deine Bestellung wartet auf dich, der Fortschritt bleibt.",
     "trustRefundTitle": "Faire Erstattungen",
     "trustRefundText": "Eine genehmigte Stornierung wird für die noch nicht erledigte Arbeit erstattet."
+  },
+  "GamesPage": {
+    "matrixTitle": "Alle Services im Vergleich",
+    "matrixText": "Alle Services der drei Spiele nebeneinander, mit aktuellen Startpreisen. Wähle einen Preis, um deine Bestellung zu konfigurieren.",
+    "matrixService": "Service",
+    "notOffered": "Für dieses Spiel nicht angeboten",
+    "view": "Ansehen",
+    "duoBadge": "Duo",
+    "duoLegend": "Duo: Du kannst diese Spiele auch selbst spielen, mit einem Booster in deinem Team."
   }
 }

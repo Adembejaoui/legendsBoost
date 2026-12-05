@@ -1040,14 +1040,6 @@
     "error": "That did not work. Please try again."
   },
   "GamePage": {
-    "heroText": "Verified boosters and coaches, live tracking on your order page and secure checkout.",
-    "heroCta": "See the services",
-    "heroCta2": "How an order works",
-    "factFrom": "lowest starting price",
-    "factServices": "services for {game}",
-    "factStartValue": "< 1 h",
-    "factStart": "most orders start within",
-    "servicesTitle": "Choose a service",
     "servicesText": "Each service shows its starting price. You set your rank, options and extras on the next page.",
     "ladderTitle": "Find your rank on the ladder",
     "ladderText": "Pick the {game} rank you're in today to see the next step of your climb.",
@@ -1105,5 +1097,14 @@
     "trustPauseText": "Your order waits for you, with progress kept.",
     "trustRefundTitle": "Fair refunds",
     "trustRefundText": "An approved cancellation is refunded for the work not yet done."
+  },
+  "GamesPage": {
+    "matrixTitle": "Compare every service",
+    "matrixText": "All services of all three games side by side, with live starting prices. Pick a price to configure your order.",
+    "matrixService": "Service",
+    "notOffered": "Not offered for this game",
+    "view": "View",
+    "duoBadge": "Duo",
+    "duoLegend": "Duo: you can also play these games yourself, with a booster on your team."
   }
 }
