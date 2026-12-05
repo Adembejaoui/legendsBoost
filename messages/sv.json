@@ -190,7 +190,8 @@
     "guideStep1": "Ställ in din {service}: välj ditt mål och de tillval du vill ha.",
     "guideStep2": "Betala säkert via Stripes kassa.",
     "guideStep3": "En verifierad booster eller coach tar din beställning, oftast inom en timme.",
-    "guideStep4": "Följ framstegen på beställningssidan tills beställningen är slutförd."
+    "guideStep4": "Följ framstegen på beställningssidan tills beställningen är slutförd.",
+    "h1": "{service} {game}"
   },
   "Checkout": {
     "priceError": "Priset kunde inte beräknas.",
@@ -977,5 +978,18 @@
     "support3": "Leds av erfarna spelare som kan spelet",
     "ctaTitle": "Redo att klättra?",
     "ctaGames": "Se spelen"
+  },
+  "LiveChat": {
+    "open": "Chatta med oss",
+    "loading": "Öppnar chatten…"
+  },
+  "Push": {
+    "title": "Webbläsaraviseringar",
+    "offText": "Få en avisering på den här enheten när din booster börjar, lägger upp framsteg eller slutför din beställning.",
+    "onText": "På för den här webbläsaren. Du får en avisering för varje ny notis.",
+    "blocked": "Aviseringar är blockerade för den här webbplatsen. Tillåt dem i webbläsarens webbplatsinställningar för att slå på dem.",
+    "turnOn": "Slå på",
+    "turnOff": "Stäng av",
+    "error": "Det fungerade inte. Försök igen."
   }
 }

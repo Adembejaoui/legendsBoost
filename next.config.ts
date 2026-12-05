@@ -30,15 +30,27 @@ function supabaseOrigins(): string[] {
     return [];
   }
 }
+// Live chat (components/support/LiveChat.tsx): Crisp's origins, only when it is set up.
+const crisp = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID
+  ? {
+      script: " https://client.crisp.chat https://settings.crisp.chat",
+      style: " https://client.crisp.chat",
+      img: " https://client.crisp.chat https://image.crisp.chat https://storage.crisp.chat",
+      font: " https://client.crisp.chat",
+      media: " https://client.crisp.chat",
+      connect: ["https://client.crisp.chat", "https://storage.crisp.chat", "wss://client.relay.crisp.chat", "wss://stream.relay.crisp.chat"],
+      frame: " https://game.crisp.chat",
+    }
+  : { script: "", style: "", img: "", font: "", media: "", connect: [] as string[], frame: "" };
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://lh3.googleusercontent.com",
-  "font-src 'self' data:",
-  "media-src 'self'",
-  `connect-src 'self' ${[...supabaseOrigins(), "https://*.ingest.sentry.io", "https://*.ingest.de.sentry.io", "https://*.ingest.us.sentry.io", "https://api.stripe.com", "https://ddragon.leagueoflegends.com", "https://vitals.vercel-insights.com", ...(isDev ? ["ws://localhost:*", "http://localhost:*"] : [])].join(" ")}`,
-  "frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com${crisp.script}`,
+  `style-src 'self' 'unsafe-inline'${crisp.style}`,
+  `img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://lh3.googleusercontent.com${crisp.img}`,
+  `font-src 'self' data:${crisp.font}`,
+  `media-src 'self'${crisp.media}`,
+  `connect-src 'self' ${[...supabaseOrigins(), "https://*.ingest.sentry.io", "https://*.ingest.de.sentry.io", "https://*.ingest.us.sentry.io", "https://api.stripe.com", "https://ddragon.leagueoflegends.com", "https://vitals.vercel-insights.com", ...crisp.connect, ...(isDev ? ["ws://localhost:*", "http://localhost:*"] : [])].join(" ")}`,
+  `frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com${crisp.frame}`,
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",

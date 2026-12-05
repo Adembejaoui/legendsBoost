@@ -76,6 +76,19 @@ export async function createNotification(
     await queueOrderUpdateEmail(userId, type, orderId);
   }
 
+  // Browser push (lib/push/service.ts): same text, opens the order page.
+  // Not awaited: a slow push service must not delay the action that notified.
+  void import("@/lib/push/service")
+    .then(({ sendPushToUser }) =>
+      sendPushToUser(userId, {
+        title: notification.title,
+        body: notification.message,
+        url: notification.orderId ? `/dashboard/${notification.orderId}` : "/dashboard/notifications",
+        tag: notification.orderId ?? undefined,
+      })
+    )
+    .catch(() => undefined);
+
   // Broadcast real-time notification to the recipient's private user channel.
   // Persisted first; broadcast failure does not remove the notification.
   broadcastToUser({

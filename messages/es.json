@@ -190,7 +190,8 @@
     "guideStep1": "Configura tu {service}: elige tu objetivo y las opciones que quieras.",
     "guideStep2": "Paga de forma segura con el pago de Stripe.",
     "guideStep3": "Un booster o coach verificado toma tu pedido, normalmente en menos de una hora.",
-    "guideStep4": "Sigue el progreso en la página de tu pedido hasta que se complete."
+    "guideStep4": "Sigue el progreso en la página de tu pedido hasta que se complete.",
+    "h1": "{service} {game}"
   },
   "Checkout": {
     "priceError": "No se pudo calcular el precio.",
@@ -977,5 +978,18 @@
     "support3": "Dirigido por jugadores con experiencia que conocen el juego",
     "ctaTitle": "¿Listo para subir?",
     "ctaGames": "Ver los juegos"
+  },
+  "LiveChat": {
+    "open": "Chatea con nosotros",
+    "loading": "Abriendo el chat…"
+  },
+  "Push": {
+    "title": "Notificaciones del navegador",
+    "offText": "Recibe un aviso en este dispositivo cuando tu booster empiece, publique su progreso o complete tu pedido.",
+    "onText": "Activadas en este navegador. Recibes un aviso por cada nueva notificación.",
+    "blocked": "Las notificaciones están bloqueadas para este sitio. Permítelas en la configuración del sitio de tu navegador para activarlas.",
+    "turnOn": "Activar",
+    "turnOff": "Desactivar",
+    "error": "No ha funcionado. Inténtalo de nuevo."
   }
 }

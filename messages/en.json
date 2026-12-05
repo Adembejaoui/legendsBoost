@@ -190,7 +190,8 @@
     "guideStep1": "Set up your {service}: choose your goal and the options you want.",
     "guideStep2": "Pay securely through Stripe checkout.",
     "guideStep3": "A verified booster or coach takes your order, usually within an hour.",
-    "guideStep4": "Follow the progress on your order page until your order is completed."
+    "guideStep4": "Follow the progress on your order page until your order is completed.",
+    "h1": "{service} {game}"
   },
   "Checkout": {
     "priceError": "The price could not be calculated.",
@@ -977,5 +978,18 @@
     "support3": "Led by experienced players who know the game",
     "ctaTitle": "Ready to climb?",
     "ctaGames": "Browse the games"
+  },
+  "LiveChat": {
+    "open": "Chat with us",
+    "loading": "Opening chat…"
+  },
+  "Push": {
+    "title": "Browser notifications",
+    "offText": "Get an alert on this device when your booster starts, posts progress or completes your order.",
+    "onText": "On for this browser. You get an alert for every new notification.",
+    "blocked": "Notifications are blocked for this site. Allow them in your browser's site settings to turn them on.",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "error": "That did not work. Please try again."
   }
 }

@@ -30,6 +30,13 @@ const iconMap: Record<string, any> = {
 export function ServicePageHeader({ game, offer, template }: ServicePageHeaderProps) {
   const t = useTranslations('Service')
   const title = offer.title ?? template.title
+  // Heading with the game for search engines ("Net Win Boost League of Legends"),
+  // unless the name already says it ("LoL Coaching"); same rule as the page title.
+  const words = title.toLowerCase().split(/[\s-]+/)
+  const namesGame =
+    [game.name, game.shortName, 'LoL', 'TFT'].some((n) => n && words.includes(n.toLowerCase())) ||
+    title.toLowerCase().includes(game.name.toLowerCase())
+  const heading = namesGame ? title : t('h1', { service: title, game: game.name })
   const Icon = iconMap[offer.serviceSlug] ?? Trophy
 
   return (
@@ -51,7 +58,7 @@ export function ServicePageHeader({ game, offer, template }: ServicePageHeaderPr
         </div>
         <div className="min-w-0 space-y-0.5">
           <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            {title}
+            {heading}
           </h1>
           <p className="max-w-2xl text-xs text-zinc-400 sm:text-sm">
             {offer.description ?? template.description}

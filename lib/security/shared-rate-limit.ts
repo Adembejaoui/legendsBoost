@@ -121,6 +121,7 @@ export const LIMITS = {
   payoutRequestPerUser: { max: 5, windowSec: 60 * 60 },
   payoutMethodPerUser: { max: 5, windowSec: 60 * 60 },
   reviewPerUser: { max: 10, windowSec: 60 * 60 },
+  pushSubscribePerUser: { max: 20, windowSec: 60 * 60 },
   tipPerUser: { max: 10, windowSec: 60 * 60 },
   cancellationRequestPerUser: { max: 5, windowSec: 60 * 60 },
   sessionPerUser: { max: 30, windowSec: 60 * 60 },

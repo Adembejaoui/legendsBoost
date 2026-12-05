@@ -77,6 +77,7 @@ model User {
   boosterAssignments    OrderBoosterAssignment[] @relation("boosterAssignments")
   assignedAssignments   OrderBoosterAssignment[] @relation("assignedAssignments")
   notifications         Notification[]
+  pushSubscriptions     PushSubscription[]
   cashbackEntries       CashbackEntry[]
   sentOrderMessages     OrderMessage[]   @relation("sentOrderMessages")
   sentSupportMessages   SupportMessage[] @relation("sentSupportMessages")
@@ -1833,4 +1834,22 @@ model CashbackEntry {
   @@index([orderId])
   @@index([expiresAt])
   @@map("cashbackEntry")
+}
+
+/// Browser push notifications (2026-12-05): one row per browser where the
+/// user turned them on (lib/push/service.ts).
+model PushSubscription {
+  id            String    @id @default(cuid())
+  userId        String    @map("userId")
+  endpoint      String    @unique
+  p256dh        String
+  auth          String
+  userAgent     String?   @map("userAgent")
+  createdAt     DateTime  @default(now()) @map("createdAt")
+  lastSuccessAt DateTime? @map("lastSuccessAt")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("pushSubscription")
 }
