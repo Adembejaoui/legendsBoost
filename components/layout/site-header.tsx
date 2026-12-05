@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useSession, signOut } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { BookOpen, CircleHelp, Gamepad2, House, LayoutDashboard, ListChecks, LogIn, LogOut, User, UserPlus } from 'lucide-react'
@@ -18,15 +18,13 @@ const links = [
   { key: 'faq', href: '/#faq', icon: CircleHelp },
 ] as const
 
-// Bar geometry (px). Items are fixed-width, so the bubble position is plain arithmetic
-// and the server renders it in the right place.
-const ITEM = 44
+// Bar geometry (px). The bar fills the header and its items share the width equally,
+// so the bubble's place is a CSS calc of the bar width: no measuring, right on first paint.
 const PAD = 6
 const BAR_H = 52
 const BUBBLE = 44
 const NOTCH_W = 84
 const NOTCH_H = 30
-const BAR_W = PAD * 2 + ITEM * links.length
 
 // The cut-out under the active item: a smooth bell rising from the bar's bottom edge.
 const NOTCH_SVG = `url("data:image/svg+xml,${encodeURIComponent(
@@ -40,24 +38,39 @@ function dashboardHref(role?: string) {
   return '/dashboard'
 }
 
-function activeFromPath(pathname: string): number {
-  if (pathname === '/') return 0
+function activeFromPath(pathname: string, hash: string): number {
+  if (pathname === '/') return hash === '#how-it-works' ? 3 : hash === '#faq' ? 4 : 0
   if (pathname.startsWith('/games')) return 1
   if (pathname.startsWith('/blog')) return 2
   return -1
+}
+
+function subscribeHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+/** The address's #section; empty on the server. */
+function useHash() {
+  return useSyncExternalStore(subscribeHash, () => window.location.hash, () => '')
 }
 
 export function SiteHeader() {
   const t = useTranslations('Header')
   const rtl = useLocale() === 'ar'
   const pathname = usePathname()
-  // A click moves the bubble at once, before the next page (or section) shows.
+  const hash = useHash()
+  // A click moves the bubble at once, before the next page shows. Each page has its own
+  // header, so on arrival the address decides (with its #section on the home page).
   const [picked, setPicked] = useState<{ path: string; index: number } | null>(null)
-  const active = picked?.path === pathname ? picked.index : activeFromPath(pathname)
+  const active = picked?.path === pathname ? picked.index : activeFromPath(pathname, hash)
 
   // Centre of the active item, from the bar's left edge (items run right to left in Arabic).
   const slot = rtl ? links.length - 1 - active : active
-  const x = PAD + slot * ITEM + ITEM / 2
+  const k = (slot + 0.5) / links.length // centre of the item, as a share of the inner width
+  // mask-position % is a share of (bar width - notch width), hence the px correction.
+  const notchX = `calc(${k * 100}% + ${PAD - NOTCH_W / 2 + k * (NOTCH_W - 2 * PAD)}px)`
+  const bubbleX = `calc(${k} * (100% - ${2 * PAD}px) + ${PAD - BUBBLE / 2}px)`
   const shown = active >= 0
   const motion = `${400}ms ${EASE}`
 
@@ -71,7 +84,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label={t('mainNav')} className="relative shrink-0" style={{ width: BAR_W, height: BAR_H }}>
+        <nav aria-label={t('mainNav')} className="relative min-w-0 flex-1" style={{ height: BAR_H }}>
           <div
             aria-hidden
             className="absolute inset-0 rounded-2xl bg-[#272836]"
@@ -83,8 +96,8 @@ export function SiteHeader() {
               WebkitMaskSize: `${NOTCH_W}px ${NOTCH_H}px, 100% 100%`,
               maskSize: `${NOTCH_W}px ${NOTCH_H}px, 100% 100%`,
               // Off the bar entirely when no item is active.
-              WebkitMaskPosition: `${shown ? x - NOTCH_W / 2 : -NOTCH_W * 2}px 100%, 0 0`,
-              maskPosition: `${shown ? x - NOTCH_W / 2 : -NOTCH_W * 2}px 100%, 0 0`,
+              WebkitMaskPosition: `${shown ? notchX : `${-NOTCH_W * 2}px`} 100%, 0 0`,
+              maskPosition: `${shown ? notchX : `${-NOTCH_W * 2}px`} 100%, 0 0`,
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',
               transition: `mask-position ${motion}, -webkit-mask-position ${motion}`,
@@ -92,12 +105,13 @@ export function SiteHeader() {
           />
           <span
             aria-hidden
-            className="absolute top-0 left-0 grid place-items-center rounded-full bg-violet-500 text-white shadow-[0_6px_22px_rgba(139,92,246,0.55)] motion-reduce:transition-none"
+            className="absolute top-0 grid place-items-center rounded-full bg-violet-500 text-white shadow-[0_6px_22px_rgba(139,92,246,0.55)] motion-reduce:transition-none"
             style={{
               width: BUBBLE,
               height: BUBBLE,
-              transform: `translate(${x - BUBBLE / 2}px, ${BAR_H - BUBBLE / 2 - 2}px) scale(${shown ? 1 : 0})`,
-              transition: `transform ${motion}`,
+              left: bubbleX,
+              transform: `translateY(${BAR_H - BUBBLE / 2 - 2}px) scale(${shown ? 1 : 0})`,
+              transition: `left ${motion}, transform ${motion}`,
             }}
           >
             {shown && (() => {
@@ -109,7 +123,7 @@ export function SiteHeader() {
             {links.map((link, i) => {
               const isActive = i === active
               return (
-                <li key={link.key} style={{ width: ITEM }} className="group/item relative">
+                <li key={link.key} className="group/item relative min-w-0 flex-1">
                   <Link
                     href={link.href}
                     onClick={() => setPicked({ path: pathname, index: i })}
