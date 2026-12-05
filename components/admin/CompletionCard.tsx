@@ -29,7 +29,7 @@ export function CompletionCard({ r, boosterName, showTitle = true }: { r: Comple
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           {showTitle ? (
-            <Link href={`/dashboard/admin/orders/${r.order.id}`} className="font-semibold hover:underline">
+            <Link href={`/dashboard/${r.order.id}`} className="font-semibold hover:underline">
               {getGame(r.order.gameSlug)?.name ?? r.order.gameSlug} · {getServiceTemplate(r.order.serviceSlug)?.title ?? r.order.serviceSlug} · #
               {r.order.id.slice(-8).toUpperCase()}
             </Link>

@@ -20,7 +20,9 @@ interface Notification {
   metadata?: Record<string, unknown>;
 }
 
-export default function NotificationCenter({ isAdmin = false }: { isAdmin?: boolean }) {
+/** `isAdmin` is still accepted from callers; every role now opens the shared order page. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export default function NotificationCenter(_props: { isAdmin?: boolean }) {
   const t = useTranslations("Notifications");
   const locale = useLocale();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -85,7 +87,7 @@ export default function NotificationCenter({ isAdmin = false }: { isAdmin?: bool
       handleMarkAsRead(notification.id);
     }
     if (notification.orderId) {
-      window.location.assign(isAdmin ? `/dashboard/admin/orders/${notification.orderId}` : `/dashboard/${notification.orderId}`);
+      window.location.assign(`/dashboard/${notification.orderId}`);
     }
   };
 

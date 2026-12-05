@@ -70,7 +70,7 @@ export function DraftEditor(p: DraftEditorProps) {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? "Cancel failed");
       toast({ type: "warning", title: "Order cancelled", description: "The customer has been notified." });
-      router.push("/dashboard/admin/orders");
+      router.push("/dashboard/admin?tab=orders&view=requests");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Cancel failed");
       setBusy(null);
@@ -124,7 +124,7 @@ export function DraftEditor(p: DraftEditorProps) {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? "Republish failed");
       toast({ type: "success", title: "Order republished", description: "It is now available to boosters." });
-      router.push("/dashboard/admin/orders");
+      router.push("/dashboard/admin?tab=orders&view=requests");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Republish failed");
       setBusy(null);
@@ -135,7 +135,7 @@ export function DraftEditor(p: DraftEditorProps) {
   return (
     <div className="max-w-3xl text-white">
       <div className="mb-5 flex items-center gap-3">
-        <Link href="/dashboard/admin/orders" className="grid size-9 place-items-center rounded-lg border border-white/10 text-zinc-400 hover:bg-white/5" aria-label="Back">
+        <Link href="/dashboard/admin?tab=orders&view=requests" className="grid size-9 place-items-center rounded-lg border border-white/10 text-zinc-400 hover:bg-white/5" aria-label="Back">
           <ArrowLeft className="size-4" />
         </Link>
         <div>

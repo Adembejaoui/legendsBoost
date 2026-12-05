@@ -56,7 +56,7 @@ export function CancellationBanner({ data }: { data: WorkspaceDTO }) {
           </button>
         ) : null}
         {isAdmin ? (
-          <Link href="/dashboard/admin/cancellations" className="rounded-lg bg-[var(--g-accent)] px-3 py-1.5 text-xs font-semibold text-[#0A0E14]">
+          <Link href="/dashboard/admin?tab=orders&view=requests" className="rounded-lg bg-[var(--g-accent)] px-3 py-1.5 text-xs font-semibold text-[#0A0E14]">
             Review
           </Link>
         ) : null}

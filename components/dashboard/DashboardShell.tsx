@@ -2,6 +2,7 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Menu, X, LogOut, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { iconMap, getNavigation } from "@/lib/dashboard/navigation";
@@ -18,17 +19,42 @@ export interface DashboardUser {
   role: UserRole;
 }
 
-function isActive(pathname: string, href: string) {
-  const path = href.split("?")[0];
+/** Admin detail pages belong to a tab of /dashboard/admin (for the highlighted sidebar item). */
+const ADMIN_DETAIL_TAB: [string, string][] = [
+  ["/dashboard/admin/orders", "orders"],
+  ["/dashboard/admin/boosters", "boosters"],
+  ["/dashboard/admin/support", "support"],
+  ["/dashboard/admin/blog", "more"],
+];
+
+function isActive(pathname: string, href: string, tab: string | null) {
+  const [path, query] = href.split("?");
+  if (path === "/dashboard/admin") {
+    // The admin page is one route with tabs: compare the tab.
+    const current = pathname === path ? (tab ?? "todo") : (ADMIN_DETAIL_TAB.find(([p]) => pathname.startsWith(p + "/"))?.[1] ?? null);
+    return current === (new URLSearchParams(query ?? "").get("tab") ?? "todo");
+  }
   if (path === "/dashboard/customer" || path === "/dashboard/booster" || path === "/dashboard/admin") {
     return pathname === path;
   }
   return pathname === path || pathname.startsWith(path + "/");
 }
 
-export function DashboardSidebar({ role, user, onNavigate }: { role: UserRole; user: DashboardUser; onNavigate?: () => void }) {
+export function DashboardSidebar({
+  role,
+  user,
+  onNavigate,
+  badges,
+}: {
+  role: UserRole;
+  user: DashboardUser;
+  onNavigate?: () => void;
+  /** Admins: items waiting per navigation item id. */
+  badges?: Record<string, number> | null;
+}) {
   const t = useTranslations("Customer");
   const pathname = usePathname();
+  const tab = useSearchParams().get("tab");
   const nav = getNavigation(role);
   const initials = (user.name || user.email || "?").slice(0, 2).toUpperCase();
   return (
@@ -42,7 +68,8 @@ export function DashboardSidebar({ role, user, onNavigate }: { role: UserRole; u
       <nav className="flex-1 space-y-1 px-4" aria-label="Main navigation">
         {nav.map((item) => {
           const Icon = iconMap[item.icon];
-          const active = isActive(pathname, item.href);
+          const active = isActive(pathname, item.href, tab);
+          const badge = badges?.[item.id] ?? 0;
           return (
             <Link
               key={item.id}
@@ -58,6 +85,9 @@ export function DashboardSidebar({ role, user, onNavigate }: { role: UserRole; u
               {Icon && <Icon className="size-5" />}
               {/* Customer screens are translated (2026-12-02); booster and admin stay in English. */}
               {role === "CUSTOMER" ? t(`nav.${item.id}` as Parameters<typeof t>[0]) : item.label}
+              {badge > 0 ? (
+                <span className="ms-auto rounded-full bg-amber-400/90 px-2 py-0.5 text-[11px] font-bold tabular-nums text-black">{badge}</span>
+              ) : null}
             </Link>
           );
         })}
@@ -94,6 +124,8 @@ interface DashboardShellProps {
   initialUnreadCount?: number;
   /** Customers only: cashback balance per currency (minor units). */
   cashback?: { amount: number; currency: string }[] | null;
+  /** Admins only: sidebar badges (items waiting per navigation item). */
+  navBadges?: Record<string, number> | null;
 }
 
 function formatMinor(amount: number, currency: string) {
@@ -123,7 +155,7 @@ function CashbackBadge({ balances }: { balances: { amount: number; currency: str
   );
 }
 
-export function DashboardShell({ role, user, children, initialUnreadCount = 0, cashback = null }: DashboardShellProps) {
+export function DashboardShell({ role, user, children, initialUnreadCount = 0, cashback = null, navBadges = null }: DashboardShellProps) {
   const t = useTranslations("Customer");
   const [open, setOpen] = useState(false);
   return (
@@ -132,14 +164,14 @@ export function DashboardShell({ role, user, children, initialUnreadCount = 0, c
         <div className="flex">
           <div className="hidden md:block md:w-64 md:shrink-0">
             <div className="fixed inset-y-0 start-0 w-64">
-              <DashboardSidebar role={role} user={user} />
+              <DashboardSidebar role={role} user={user} badges={navBadges} />
             </div>
           </div>
           {open && (
             <div className="fixed inset-0 z-50 md:hidden">
               <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
               <div className="relative h-full w-64">
-                <DashboardSidebar role={role} user={user} onNavigate={() => setOpen(false)} />
+                <DashboardSidebar role={role} user={user} badges={navBadges} onNavigate={() => setOpen(false)} />
               </div>
             </div>
           )}

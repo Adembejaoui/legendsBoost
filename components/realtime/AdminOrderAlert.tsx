@@ -39,7 +39,7 @@ export function AdminOrderAlert({ userId }: { userId: string }) {
       type: "warning",
       duration: 30_000,
       action: p.orderId ? (
-        <Link href={`/dashboard/admin/orders/${p.orderId}`} className="text-xs font-semibold text-[#C8AA6E] hover:underline">
+        <Link href={`/dashboard/${p.orderId}`} className="text-xs font-semibold text-[#C8AA6E] hover:underline">
           Open order
         </Link>
       ) : undefined,

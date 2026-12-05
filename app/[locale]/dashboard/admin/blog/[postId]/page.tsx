@@ -19,7 +19,7 @@ export default async function EditBlogPostPage({ params }: { params: Promise<{ p
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-6 text-white">
       <div className="flex items-center justify-between gap-3">
         <h1 className="truncate text-2xl font-semibold">Edit article</h1>
-        <Link href="/dashboard/admin/blog" className="rounded-md bg-white/10 px-3 py-1.5 text-sm">
+        <Link href="/dashboard/admin?tab=more&view=blog" className="rounded-md bg-white/10 px-3 py-1.5 text-sm">
           Back to the blog
         </Link>
       </div>

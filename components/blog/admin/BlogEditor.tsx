@@ -133,7 +133,7 @@ export function BlogEditor({ initial, translationOf, games, services, translatio
     if (!window.confirm(`Delete "${post.title}" (${LOCALE_NAMES[post.locale as 'en'] ?? post.locale}) for good? This cannot be undone. Other languages of this article are kept.`)) return
     setBusy('delete')
     const res = await fetch(`/api/admin/blog/${post.id}`, { method: 'DELETE' })
-    if (res.ok) router.replace('/dashboard/admin/blog')
+    if (res.ok) router.replace('/dashboard/admin?tab=more&view=blog')
     else {
       setError((await res.json().catch(() => ({}))).error ?? 'Could not delete the post.')
       setBusy(null)

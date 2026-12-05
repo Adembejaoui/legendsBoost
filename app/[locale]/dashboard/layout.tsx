@@ -16,6 +16,7 @@ import { hasBoosterAccess } from "@/lib/boosters/status";
 import { VerifyEmailBanner } from "@/components/account/VerifyEmailBanner";
 import { cashbackSummary } from "@/lib/cashback/service";
 import { getRequestCurrency } from "@/lib/currency/server";
+import { adminNavBadges } from "@/lib/admin/hub";
 
 /** Events on the user's own channel that make dashboard pages refetch. */
 const USER_LIVE_EVENTS = ["notification.created", "notification.read", "notification.all_read", "live.refresh", "order.access_revoked"] as const;
@@ -43,10 +44,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const live = balances.filter((b) => b.available > 0).map((b) => ({ amount: b.available, currency: b.currency }));
     cashback = live.length ? live : [{ amount: 0, currency: await getRequestCurrency() }];
   }
+  // Admins: how many items wait in each sidebar section (updates with LiveRefresh).
+  const navBadges = ctx.user.role === "ADMIN" ? await adminNavBadges().catch(() => null) : null;
   const showOrderAlert = ctx.user.role === "BOOSTER" && hasBoosterAccess(ctx.boosterProfile?.verificationStatus);
 
   return (
-    <DashboardShell role={ctx.user.role} user={dashboardUser} initialUnreadCount={unreadCount} cashback={cashback}>
+    <DashboardShell role={ctx.user.role} user={dashboardUser} initialUnreadCount={unreadCount} cashback={cashback} navBadges={navBadges}>
       {/* Live: lists, counts and the notification bell update without a refresh. */}
       <LiveRefresh subscriptions={[{ channel: userChannel(ctx.user.id), events: USER_LIVE_EVENTS }]} />
       {/* Boosters: pop-up + sound for new orders on every page. */}

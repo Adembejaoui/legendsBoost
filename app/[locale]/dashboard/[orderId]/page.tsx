@@ -6,6 +6,7 @@ import type { RawServerMessage } from "@/lib/chat/message-sync";
 import { hasBoosterAccess } from "@/lib/boosters/status";
 import { stallTestToolsEnabled } from "@/lib/boosters/stall";
 import { StallTestPanel } from "@/components/orders/workspace/StallTestPanel";
+import { AdminOrderActions } from "@/components/admin/hub/AdminOrderActions";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,12 @@ export default async function OrderWorkspacePage({ params }: { params: Promise<{
 
   return (
     <>
+      {/* Admins decide booster change requests and completions right here (one page per order, 2026-12-04). */}
+      {ctx.user.role === "ADMIN" ? (
+        <div className="mb-4">
+          <AdminOrderActions orderId={orderId} status={data.order.status} compact />
+        </div>
+      ) : null}
       <OrderWorkspace data={data} initialMessages={initialMessages} />
       {stallTest ? <StallTestPanel orderId={orderId} /> : null}
     </>

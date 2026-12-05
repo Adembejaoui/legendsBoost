@@ -112,7 +112,7 @@ export default async function AdminBoosterPage({ params }: { params: Promise<{ u
             {user.email} · Discord {app.personal?.discordUsername ?? "—"} · {app.personal?.country ?? "—"}
           </p>
         </div>
-        <Link href="/dashboard/admin/applications" className="rounded-md bg-white/10 px-3 py-1.5 text-sm">Back to applications</Link>
+        <Link href="/dashboard/admin?tab=boosters" className="rounded-md bg-white/10 px-3 py-1.5 text-sm">Back to boosters</Link>
       </div>
 
       <section className={card}>

@@ -1,11 +1,6 @@
-import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
-import { redirect } from "next/navigation";
-import { SupportTicketList } from "@/components/support/SupportTicketList";
+import { redirectToAdminTab } from "@/lib/admin/hub";
 
-export default async function AdminSupportPage() {
-  const ctx = await getDashboardContext();
-  if (!ctx) redirect("/login");
-  if (ctx.user.role !== "ADMIN") redirect("/dashboard/admin");
-
-  return <SupportTicketList isAdmin={true} />;
+/** Moved into the admin dashboard tabs (2026-12-04); old links and bookmarks land on the new place. */
+export default async function Page() {
+  return redirectToAdminTab("support", { view: "tickets" });
 }

@@ -21,11 +21,11 @@ interface Notification {
 
 interface NotificationBellProps {
   initialUnreadCount?: number;
-  /** Admins open orders in the admin order editor. */
+  /** Kept for callers; every role now opens the shared order page (/dashboard/:id). */
   isAdmin?: boolean;
 }
 
-export function NotificationBell({ initialUnreadCount = 0, isAdmin = false }: NotificationBellProps) {
+export function NotificationBell({ initialUnreadCount = 0 }: NotificationBellProps) {
   const t = useTranslations("Notifications");
   const locale = useLocale();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -107,7 +107,7 @@ export function NotificationBell({ initialUnreadCount = 0, isAdmin = false }: No
       handleMarkAsRead(notification.id);
     }
     if (notification.orderId) {
-      window.location.assign(isAdmin ? `/dashboard/admin/orders/${notification.orderId}` : `/dashboard/${notification.orderId}`);
+      window.location.assign(`/dashboard/${notification.orderId}`);
     }
     setIsOpen(false);
   };

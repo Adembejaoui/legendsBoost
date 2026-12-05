@@ -70,7 +70,7 @@ function useLiveOrderRefresh(orderId: string) {
 const BACK_HREF = {
   customer: "/dashboard/customer",
   booster: "/dashboard/booster/claimed-orders",
-  admin: "/dashboard/admin/orders",
+  admin: "/dashboard/admin?tab=orders",
 };
 
 function PausedBanner({ data }: { data: WorkspaceDTO }) {

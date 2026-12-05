@@ -100,23 +100,15 @@ export const navigationByRole: Record<UserRole, DashboardNavItem[]> = {
       icon: "Shield",
     },
   ],
+  // One admin page with tabs (2026-12-04): each item opens a tab of /dashboard/admin.
+  // Notifications: the bell in the header.
   ADMIN: [
-    { id: "admin-overview", label: "Overview", href: "/dashboard/admin", icon: "LayoutDashboard" },
-    { id: "admin-applications", label: "Booster Applications", href: "/dashboard/admin/applications", icon: "ClipboardList" },
-    { id: "admin-orders", label: "Orders", href: "/dashboard/admin/orders", icon: "Package" },
-    { id: "admin-live", label: "Live Orders", href: "/dashboard/admin/live", icon: "ClipboardList" },
-    { id: "admin-finance", label: "Finance", href: "/dashboard/admin/finance", icon: "Wallet" },
-    { id: "admin-cancellations", label: "Cancellations", href: "/dashboard/admin/cancellations", icon: "Package" },
-    { id: "admin-booster-changes", label: "Booster Changes", href: "/dashboard/admin/booster-changes", icon: "Users" },
-    { id: "admin-completions", label: "Completions", href: "/dashboard/admin/completions", icon: "ClipboardList" },
-    { id: "admin-chat-flags", label: "Chat Flags", href: "/dashboard/admin/chat-flags", icon: "LifeBuoy" },
-    { id: "admin-fines", label: "Fines", href: "/dashboard/admin/fines", icon: "Wallet" },
-    { id: "admin-users", label: "Users", href: "/dashboard/admin/users", icon: "Users" },
-    { id: "admin-boosters", label: "Boosters", href: "/dashboard/admin/boosters", icon: "Shield" },
-    { id: "admin-blog", label: "Blog", href: "/dashboard/admin/blog", icon: "Newspaper" },
-    { id: "admin-support", label: "Support Tickets", href: "/dashboard/admin/support", icon: "LifeBuoy" },
-    { id: "admin-notifications", label: "Notifications", href: "/dashboard/notifications", icon: "Bell" },
-    { id: "admin-settings", label: "Settings", href: "/dashboard/admin/settings", icon: "Settings" },
+    { id: "admin-todo", label: "To do", href: "/dashboard/admin", icon: "LayoutDashboard" },
+    { id: "admin-orders", label: "Orders", href: "/dashboard/admin?tab=orders", icon: "Package" },
+    { id: "admin-boosters", label: "Boosters & users", href: "/dashboard/admin?tab=boosters", icon: "Shield" },
+    { id: "admin-finance", label: "Finance", href: "/dashboard/admin?tab=finance", icon: "Wallet" },
+    { id: "admin-support", label: "Support", href: "/dashboard/admin?tab=support", icon: "LifeBuoy" },
+    { id: "admin-more", label: "Blog & settings", href: "/dashboard/admin?tab=more", icon: "Settings" },
   ],
 };
 
