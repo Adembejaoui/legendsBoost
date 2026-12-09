@@ -1,5 +1,8 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import './globals.css'
+
+export const metadata: Metadata = { title: 'Page not found | LegendsBoost', robots: { index: false } }
 
 /** 404 for addresses outside any language (the language pages have their own). */
 export default function GlobalNotFound() {

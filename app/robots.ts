@@ -13,7 +13,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Blog pictures are served from /api/blog/images/: let search engines and
+        // link previews (X, which follows robots.txt) load them. The longer rule wins.
+        allow: ["/", "/api/blog/images/"],
         disallow: ["/api/", ...routing.locales.flatMap((l) => PRIVATE_PATHS.map((p) => localizedPath(p, l))), "/blog?q="],
       },
     ],
