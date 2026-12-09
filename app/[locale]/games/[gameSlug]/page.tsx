@@ -16,6 +16,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { catalogText } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { seoOverride } from '@/lib/seo/page-overrides'
 import { breadcrumbLd, faqLd, itemListLd } from '@/lib/seo/structured-data'
 import { servicePath } from '@/lib/seo/short-paths'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -49,10 +50,13 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
     .slice(0, 4)
     .map(({ offer, template }) => ct(offer.title ?? template.title))
     .join(', ')
+  const path = `/games/${game.slug}`
+  const custom = seoOverride(locale, path)
   return pageMetadata({
-    title: seo('gameTitle', { game: game.name }),
-    description: seo('gameDescription', { game: game.name, services }),
-    path: `/games/${game.slug}`,
+    title: custom?.title ?? seo('gameTitle', { game: game.name }),
+    description: custom?.description ?? seo('gameDescription', { game: game.name, services }),
+    absoluteTitle: !!custom,
+    path,
     locale,
   })
 }
