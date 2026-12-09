@@ -36,6 +36,21 @@ export function websiteLd(locale: string): Json {
   };
 }
 
+/** The About page, tied to the Organization described on the home page. */
+export function aboutPageLd(p: { name: string; description: string; locale: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${absoluteUrl("/about", p.locale)}#webpage`,
+    url: absoluteUrl("/about", p.locale),
+    name: p.name,
+    description: p.description,
+    inLanguage: p.locale,
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+  };
+}
+
 /** Breadcrumb trail; the last item is the current page. */
 export function breadcrumbLd(items: { name: string; path: string }[], locale: string): Json {
   return {

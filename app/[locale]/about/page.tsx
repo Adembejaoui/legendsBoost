@@ -3,7 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { aboutPageLd, breadcrumbLd } from '@/lib/seo/structured-data'
 import { routing, type Locale } from '@/i18n/routing'
 
 /**
@@ -27,13 +29,28 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function AboutPage({ params }: { params: Params }) {
   const locale = toLocale((await params).locale)
   setRequestLocale(locale)
-  const t = await getTranslations({ locale, namespace: 'About' })
+  const [t, seo] = await Promise.all([
+    getTranslations({ locale, namespace: 'About' }),
+    getTranslations({ locale, namespace: 'Seo' }),
+  ])
   const team = [
     { title: t('boostersTitle'), items: [t('boosters1'), t('boosters2'), t('boosters3')] },
     { title: t('supportTitle'), items: [t('support1'), t('support2'), t('support3')] },
   ]
   return (
     <>
+      <JsonLd
+        data={[
+          aboutPageLd({ name: seo('aboutTitle'), description: seo('aboutDescription'), locale }),
+          breadcrumbLd(
+            [
+              { name: seo('home'), path: '/' },
+              { name: t('eyebrow'), path: '/about' },
+            ],
+            locale,
+          ),
+        ]}
+      />
       <SiteHeader />
       <main className="mx-auto max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-10">
         <div className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{t('eyebrow')}</div>
