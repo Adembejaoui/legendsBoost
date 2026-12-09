@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+import { languageAlternates } from "@/lib/i18n/alternates";
 import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
 import { RISK_DISCLOSURE_TEXT } from "@/lib/orders/risk-disclosure";
 
 // Not indexed while the page is a placeholder (thin content); remove robots when the real text is in.
-export const metadata: Metadata = { title: "Terms of Service — LegendsBoost", robots: { index: false, follow: true } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: "Terms of Service — LegendsBoost", robots: { index: false, follow: true }, alternates: languageAlternates("/terms", await getLocale()) };
+}
 
 // PLACEHOLDER: replace with the reviewed legal text (build plan Phase 1).
 export default function TermsPage() {

@@ -16,8 +16,8 @@ type Params = Promise<{ locale: string }>
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
-  const t = await getTranslations({ locale: (routing.locales as readonly string[]).includes(locale) ? (locale as Locale) : routing.defaultLocale, namespace: 'Site' })
-  return pageMetadata({ title: t('defaultTitle'), description: t('description'), path: '/', locale, absoluteTitle: true })
+  const t = await getTranslations({ locale: (routing.locales as readonly string[]).includes(locale) ? (locale as Locale) : routing.defaultLocale, namespace: 'Seo' })
+  return pageMetadata({ title: t('homeTitle'), description: t('homeDescription'), path: '/', locale, absoluteTitle: true })
 }
 
 export default async function Page({ params }: { params: Params }) {

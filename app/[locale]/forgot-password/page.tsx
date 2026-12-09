@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { languageAlternates } from "@/lib/i18n/alternates";
 import { useTranslations } from "next-intl";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Auth.forgot");
-  return { title: t("metaTitle"), robots: { index: false } };
+  return { title: t("metaTitle"), robots: { index: false }, alternates: languageAlternates("/forgot-password", await getLocale()) };
 }
 
 export default function ForgotPasswordPage() {

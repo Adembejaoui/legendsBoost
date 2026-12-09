@@ -9,10 +9,22 @@ type SeoText = { title: string; description: string };
 
 const OVERRIDES: Record<string, Record<string, SeoText>> = {
   en: {
+    // The home page owns "Safe League of Legends Boosting | Buy Cheap & Fast LoL Boost"
+    // (messages Seo.homeTitle). Game pages aim at their own searches so the two never compete.
     "/games/league-of-legends": {
-      title: "Safe League of Legends Boosting | Buy Cheap & Fast LoL Boost",
+      title: "LoL Elo Boost: Rank, Win & Placement Boosting | LegendsBoost",
       description:
-        "At LegendsBoost, we provide a safe League of Legends boosting service designed to help players climb the ranked ladder quickly and safely.",
+        "Climb in League of Legends with verified boosters: rank boost, net wins, placements, Arena, champion mastery and coaching. Solo or Duo, pause anytime.",
+    },
+    "/games/valorant": {
+      title: "VALORANT Boost: Rank, Win & Unrated Boosting | LegendsBoost",
+      description:
+        "Reach your target VALORANT rank with verified boosters: rank boost, ranked wins, placements, unrated matches and coaching. Solo or Duo, pause anytime.",
+    },
+    "/games/teamfight-tactics": {
+      title: "TFT Boost: Rank, Win & Double Up Boosting | LegendsBoost",
+      description:
+        "Climb the Teamfight Tactics ladder with verified boosters: rank boost, ranked wins, placements, Double Up and coaching. Secure payment, pause anytime.",
     },
   },
 };

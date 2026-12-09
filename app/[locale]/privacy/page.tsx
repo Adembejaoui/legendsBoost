@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+import { languageAlternates } from "@/lib/i18n/alternates";
 import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
 
 // Not indexed while the page is a placeholder (thin content); remove robots when the real text is in.
-export const metadata: Metadata = { title: "Privacy Policy — LegendsBoost", robots: { index: false, follow: true } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: "Privacy Policy — LegendsBoost", robots: { index: false, follow: true }, alternates: languageAlternates("/privacy", await getLocale()) };
+}
 
 // PLACEHOLDER: replace with the reviewed privacy policy (build plan Phase 1).
 export default function PrivacyPage() {

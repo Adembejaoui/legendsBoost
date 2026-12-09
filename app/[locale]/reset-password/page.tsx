@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { languageAlternates } from "@/lib/i18n/alternates";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
 
@@ -7,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Auth.reset");
   return {
     title: t("metaTitle"),
-    robots: { index: false },
+    robots: { index: false }, alternates: languageAlternates("/reset-password", await getLocale()),
     // The link carries a secret: never send it to other sites.
     referrer: "no-referrer",
   };
