@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Informasjon om informasjonskapsler",
-    "text": "Vi bruker bare informasjonskapsler som nettstedet trenger for å fungere (innlogging, betaling, språk og valuta). Sidestatistikken er anonym og bruker ingen informasjonskapsler. Livechatten (tawk.to) lastes, med egne informasjonskapsler, først når du åpner den.",
+    "text": "Vi bruker bare informasjonskapsler som nettstedet trenger for å fungere (innlogging, betaling, språk og valuta). Sidestatistikken er anonym og bruker ingen informasjonskapsler. Livechatten (tawk.to) lastes på hver side og bruker egne informasjonskapsler.",
     "privacy": "Personvern",
     "ok": "OK"
   },

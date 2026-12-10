@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Aviso de cookies",
-    "text": "Solo usamos las cookies que el sitio necesita para funcionar (inicio de sesión, pago, tu idioma y tu moneda). Las estadísticas de visitas son anónimas y no usan cookies. El chat en vivo (tawk.to) solo se carga, con sus propias cookies, cuando lo abres.",
+    "text": "Solo usamos las cookies que el sitio necesita para funcionar (inicio de sesión, pago, tu idioma y tu moneda). Las estadísticas de visitas son anónimas y no usan cookies. El chat en vivo (tawk.to) se carga en cada página y usa sus propias cookies.",
     "privacy": "Privacidad",
     "ok": "OK"
   },

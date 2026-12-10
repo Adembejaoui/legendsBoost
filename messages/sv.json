@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Information om kakor",
-    "text": "Vi använder bara de kakor som behövs för att webbplatsen ska fungera (inloggning, betalning, språk och valuta). Sidstatistiken är anonym och använder inga kakor. Livechatten (tawk.to) laddas, med egna kakor, först när du öppnar den.",
+    "text": "Vi använder bara de kakor som behövs för att webbplatsen ska fungera (inloggning, betalning, språk och valuta). Sidstatistiken är anonym och använder inga kakor. Livechatten (tawk.to) laddas på varje sida och använder egna kakor.",
     "privacy": "Integritet",
     "ok": "OK"
   },

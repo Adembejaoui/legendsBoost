@@ -9,11 +9,10 @@ import { usePathname } from '@/i18n/navigation'
 /**
  * Live chat by tawk.to (2026-12-10, replaces the site's own widget).
  *
- * Nothing from tawk.to is loaded until the visitor clicks "Chat with us":
- * no third-party cookies or script weight for people who never chat. The
- * click is remembered (localStorage "lb.chat"), so on later visits the
- * widget loads by itself, a little after the page, and ongoing chats,
- * tawk.to triggers and offline messages work as usual.
+ * The widget loads by itself on every page, once the page has settled
+ * (browser idle, at most ~1.5 s), so tawk.to triggers such as the welcome
+ * message can reach every visitor. Until it is ready, our own "Chat with
+ * us" button stands in and opens the chat as soon as it loads.
  *
  * Signed-in users are identified with secure mode (lib/support/tawk.ts):
  * name, email and a server-made hash, plus their role and active order for
@@ -49,7 +48,6 @@ declare global {
   }
 }
 
-const OPT_IN_KEY = 'lb.chat'
 const DEFAULT_TARGET: TawkTarget | null =
   process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID && process.env.NEXT_PUBLIC_TAWK_WIDGET_ID
     ? { propertyId: process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID, widgetId: process.env.NEXT_PUBLIC_TAWK_WIDGET_ID }
@@ -68,14 +66,6 @@ const LOCALE_TARGETS = parseTawkWidgets(process.env.NEXT_PUBLIC_TAWK_WIDGETS)
 
 function targetFor(locale: string): TawkTarget | null {
   return LOCALE_TARGETS[locale] ?? DEFAULT_TARGET
-}
-
-function optedIn(): boolean {
-  try {
-    return localStorage.getItem(OPT_IN_KEY) === 'on'
-  } catch {
-    return false
-  }
 }
 
 async function fetchIdentity(): Promise<{ admin?: boolean; identity: Identity | null }> {
@@ -104,6 +94,9 @@ export function TawkChat() {
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null
   const [state, setState] = useState<'idle' | 'loading' | 'ready'>('idle')
   const loaded = useRef<{ target: TawkTarget; userId: string | null } | null>(null)
+  const openOnReady = useRef(false)
+  const starting = useRef(false)
+  const [clicked, setClicked] = useState(false)
 
   const target = targetFor(locale)
   const onAdminPages = pathname.startsWith('/dashboard/admin')
@@ -111,9 +104,12 @@ export function TawkChat() {
 
   const load = useCallback(
     async (openWhenReady: boolean) => {
-      if (!target || loaded.current || document.getElementById('tawk-script')) return
+      if (openWhenReady) openOnReady.current = true
+      if (!target || starting.current || loaded.current || document.getElementById('tawk-script')) return
+      starting.current = true
       setState('loading')
       const { admin, identity } = await fetchIdentity()
+      starting.current = false
       if (admin) {
         setState('idle')
         return
@@ -126,7 +122,7 @@ export function TawkChat() {
       api.onLoad = () => {
         // Name, email and hash already went in api.visitor: only the extras here.
         if (identity) applyIdentity(api, { ...identity, visitor: null })
-        if (openWhenReady) api.maximize?.()
+        if (openOnReady.current) api.maximize?.()
         setState('ready')
       }
       const s = document.createElement('script')
@@ -145,10 +141,15 @@ export function TawkChat() {
     [target, userId]
   )
 
-  // Returning visitor who opted in: load once the page has settled.
+  // Load for everyone once the page has settled, so it never slows the first paint.
   useEffect(() => {
-    if (disabled || sessionStatus === 'loading' || loaded.current || !optedIn()) return
-    const id = window.setTimeout(() => void load(false), 3000)
+    if (disabled || sessionStatus === 'loading' || loaded.current) return
+    const start = () => void load(false)
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(start, { timeout: 1500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(start, 1000)
     return () => window.clearTimeout(id)
   }, [disabled, sessionStatus, load])
 
@@ -184,25 +185,21 @@ export function TawkChat() {
 
   // Once loaded, tawk.to shows its own chat button.
   if (disabled || onAdminPages || state === 'ready') return null
+  // The automatic load shows no spinner: only a click on the button does.
+  const busy = clicked && state === 'loading'
 
   return (
     <button
       type="button"
       onClick={() => {
-        try {
-          localStorage.setItem(OPT_IN_KEY, 'on')
-        } catch {
-          /* storage blocked: the chat still opens this time */
-        }
+        setClicked(true)
         void load(true)
       }}
-      disabled={state === 'loading'}
       aria-label={t('open')}
-      title={t('consent')}
       className="fixed bottom-4 end-4 z-40 inline-flex items-center gap-2 rounded-full bg-violet-500 px-4 py-3 text-sm font-medium text-white shadow-lg shadow-black/40 transition-colors hover:bg-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:opacity-80"
     >
-      {state === 'loading' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <MessageCircle className="size-4" aria-hidden />}
-      <span>{state === 'loading' ? t('loading') : t('open')}</span>
+      {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <MessageCircle className="size-4" aria-hidden />}
+      <span>{busy ? t('loading') : t('open')}</span>
     </button>
   )
 }

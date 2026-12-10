@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Avviso sui cookie",
-    "text": "Usiamo solo i cookie necessari al funzionamento del sito (accesso, pagamento, lingua e valuta). Le statistiche delle pagine sono anonime e non usano cookie. La chat dal vivo (tawk.to) si carica, con i propri cookie, solo quando la apri.",
+    "text": "Usiamo solo i cookie necessari al funzionamento del sito (accesso, pagamento, lingua e valuta). Le statistiche delle pagine sono anonime e non usano cookie. La chat dal vivo (tawk.to) si carica su ogni pagina e usa i propri cookie.",
     "privacy": "Privacy",
     "ok": "OK"
   },

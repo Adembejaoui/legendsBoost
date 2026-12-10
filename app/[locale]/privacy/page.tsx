@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         cancelled. Payments are handled by Stripe; we never see or store your card details.
       </p>
       <p>
-        Live chat is provided by tawk.to. It only loads, with its own cookies, after you open the chat. If you are signed
+        Live chat is provided by tawk.to. It loads on every page and sets its own cookies. If you are signed
         in, our team sees your name, email and current order in the chat so they can help you faster, and a copy of the
         conversation is saved to your support history.
       </p>

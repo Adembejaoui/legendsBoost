@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Cookie notice",
-    "text": "We only use cookies that the site needs to work (signing in, checkout, your language and currency). Page statistics are anonymous and use no cookies. The live chat (tawk.to) only loads, with its own cookies, once you open it.",
+    "text": "We only use cookies that the site needs to work (signing in, checkout, your language and currency). Page statistics are anonymous and use no cookies. The live chat (tawk.to) loads on every page and sets its own cookies.",
     "privacy": "Privacy",
     "ok": "OK"
   },
