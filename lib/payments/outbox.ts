@@ -36,6 +36,8 @@ export type OutboxMessage =
   | { type: "USER_SIGNAL"; payload: { userIds: string[]; scope: string } }
   /** "Order confirmed" email to the customer (once per paid order). */
   | { type: "EMAIL_ORDER_CONFIRMED"; payload: { orderId: string } }
+  // Guest checkout: password for the new account (lib/checkout/guest.ts).
+  | { type: "EMAIL_GUEST_ACCOUNT"; payload: { userId: string; orderId: string } }
   /** "Please confirm" email when a booster completes with proof. */
   | { type: "EMAIL_COMPLETION_SUBMITTED"; payload: { requestId: string } }
   /** "Your customer needs your attention" email to the booster (Poke booster). */
@@ -78,6 +80,10 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
   EMAIL_ORDER_CONFIRMED: (async (p: { orderId: string }) => {
     const { sendOrderConfirmedEmail } = await import("@/lib/email/order-confirmed");
     await sendOrderConfirmedEmail(p.orderId);
+  }) as Handler,
+  EMAIL_GUEST_ACCOUNT: (async (p: { userId: string; orderId: string }) => {
+    const { sendGuestAccountEmail } = await import("@/lib/checkout/guest");
+    await sendGuestAccountEmail(p.userId, p.orderId);
   }) as Handler,
   EMAIL_COMPLETION_SUBMITTED: (async (p: { requestId: string }) => {
     const { sendCompletionSubmittedEmail } = await import("@/lib/email/completion-submitted");

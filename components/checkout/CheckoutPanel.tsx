@@ -14,10 +14,15 @@
  *   5. redirect to Stripe. If step 4 fails, the unpaid order is kept and the
  *      same button retries safely (same key -> same order).
  *
+ * Not signed in: an email field appears and steps 3-4 are one call to
+ * POST /api/orders/guest (guest checkout, lib/checkout/guest.ts). An email
+ * that already has an account asks the visitor to sign in instead.
+ *
  * Prices are never computed here: every amount shown comes from the server.
  */
 import type { CheckoutMode, CheckoutOption, ChampionsRolesConfig } from '@/lib/config/checkout-options'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSession } from 'next-auth/react'
 import { Link } from "@/i18n/navigation";
 import Image from 'next/image'
 import { ArrowRight, Loader2, Lock, ShoppingCart, User, UserRound, Users } from 'lucide-react'
@@ -72,6 +77,8 @@ type QuoteResult = QuoteOutcome & { payloadJson: string }
 type Phase = 'idle' | 'quoting' | 'creating' | 'paying' | 'redirecting'
 
 const QUOTE_DEBOUNCE_MS = 350
+// Light check only; the server validates the address properly.
+const GUEST_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 async function requestQuote(payloadJson: string, fallbackError: string, signal?: AbortSignal): Promise<QuoteOutcome> {
   const res = await fetch('/api/orders/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payloadJson, signal })
@@ -126,6 +133,11 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     }
   })
   const [needsSignIn, setNeedsSignIn] = useState(false)
+  // Guest checkout (not signed in): the email that gets the account and its password.
+  const { status: authStatus } = useSession()
+  const isGuest = authStatus === 'unauthenticated'
+  const [guestEmail, setGuestEmail] = useState('')
+  const [guestEmailTaken, setGuestEmailTaken] = useState(false)
   // Bumped to force a new live quote for an unchanged configuration (e.g. after a 409 price change).
   const [quoteNonce, setQuoteNonce] = useState(0)
   // Synchronous guard: a second click arrives before React re-renders the disabled button.
@@ -352,6 +364,23 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     return { res, data }
   }
 
+  async function createGuestOrder(attempt: NonNullable<StoredCheckout['attempt']>, expected: ServerQuote) {
+    const res = await fetch('/api/orders/guest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.key },
+      body: JSON.stringify({
+        email: guestEmail.trim(),
+        order: {
+          ...payload,
+          ...(chosenBooster ? { preferredBoosterId: chosenBooster } : {}),
+          expectedTotal: { amount: expected.totalAmount, currency: expected.currency },
+        },
+      }),
+    })
+    const data = await res.json().catch(() => ({}))
+    return { res, data }
+  }
+
   async function continueToPayment() {
     if (busyRef.current) return
     busyRef.current = true
@@ -360,6 +389,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     // 1. Validate.
     if (!canOrder) return fail(offer.purchase?.reason === 'unpriced' ? t('unpriced') : t('notPurchasable'))
     if (blockers.length) return fail(t('complete', { fields: blockers.join(', ') }))
+    if (isGuest && !GUEST_EMAIL_PATTERN.test(guestEmail.trim())) return fail(t('guestEmailInvalid'))
 
     try {
       // 2. Quote for exactly this configuration (fresh, or refreshed now).
@@ -378,11 +408,43 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
 
       // 3. Create (or replay) the order. The key is bound to request + shown total.
       setPhase('creating')
-      const attemptBody = JSON.stringify({ payloadJson, total: q.totalAmount, currency: q.currency })
+      const attemptBody = JSON.stringify({ payloadJson, total: q.totalAmount, currency: q.currency, ...(isGuest ? { guest: guestEmail.trim().toLowerCase() } : {}) })
       let attempt = attemptRef.current
       if (!attempt || attempt.payloadJson !== attemptBody) attempt = { key: newIdempotencyKey(), payloadJson: attemptBody }
       attemptRef.current = attempt
       remember({ attempt })
+
+      if (isGuest) {
+        // 3+4 in one call: guest account for this email, order, Stripe session.
+        let { res, data } = await createGuestOrder(attempt, q)
+        if (res.status === 409 && data.code === 'STALE_ATTEMPT') {
+          attempt = { key: newIdempotencyKey(), payloadJson: attemptBody }
+          attemptRef.current = attempt
+          remember({ attempt })
+          ;({ res, data } = await createGuestOrder(attempt, q))
+        }
+        if (res.status === 409 && data.code === 'EMAIL_HAS_ACCOUNT') {
+          setGuestEmailTaken(true)
+          return fail(t('guestEmailTaken'))
+        }
+        if (res.status === 409) {
+          setQuoteResult(null)
+          setQuoteNonce((n) => n + 1)
+          attemptRef.current = undefined
+          remember({ attempt: undefined })
+          return fail(data.error || t('priceChanged'))
+        }
+        if (res.status === 400 && data.code === 'INVALID_EMAIL') return fail(t('guestEmailInvalid'))
+        if (!res.ok || !data.url) return fail(data.error || t('orderFailed'))
+        if (data.order?.id) {
+          attemptRef.current = { ...attempt, orderId: data.order.id }
+          remember({ attempt: attemptRef.current })
+          onOrderCreated?.(data.order)
+        }
+        setPhase('redirecting')
+        redirectToStripeCheckout(data.url)
+        return
+      }
 
       let { res, data } = await createOrder(attempt, q)
       // A replayed order that is no longer payable (already paid / cancelled): start a new one.
@@ -738,6 +800,44 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
           {lastCouponError ? <p role="alert" className="mt-1 text-xs text-amber-300">{lastCouponError}</p> : null}
         </div>
 
+        {isGuest && !signInRequired ? (
+          <div className="mb-3 space-y-1.5">
+            <label htmlFor="guest-email" className="block text-xs font-medium text-zinc-300">
+              {t('guestEmailLabel')}
+            </label>
+            <input
+              id="guest-email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              value={guestEmail}
+              onChange={(e) => {
+                setGuestEmail(e.target.value)
+                setGuestEmailTaken(false)
+              }}
+              placeholder="you@example.com"
+              maxLength={254}
+              disabled={busy}
+              className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-white/30"
+            />
+            {guestEmailTaken ? (
+              <p role="alert" className="text-xs text-amber-300">
+                {t('guestEmailTaken')}{' '}
+                <Link href={loginHref()} className="font-semibold underline underline-offset-2">
+                  {t('guestSignIn')}
+                </Link>
+              </p>
+            ) : (
+              <p className="text-[11px] leading-snug text-zinc-500">{t('guestEmailHint')}</p>
+            )}
+            <p className="text-[11px] text-zinc-400">
+              {t('guestHaveAccount')}{' '}
+              <Link href={loginHref()} className="font-semibold text-zinc-200 underline underline-offset-2 hover:text-white">
+                {t('guestSignIn')}
+              </Link>
+            </p>
+          </div>
+        ) : null}
         {signInRequired ? (
           <Link
             href={loginHref()}

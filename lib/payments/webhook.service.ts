@@ -342,6 +342,8 @@ async function applySessionPaid(tx: Tx, s: Stripe.Checkout.Session, eventId: str
       },
     },
     { type: "EMAIL_ORDER_CONFIRMED", dedupeKey: `order-confirmed-email:${order.id}`, payload: { orderId: order.id } },
+    // Guest checkout: the account gets its password now (no-op for a normal account).
+    { type: "EMAIL_GUEST_ACCOUNT", dedupeKey: `guest-account:${order.userId}`, payload: { userId: order.userId, orderId: order.id } },
     { type: "FETCH_STRIPE_FEE", dedupeKey: `stripe-fee:${payment.id}`, payload: { paymentId: payment.id } },
     // Live: the new order appears in boosters' available orders right away.
     { type: "POOL_SIGNAL", dedupeKey: `pool-added:${order.id}`, payload: { reason: "added" } },

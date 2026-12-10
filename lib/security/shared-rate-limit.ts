@@ -112,6 +112,9 @@ export const LIMITS = {
   loginPerEmail: { max: 8, windowSec: 15 * 60 },
   loginPerIp: { max: 30, windowSec: 15 * 60 },
   registerPerIp: { max: 5, windowSec: 60 * 60 },
+  // Guest checkout (no account yet): per network and per email.
+  guestOrderPerIp: { max: 10, windowSec: 60 * 60 },
+  guestOrderPerEmail: { max: 6, windowSec: 60 * 60 },
   checkoutPerUser: { max: 10, windowSec: 60 },
   credentialRevealPerUser: { max: 20, windowSec: 60 * 60 },
   credentialSavePerUser: { max: 10, windowSec: 60 },

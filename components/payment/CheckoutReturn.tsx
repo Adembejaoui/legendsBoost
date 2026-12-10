@@ -21,6 +21,8 @@ interface PaymentStatus {
   canPay: boolean
   /** Present once the payment is confirmed. */
   summary: OrderSummary | null
+  /** Guest checkout: where the account password is emailed. */
+  guestEmail?: string | null
 }
 
 const POLL_MS = 2500
@@ -34,6 +36,8 @@ const MAX_POLLS = 48 // ~2 minutes, then the customer can refresh
 export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }) {
   const params = useSearchParams()
   const orderId = params.get('orderId')
+  // Stripe adds it to the success link; lets a guest (not signed in) read the status.
+  const stripeSessionId = params.get('session_id')
   const [status, setStatus] = useState<PaymentStatus | null>(null)
   const [error, setError] = useState<string | null>(null)
   // Number of completed status checks; drives polling and the timeout message.
@@ -74,7 +78,8 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
     let cancelled = false
     const t = setTimeout(
       () => {
-        fetch(`/api/orders/${orderId}/payment`, { cache: 'no-store' })
+        const qs = stripeSessionId ? `?session_id=${encodeURIComponent(stripeSessionId)}` : ''
+        fetch(`/api/orders/${orderId}/payment${qs}`, { cache: 'no-store' })
           .then(async (res) => {
             if (!res.ok) throw new Error('Order not found.')
             return (await res.json()) as PaymentStatus
@@ -94,7 +99,7 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
       cancelled = true
       clearTimeout(t)
     }
-  }, [orderId, variant, polls, status?.paid])
+  }, [orderId, stripeSessionId, variant, polls, status?.paid])
 
   const amount = status?.amount != null && status.currency ? formatMoney(status.amount, status.currency) : null
   const processing = status?.latestPayment?.status === 'PROCESSING'
@@ -132,6 +137,7 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
     return (
       <>
         <SiteHeader />
+        {status.guestEmail ? <GuestAccountNotice orderId={orderId} email={status.guestEmail} /> : null}
         <OrderConfirmed orderId={orderId} summary={status.summary} />
         <SiteFooter />
       </>
@@ -162,5 +168,26 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+/** Guest checkout: the account and its password are on their way by email. */
+function GuestAccountNotice({ orderId, email }: { orderId: string; email: string }) {
+  return (
+    <div className="px-5 pt-8">
+      <div role="status" className="mx-auto flex max-w-3xl flex-col gap-3 rounded-xl border border-violet-400/30 bg-violet-500/10 p-4 text-sm text-zinc-200 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          <span className="font-semibold text-white">Your account is ready.</span> We emailed your password to{' '}
+          <span className="font-semibold text-white">{email}</span>. Sign in with it to follow your order and chat with your booster. Check your spam folder if you
+          don&apos;t see it within a few minutes.
+        </p>
+        <Link
+          href={`/login?callbackUrl=${encodeURIComponent(`/dashboard/${orderId}`)}`}
+          className="shrink-0 rounded-md bg-violet-500 px-4 py-2 text-center font-semibold text-white hover:bg-violet-400"
+        >
+          Sign in
+        </Link>
+      </div>
+    </div>
   )
 }

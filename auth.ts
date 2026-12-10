@@ -1,6 +1,7 @@
 import { NextAuthOptions } from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import GoogleProvider from "next-auth/providers/google";
+import DiscordProvider from "next-auth/providers/discord";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { logger } from "@/lib/logger";
 import prisma from "@/lib/prisma";
@@ -9,6 +10,20 @@ import { clientIp, LIMITS, sharedRateLimit } from "@/lib/security/shared-rate-li
 
 /** Thrown from authorize(); next-auth returns its message as `error`. */
 export const LOGIN_RATE_LIMITED = "RATE_LIMITED";
+
+/** Sign-in providers that confirm the email address themselves. */
+const OAUTH_PROVIDERS = new Set(["google", "discord"]);
+
+/**
+ * Discord sign-in (2026-12-10). Only offered when AUTH_DISCORD_ID and
+ * AUTH_DISCORD_SECRET are set; the redirect URL to register at Discord is
+ * <APP_URL>/api/auth/callback/discord. Accounts without a verified email
+ * are refused (signIn callback below).
+ */
+const discordProvider =
+  process.env.AUTH_DISCORD_ID && process.env.AUTH_DISCORD_SECRET
+    ? [DiscordProvider({ clientId: process.env.AUTH_DISCORD_ID, clientSecret: process.env.AUTH_DISCORD_SECRET })]
+    : [];
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
@@ -22,6 +37,7 @@ export const authOptions: NextAuthOptions = {
         },
       },
     }),
+    ...discordProvider,
     CredentialsProvider({
       name: "Credentials",
       credentials: {
@@ -85,10 +101,10 @@ export const authOptions: NextAuthOptions = {
     signIn: "/login",
   },
   events: {
-    // First Google sign-in (the account row is created after the signIn
-    // callback ran): mark the email as confirmed.
+    // First Google / Discord sign-in (the account row is created after the
+    // signIn callback ran): mark the email as confirmed.
     async linkAccount({ user, account }) {
-      if (account.provider !== "google" || !user?.id) return;
+      if (!OAUTH_PROVIDERS.has(account.provider) || !user?.id) return;
       await prisma.user.updateMany({ where: { id: user.id, emailVerified: null }, data: { emailVerified: new Date() } }).catch(() => {});
     },
   },
@@ -125,16 +141,22 @@ export const authOptions: NextAuthOptions = {
       }
       return session;
     },
-    async signIn({ user, account }) {
-      // Google-only sign-in: ensure a CustomerProfile exists for new CUSTOMER users.
-      if (account?.provider === "google" && user?.id) {
+    async signIn({ user, account, profile }) {
+      // Discord lets people sign up without confirming their email: refuse
+      // those, or anyone could take an address that is not theirs.
+      if (account?.provider === "discord") {
+        const p = profile as { email?: string | null; verified?: boolean } | undefined;
+        if (!p?.email || p.verified !== true) return "/login?error=DiscordEmail";
+      }
+      // Google / Discord sign-in: ensure a CustomerProfile exists for new CUSTOMER users.
+      if (account && OAUTH_PROVIDERS.has(account.provider) && user?.id) {
         try {
           const dbUser = await prisma.user.findUnique({
             where: { id: user.id },
             include: { customerProfile: true },
           });
 
-          // Google has already confirmed the address.
+          // Google / Discord have already confirmed the address.
           if (dbUser && !dbUser.emailVerified && !dbUser.deletedAt) {
             await prisma.user.update({ where: { id: dbUser.id }, data: { emailVerified: new Date() } });
           }
@@ -144,7 +166,7 @@ export const authOptions: NextAuthOptions = {
             });
           }
         } catch (err) {
-          logger.error("Failed to create customer profile on Google sign-in", {
+          logger.error("Failed to create customer profile on OAuth sign-in", {
             error: err instanceof Error ? err.message : String(err),
           });
         }

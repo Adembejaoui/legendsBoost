@@ -273,16 +273,32 @@ export async function createCheckoutForOrder(customerId: string, orderId: string
   return { url: session.url, paymentId: payment.id, reused: false };
 }
 
-/** Payment state for the order owner (success / cancel pages). Read-only. */
-export async function getOrderPaymentStatus(userId: string, role: string, orderId: string) {
+/**
+ * Payment state for the order owner (success / cancel pages). Read-only.
+ * Guest checkout: someone who is not signed in reads it with the Stripe
+ * Checkout session id from the success link instead (only the payer has it);
+ * the answer then also says where the account password was emailed.
+ */
+export async function getOrderPaymentStatus(userId: string | null, role: string | null, orderId: string, stripeSessionId?: string | null) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: {
       pricingSnapshot: { select: { totalAmount: true, currency: true, discountAmount: true, breakdown: true } },
       payments: { orderBy: { attemptNumber: "desc" }, take: 1, select: { status: true, attemptNumber: true, failureCode: true, updatedAt: true } },
+      user: { select: { email: true } },
     },
   });
-  if (!order || (role !== "ADMIN" && order.userId !== userId)) return null;
+  if (!order) return null;
+  let guestEmail: string | null = null;
+  if (userId) {
+    if (role !== "ADMIN" && order.userId !== userId) return null;
+  } else {
+    if (!stripeSessionId || stripeSessionId.length > 255) return null;
+    const match = await prisma.payment.findFirst({ where: { orderId, stripeCheckoutSessionId: stripeSessionId }, select: { id: true } });
+    if (!match) return null;
+    const { maskEmail } = await import("@/lib/checkout/guest");
+    guestEmail = order.user?.email ? maskEmail(order.user.email) : null;
+  }
   const latest = order.payments[0] ?? null;
   return {
     orderId: order.id,
@@ -296,5 +312,7 @@ export async function getOrderPaymentStatus(userId: string, role: string, orderI
     canPay: order.status === "AWAITING_PAYMENT" && order.paymentVerifiedAt === null && order.pricingSnapshot !== null && latest?.status !== "PROCESSING",
     /** What was bought, for the success page; only once the payment is confirmed. */
     summary: order.paymentVerifiedAt !== null ? buildOrderSummary(order) : null,
+    /** Guest checkout only: where the password was sent ("a•••@gmail.com"). */
+    guestEmail,
   };
 }

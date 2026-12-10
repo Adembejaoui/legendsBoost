@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { GoogleIcon } from "@/components/auth/google-icon";
+import { OAuthButtons, oauthErrorKey, type OAuthProvider } from "@/components/auth/oauth-buttons";
 import { safeCallbackPath } from "@/lib/auth/safe-callback";
 import { Field, PasswordInput, Spinner, inputClass } from "@/components/auth/auth-ui";
 import { useTranslations } from "next-intl";
 
-type Loading = "credentials" | "google" | null;
+type Loading = "credentials" | OAuthProvider | null;
 type FieldErrors = { email?: string; password?: string };
 
 export function LoginForm() {
@@ -24,6 +24,13 @@ export function LoginForm() {
   const [loading, setLoading] = useState<Loading>(null);
 
   const busy = loading !== null;
+
+  // Google / Discord sign-in refused: next-auth comes back with ?error=.
+  useEffect(() => {
+    const key = oauthErrorKey(new URLSearchParams(window.location.search).get("error"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after hydration
+    if (key) setError(t(key));
+  }, [t]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -63,29 +70,21 @@ export function LoginForm() {
     }
   }
 
-  async function onGoogle() {
-    setError(null);
-    setLoading("google");
-    try {
-      await signIn("google", { callbackUrl: safeCallbackPath(new URLSearchParams(window.location.search).get("callbackUrl")) });
-    } catch {
-      setError(t("googleFailed"));
-      setLoading(null);
-    }
-  }
 
   return (
     <div className="w-full max-w-md">
-      <Button
-        type="button"
-        variant="outline"
-        className="h-11 w-full gap-2.5 border-white/10 bg-white/[0.03] font-medium text-white hover:bg-white/[0.07] hover:text-white"
-        disabled={busy}
-        onClick={onGoogle}
-      >
-        {loading === "google" ? <Spinner /> : <GoogleIcon />}
-        {t("google")}
-      </Button>
+      <OAuthButtons
+        busy={busy}
+        loading={loading}
+        onStart={(provider) => {
+          setError(null);
+          setLoading(provider);
+        }}
+        onError={(message) => {
+          setError(message);
+          setLoading(null);
+        }}
+      />
 
       <div className="my-6 flex items-center gap-3">
         <span className="h-px flex-1 bg-white/10" />
