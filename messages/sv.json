@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Information om kakor",
-    "text": "Vi använder bara de kakor som behövs för att webbplatsen ska fungera (inloggning, betalning, språk och valuta). Sidstatistiken är anonym och använder inga kakor.",
+    "text": "Vi använder bara de kakor som behövs för att webbplatsen ska fungera (inloggning, betalning, språk och valuta). Sidstatistiken är anonym och använder inga kakor. Livechatten (tawk.to) laddas, med egna kakor, först när du öppnar den.",
     "privacy": "Integritet",
     "ok": "OK"
   },
@@ -986,53 +986,7 @@
   "LiveChat": {
     "open": "Chatta med oss",
     "loading": "Laddar…",
-    "close": "Stäng chatten",
-    "title": "LegendsBoost support",
-    "subtitle": "Snabba svar, eller prata med vårt team",
-    "humanSubtitle": "Du pratar med vårt team",
-    "greeting": "Hej! 👋 Välj en fråga för ett snabbt svar, eller prata med vårt team.",
-    "human": "Prata med teamet",
-    "signInText": "Logga in för att prata med vårt team, så ser vi dina beställningar och svarar här.",
-    "signIn": "Logga in",
-    "humanIntro": "Skriv ditt meddelande. Någon i teamet svarar här, och du får också en notis.",
-    "waiting": "Meddelandet är skickat. Vi svarar här så snart vi kan.",
-    "placeholder": "Skriv ett meddelande…",
-    "send": "Skicka",
-    "sendFailed": "Meddelandet kunde inte skickas. Försök igen.",
-    "back": "Tillbaka till snabba svar",
-    "openDashboard": "Öppna min dashboard",
-    "q": {
-      "order": "Var är min beställning?",
-      "how": "Hur fungerar det?",
-      "safe": "Är mitt konto säkert?",
-      "payment": "Hur betalar jag?",
-      "coaching": "Hur går coachningen till?",
-      "start": "När startar min beställning?",
-      "pause": "Kan jag spela under boosten?",
-      "cancel": "Kan jag avbryta och få återbetalning?",
-      "discounts": "Finns det rabatter eller cashback?",
-      "booster": "Kan jag prata med eller byta booster?",
-      "done": "Hur slutförs min beställning?",
-      "losses": "Vad händer om boostern förlorar en match?"
-    },
-    "a": {
-      "order": "Öppna din dashboard och välj beställningen. Sidan visar framstegen live, din nuvarande rank och chatten med din booster.",
-      "how": "Välj spel och tjänst, dina tillval och betala i kassan. De flesta beställningar startar inom en timme, och du följer allt på beställningssidan.",
-      "safe": "Vid Solo-beställningar sparas dina inloggningsuppgifter krypterade, bara din booster kan se dem under en session, och varje visning loggas. I League of Legends är VPN och Appear Offline gratis. Boosting bryter mot Riot Games regler, så ingen tjänst kan lova noll risk, men våra boosters spelar försiktigt. Vill du hellre inte dela kontot? Välj Duo och spela tillsammans med din booster.",
-      "payment": "Du betalar säkert via Stripe, i USD, EUR, GBP eller AED. Beställningen skapas så fort betalningen har gått igenom.",
-      "coaching": "Coachningen sker via röst och skärmdelning med en verifierad coach, 1 till 10 timmar. Du delar aldrig dina inloggningsuppgifter.",
-      "start": "De flesta beställningar startar inom en timme efter betalningen, så snart en booster tar beställningen och har dina kontouppgifter.",
-      "pause": "Ja. Pausa beställningen på dess sida när du vill spela och återuppta den när du är klar. Framstegen sparas och inget debiteras. Spela inte ranked medan din booster har en session igång.",
-      "cancel": "Du kan pausa en beställning när som helst på dess sida. För att avbryta, tryck på ”Prata med teamet” nedan och berätta varför. Vårt team granskar det, och en godkänd avbokning återbetalas för den del av arbetet som inte är gjord. En återbetalning kan ta 5 till 10 dagar att synas.",
-      "discounts": "Ja. Ange en rabattkod i kassan om du har en. Dina beställningar ger också cashback som du kan använda på en senare beställning.",
-      "booster": "Beställningssidan har en privat chatt med din booster, där ni också kan komma överens om speltider. Vill du ha en annan booster kan du begära byte på beställningssidan, så granskar vårt team det.",
-      "done": "Din booster slutför beställningen med skärmbilder som du ser på beställningssidan. Vårt team kontrollerar dem och markerar beställningen som slutförd. Om något är fel, rapportera ett problem på beställningssidan.",
-      "losses": "I en Win Boost räknas bara vinster, så en förlust minskar inte antalet vinster du får."
-    },
-    "adminText": "Du är inloggad som admin. Kundernas livechattar visas på Support-sidan, där du kan svara.",
-    "adminLink": "Öppna Support",
-    "more": "Fler frågor",
-    "fewer": "Färre frågor"
+    "consent": "Öppnar vår livechatt från tawk.to, som använder egna kakor."
   },
   "Push": {
     "title": "Webbläsaraviseringar",

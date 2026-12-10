@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Cookie-Hinweis",
-    "text": "Wir verwenden nur Cookies, die die Seite zum Funktionieren braucht (Anmeldung, Bezahlung, deine Sprache und Währung). Seitenstatistiken sind anonym und nutzen keine Cookies.",
+    "text": "Wir verwenden nur Cookies, die die Seite zum Funktionieren braucht (Anmeldung, Bezahlung, deine Sprache und Währung). Seitenstatistiken sind anonym und nutzen keine Cookies. Der Live-Chat (tawk.to) lädt erst, mit eigenen Cookies, wenn du ihn öffnest.",
     "privacy": "Datenschutz",
     "ok": "OK"
   },
@@ -986,53 +986,7 @@
   "LiveChat": {
     "open": "Chatte mit uns",
     "loading": "Wird geladen…",
-    "close": "Chat schließen",
-    "title": "LegendsBoost Support",
-    "subtitle": "Schnelle Antworten oder mit unserem Team sprechen",
-    "humanSubtitle": "Du sprichst mit unserem Team",
-    "greeting": "Hallo! 👋 Wähle eine Frage für eine schnelle Antwort oder sprich mit unserem Team.",
-    "human": "Mit dem Team sprechen",
-    "signInText": "Melde dich an, um mit unserem Team zu sprechen. So sehen wir deine Bestellungen und antworten direkt hier.",
-    "signIn": "Anmelden",
-    "humanIntro": "Schreib deine Nachricht. Jemand aus dem Team antwortet hier, und du bekommst auch eine Benachrichtigung.",
-    "waiting": "Nachricht gesendet. Wir antworten hier so schnell wie möglich.",
-    "placeholder": "Nachricht schreiben…",
-    "send": "Senden",
-    "sendFailed": "Deine Nachricht konnte nicht gesendet werden. Bitte versuch es erneut.",
-    "back": "Zurück zu den schnellen Antworten",
-    "openDashboard": "Mein Dashboard öffnen",
-    "q": {
-      "order": "Wo ist meine Bestellung?",
-      "how": "Wie funktioniert es?",
-      "safe": "Ist mein Konto sicher?",
-      "payment": "Wie bezahle ich?",
-      "coaching": "Wie läuft das Coaching ab?",
-      "start": "Wann startet meine Bestellung?",
-      "pause": "Kann ich während des Boosts spielen?",
-      "cancel": "Kann ich stornieren und eine Erstattung bekommen?",
-      "discounts": "Gibt es Rabatte oder Cashback?",
-      "booster": "Kann ich mit meinem Booster sprechen oder ihn wechseln?",
-      "done": "Wie wird meine Bestellung abgeschlossen?",
-      "losses": "Was, wenn der Booster ein Spiel verliert?"
-    },
-    "a": {
-      "order": "Öffne dein Dashboard und wähle die Bestellung. Ihre Seite zeigt den Fortschritt live, deinen aktuellen Rang und den Chat mit deinem Booster.",
-      "how": "Wähle dein Spiel und deinen Service, deine Optionen und bezahle im Checkout. Die meisten Bestellungen starten innerhalb einer Stunde, und du verfolgst alles auf deiner Bestellseite.",
-      "safe": "Bei Solo-Bestellungen werden deine Login-Daten verschlüsselt gespeichert, nur dein Booster kann sie während einer Session sehen, und jeder Zugriff wird protokolliert. Bei League of Legends sind VPN und Appear Offline kostenlos. Boosting verstößt gegen die Regeln von Riot Games, daher kann kein Service null Risiko versprechen, aber unsere Booster spielen vorsichtig. Du willst dein Konto lieber nicht teilen? Wähle Duo und spiel zusammen mit deinem Booster.",
-      "payment": "Du bezahlst sicher über Stripe, in USD, EUR, GBP oder AED. Deine Bestellung wird erstellt, sobald die Zahlung durch ist.",
-      "coaching": "Das Coaching läuft per Voice und Bildschirmfreigabe mit einem geprüften Coach, 1 bis 10 Stunden. Du teilst nie deine Login-Daten.",
-      "start": "Die meisten Bestellungen starten innerhalb einer Stunde nach der Zahlung, sobald ein Booster deine Bestellung übernimmt und deine Kontodaten hat.",
-      "pause": "Ja. Pausiere die Bestellung auf ihrer Seite, wann immer du spielen willst, und setze sie danach fort. Der Fortschritt bleibt erhalten, und es wird nichts berechnet. Bitte spiel kein Ranked, solange dein Booster eine Session laufen hat.",
-      "cancel": "Du kannst eine Bestellung jederzeit auf ihrer Seite pausieren. Zum Stornieren tippe unten auf „Mit dem Team sprechen“ und sag uns den Grund. Unser Team prüft die Anfrage, und eine genehmigte Stornierung wird für den noch nicht erledigten Teil erstattet. Eine Erstattung kann 5 bis 10 Tage dauern, bis sie erscheint.",
-      "discounts": "Ja. Gib im Checkout einen Gutscheincode ein, falls du einen hast. Deine Bestellungen bringen außerdem Cashback, das du bei einer späteren Bestellung einsetzen kannst.",
-      "booster": "Deine Bestellseite hat einen privaten Chat mit deinem Booster, in dem ihr auch Spielzeiten absprechen könnt. Wenn du einen anderen Booster möchtest, fordere auf der Bestellseite einen Wechsel an; unser Team prüft ihn.",
-      "done": "Dein Booster schließt die Bestellung mit Screenshots ab, die du auf deiner Bestellseite siehst. Unser Team prüft sie und markiert die Bestellung als abgeschlossen. Wenn etwas nicht stimmt, melde auf der Bestellseite ein Problem.",
-      "losses": "Bei einem Win Boost zählen nur Siege, eine Niederlage verringert also nicht die Anzahl der Siege, die du bekommst."
-    },
-    "adminText": "Du bist als Admin angemeldet. Die Live-Chats der Kunden erscheinen auf der Support-Seite, wo du antworten kannst.",
-    "adminLink": "Support öffnen",
-    "more": "Weitere Fragen",
-    "fewer": "Weniger Fragen"
+    "consent": "Öffnet unseren Live-Chat von tawk.to, der eigene Cookies setzt."
   },
   "Push": {
     "title": "Browser-Benachrichtigungen",

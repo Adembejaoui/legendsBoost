@@ -7,7 +7,7 @@ import '../globals.css'
 import { Providers } from '@/components/providers'
 import { siteUrl } from '@/lib/site/url'
 import { CookieNotice } from '@/components/layout/CookieNotice'
-import { LiveChat } from '@/components/support/LiveChat'
+import { TawkChat } from '@/components/support/TawkChat'
 import { routing, textDirection } from '@/i18n/routing'
 
 export function generateStaticParams() {
@@ -60,9 +60,11 @@ export default async function LocaleLayout({
     <html lang={locale} dir={textDirection(locale)}>
       <body className="antialiased">
         <NextIntlClientProvider>
-          <Providers>{children}</Providers>
+          <Providers>
+            {children}
+            <TawkChat />
+          </Providers>
           <CookieNotice />
-          <LiveChat />
         </NextIntlClientProvider>
         {/* Vercel Analytics only exists on Vercel (VERCEL=1); on other hosts its script would 404. */}
         {process.env.NODE_ENV === 'production' && process.env.VERCEL === '1' && <Analytics />}

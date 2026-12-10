@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Information sur les cookies",
-    "text": "Nous utilisons uniquement les cookies nécessaires au site (connexion, paiement, votre langue et votre devise). Les statistiques de visite sont anonymes et sans cookies.",
+    "text": "Nous utilisons uniquement les cookies nécessaires au site (connexion, paiement, votre langue et votre devise). Les statistiques de visite sont anonymes et sans cookies. Le chat en direct (tawk.to) ne se charge, avec ses propres cookies, que lorsque vous l'ouvrez.",
     "privacy": "Confidentialité",
     "ok": "OK"
   },
@@ -986,53 +986,7 @@
   "LiveChat": {
     "open": "Discuter avec nous",
     "loading": "Chargement…",
-    "close": "Fermer le chat",
-    "title": "Support LegendsBoost",
-    "subtitle": "Réponses rapides, ou parlez à notre équipe",
-    "humanSubtitle": "Vous parlez à notre équipe",
-    "greeting": "Bonjour ! 👋 Choisissez une question pour une réponse rapide, ou parlez à notre équipe.",
-    "human": "Parler à notre équipe",
-    "signInText": "Connectez-vous pour parler à notre équipe : nous verrons vos commandes et vous répondrons ici.",
-    "signIn": "Se connecter",
-    "humanIntro": "Écrivez votre message. Un membre de l'équipe vous répondra ici, et vous recevrez aussi une notification.",
-    "waiting": "Message envoyé. Nous vous répondrons ici dès que possible.",
-    "placeholder": "Écrire un message…",
-    "send": "Envoyer",
-    "sendFailed": "Impossible d'envoyer votre message. Réessayez.",
-    "back": "Retour aux réponses rapides",
-    "openDashboard": "Ouvrir mon tableau de bord",
-    "q": {
-      "order": "Où en est ma commande ?",
-      "how": "Comment ça marche ?",
-      "safe": "Mon compte est-il en sécurité ?",
-      "payment": "Comment payer ?",
-      "coaching": "Comment se passe le coaching ?",
-      "start": "Quand ma commande va-t-elle démarrer ?",
-      "pause": "Puis-je jouer pendant le boost ?",
-      "cancel": "Puis-je annuler et être remboursé ?",
-      "discounts": "Y a-t-il des réductions ou du cashback ?",
-      "booster": "Puis-je parler à mon booster ou en changer ?",
-      "done": "Comment ma commande est-elle terminée ?",
-      "losses": "Et si le booster perd une partie ?"
-    },
-    "a": {
-      "order": "Ouvrez votre tableau de bord et choisissez la commande. Sa page affiche la progression en direct, votre rang actuel et le chat avec votre booster.",
-      "how": "Choisissez votre jeu et votre service, vos options, puis payez au moment du paiement. La plupart des commandes démarrent en moins d'une heure, et vous suivez tout depuis la page de votre commande.",
-      "safe": "Pour les commandes Solo, vos identifiants sont chiffrés, seul votre booster peut les voir pendant une session, et chaque consultation est enregistrée. Sur League of Legends, le VPN et Appear Offline sont gratuits. Le boosting est contraire aux règles de Riot Games : aucun service ne peut promettre un risque nul, mais nos boosters jouent avec prudence. Vous préférez garder votre compte pour vous ? Choisissez Duo et jouez avec votre booster.",
-      "payment": "Vous payez en toute sécurité via Stripe, en USD, EUR, GBP ou AED. Votre commande est créée dès que le paiement est validé.",
-      "coaching": "Le coaching se fait en vocal avec partage d'écran, avec un coach vérifié, de 1 à 10 heures. Vous ne partagez jamais vos identifiants.",
-      "start": "La plupart des commandes démarrent dans l'heure qui suit le paiement, dès qu'un booster prend votre commande et dispose des informations de votre compte.",
-      "pause": "Oui. Mettez la commande en pause depuis sa page quand vous voulez jouer, puis reprenez-la ensuite. La progression est conservée et rien n'est facturé. Ne jouez pas en classé pendant qu'une session de votre booster est en cours.",
-      "cancel": "Vous pouvez mettre une commande en pause à tout moment depuis sa page. Pour annuler, touchez « Parler à notre équipe » ci-dessous et dites-nous pourquoi. Notre équipe examine la demande, et une annulation acceptée est remboursée pour la partie du travail non réalisée. Un remboursement peut mettre 5 à 10 jours à apparaître.",
-      "discounts": "Oui. Saisissez un code promo au moment du paiement si vous en avez un. Vos commandes vous rapportent aussi du cashback, utilisable sur une prochaine commande.",
-      "booster": "La page de votre commande comprend un chat privé avec votre booster, où vous pouvez aussi convenir des horaires. Si vous souhaitez un autre booster, demandez un changement depuis la page de la commande ; notre équipe l'examinera.",
-      "done": "Votre booster termine la commande avec des captures d'écran, visibles sur la page de votre commande. Notre équipe les vérifie et marque la commande comme terminée. En cas de souci, signalez un problème depuis la page de la commande.",
-      "losses": "Seules les victoires comptent pour un Win Boost : une défaite ne réduit pas le nombre de victoires que vous recevez."
-    },
-    "adminText": "Vous êtes connecté en tant qu'admin. Les chats des clients apparaissent sur la page Support, où vous pouvez répondre.",
-    "adminLink": "Ouvrir le Support",
-    "more": "Plus de questions",
-    "fewer": "Moins de questions"
+    "consent": "Ouvre notre chat en direct tawk.to, qui utilise ses propres cookies."
   },
   "Push": {
     "title": "Notifications du navigateur",

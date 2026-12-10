@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Cookie notice",
-    "text": "We only use cookies that the site needs to work (signing in, checkout, your language and currency). Page statistics are anonymous and use no cookies.",
+    "text": "We only use cookies that the site needs to work (signing in, checkout, your language and currency). Page statistics are anonymous and use no cookies. The live chat (tawk.to) only loads, with its own cookies, once you open it.",
     "privacy": "Privacy",
     "ok": "OK"
   },
@@ -986,53 +986,7 @@
   "LiveChat": {
     "open": "Chat with us",
     "loading": "Loading…",
-    "close": "Close chat",
-    "title": "LegendsBoost support",
-    "subtitle": "Quick answers, or talk to our team",
-    "humanSubtitle": "You're talking to our team",
-    "greeting": "Hi! 👋 Pick a question for a quick answer, or talk to our team.",
-    "human": "Talk to our team",
-    "signInText": "Sign in to talk to our team, so we can see your orders and reply right here.",
-    "signIn": "Sign in",
-    "humanIntro": "Write your message. A team member will reply here, and you'll also get a notification.",
-    "waiting": "Message sent. We'll reply here as soon as possible.",
-    "placeholder": "Write a message…",
-    "send": "Send",
-    "sendFailed": "Couldn't send your message. Please try again.",
-    "back": "Back to quick answers",
-    "openDashboard": "Open my dashboard",
-    "q": {
-      "order": "Where's my order?",
-      "how": "How does it work?",
-      "safe": "Is my account safe?",
-      "payment": "How do I pay?",
-      "coaching": "How does coaching work?",
-      "start": "When will my order start?",
-      "pause": "Can I play during the boost?",
-      "cancel": "Can I cancel and get a refund?",
-      "discounts": "Are there discounts or cashback?",
-      "booster": "Can I talk to or change my booster?",
-      "done": "How is my order completed?",
-      "losses": "What if the booster loses a game?"
-    },
-    "a": {
-      "order": "Open your dashboard and choose the order. Its page shows live progress, your current rank and the chat with your booster.",
-      "how": "Pick your game and service, choose your options and pay at checkout. Most orders start within an hour, and you follow everything from your order page.",
-      "safe": "On Solo orders your login is stored encrypted, only your booster can see it during a session, and every view is logged. For League of Legends, VPN and Appear Offline are free. Boosting is against Riot Games' rules, so no service can promise zero risk, but our boosters play carefully. Prefer to keep your account to yourself? Choose Duo and play together with your booster.",
-      "payment": "You pay securely at checkout with Stripe, in USD, EUR, GBP or AED. Your order is created as soon as the payment goes through.",
-      "coaching": "Coaching is done over voice and screen share with a verified coach, for 1 to 10 hours. You never share your login.",
-      "start": "Most orders start within an hour of payment, once a booster takes your order and has your account details.",
-      "pause": "Yes. Pause the order from your order page whenever you want to play, then resume it when you're done. Progress is kept and nothing is charged. Please don't play ranked games while your booster has a session running.",
-      "cancel": "You can pause an order at any time from its page. To cancel, tap \"Talk to our team\" below and tell us why. Our team reviews it, and an approved cancellation is refunded for the part of the work not yet done. A refund can take 5 to 10 days to appear.",
-      "discounts": "Yes. Enter a coupon code at checkout if you have one. Your orders also earn cashback, which you can use on a later order at checkout.",
-      "booster": "Your order page has a private chat with your booster, where you can also agree on play times. If you'd like a different booster, ask for a change from the order page and our team will review it.",
-      "done": "Your booster completes the order with screenshots, which you see on your order page. Our team checks them and marks the order Completed. If something is wrong, report a problem from the order page.",
-      "losses": "Only wins count toward a Win Boost, so a loss doesn't reduce the number of wins you receive."
-    },
-    "adminText": "You're signed in as an admin. Customers' live chats appear on the Support page, where you can reply.",
-    "adminLink": "Open Support",
-    "more": "More questions",
-    "fewer": "Fewer questions"
+    "consent": "Opens our live chat by tawk.to, which sets its own cookies."
   },
   "Push": {
     "title": "Browser notifications",

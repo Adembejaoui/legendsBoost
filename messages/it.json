@@ -97,7 +97,7 @@
   },
   "CookieNotice": {
     "region": "Avviso sui cookie",
-    "text": "Usiamo solo i cookie necessari al funzionamento del sito (accesso, pagamento, lingua e valuta). Le statistiche delle pagine sono anonime e non usano cookie.",
+    "text": "Usiamo solo i cookie necessari al funzionamento del sito (accesso, pagamento, lingua e valuta). Le statistiche delle pagine sono anonime e non usano cookie. La chat dal vivo (tawk.to) si carica, con i propri cookie, solo quando la apri.",
     "privacy": "Privacy",
     "ok": "OK"
   },
@@ -986,53 +986,7 @@
   "LiveChat": {
     "open": "Chatta con noi",
     "loading": "Caricamento…",
-    "close": "Chiudi chat",
-    "title": "Supporto LegendsBoost",
-    "subtitle": "Risposte rapide o parla con il nostro team",
-    "humanSubtitle": "Stai parlando con il nostro team",
-    "greeting": "Ciao! 👋 Scegli una domanda per una risposta rapida, o parla con il nostro team.",
-    "human": "Parla con il team",
-    "signInText": "Accedi per parlare con il nostro team: vedremo i tuoi ordini e ti risponderemo qui.",
-    "signIn": "Accedi",
-    "humanIntro": "Scrivi il tuo messaggio. Un membro del team ti risponderà qui e riceverai anche una notifica.",
-    "waiting": "Messaggio inviato. Ti risponderemo qui il prima possibile.",
-    "placeholder": "Scrivi un messaggio…",
-    "send": "Invia",
-    "sendFailed": "Impossibile inviare il messaggio. Riprova.",
-    "back": "Torna alle risposte rapide",
-    "openDashboard": "Apri la mia dashboard",
-    "q": {
-      "order": "Dov'è il mio ordine?",
-      "how": "Come funziona?",
-      "safe": "Il mio account è al sicuro?",
-      "payment": "Come pago?",
-      "coaching": "Come funziona il coaching?",
-      "start": "Quando inizia il mio ordine?",
-      "pause": "Posso giocare durante il boost?",
-      "cancel": "Posso annullare e ottenere un rimborso?",
-      "discounts": "Ci sono sconti o cashback?",
-      "booster": "Posso parlare con il mio booster o cambiarlo?",
-      "done": "Come viene completato il mio ordine?",
-      "losses": "E se il booster perde una partita?"
-    },
-    "a": {
-      "order": "Apri la tua dashboard e scegli l'ordine. La sua pagina mostra i progressi in tempo reale, il tuo rango attuale e la chat con il tuo booster.",
-      "how": "Scegli il gioco e il servizio, le opzioni e paga al checkout. La maggior parte degli ordini inizia entro un'ora e segui tutto dalla pagina dell'ordine.",
-      "safe": "Negli ordini Solo le tue credenziali sono salvate cifrate, solo il tuo booster può vederle durante una sessione e ogni accesso viene registrato. Su League of Legends, VPN e Appear Offline sono gratuiti. Il boosting è contro le regole di Riot Games, quindi nessun servizio può promettere rischio zero, ma i nostri booster giocano con attenzione. Preferisci non condividere l'account? Scegli Duo e gioca insieme al tuo booster.",
-      "payment": "Paghi in sicurezza con Stripe, in USD, EUR, GBP o AED. L'ordine viene creato appena il pagamento va a buon fine.",
-      "coaching": "Il coaching si svolge in voce con condivisione schermo, con un coach verificato, da 1 a 10 ore. Non condividi mai le tue credenziali.",
-      "start": "La maggior parte degli ordini inizia entro un'ora dal pagamento, appena un booster prende l'ordine e ha i dati del tuo account.",
-      "pause": "Sì. Metti in pausa l'ordine dalla sua pagina quando vuoi giocare, poi riprendilo quando hai finito. I progressi restano e non viene addebitato nulla. Non giocare in classificata mentre il tuo booster ha una sessione in corso.",
-      "cancel": "Puoi mettere in pausa un ordine in qualsiasi momento dalla sua pagina. Per annullarlo, tocca «Parla con il team» qui sotto e spiegaci il motivo. Il nostro team esamina la richiesta e un annullamento approvato viene rimborsato per la parte di lavoro non ancora svolta. Un rimborso può impiegare da 5 a 10 giorni per apparire.",
-      "discounts": "Sì. Inserisci un codice coupon al checkout se ne hai uno. I tuoi ordini fanno anche guadagnare cashback, da usare in un ordine successivo.",
-      "booster": "La pagina dell'ordine ha una chat privata con il tuo booster, dove potete anche concordare gli orari. Se vuoi un altro booster, chiedi un cambio dalla pagina dell'ordine e il nostro team lo valuterà.",
-      "done": "Il tuo booster completa l'ordine con degli screenshot, visibili nella pagina dell'ordine. Il nostro team li controlla e segna l'ordine come completato. Se qualcosa non va, segnala un problema dalla pagina dell'ordine.",
-      "losses": "In un Win Boost contano solo le vittorie, quindi una sconfitta non riduce il numero di vittorie che ricevi."
-    },
-    "adminText": "Hai effettuato l'accesso come admin. Le chat dei clienti compaiono nella pagina Supporto, dove puoi rispondere.",
-    "adminLink": "Apri Supporto",
-    "more": "Altre domande",
-    "fewer": "Meno domande"
+    "consent": "Apre la nostra chat dal vivo di tawk.to, che usa i propri cookie."
   },
   "Push": {
     "title": "Notifiche del browser",

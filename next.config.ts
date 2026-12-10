@@ -15,7 +15,8 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
  * the app really uses are allowed:
  *  - Supabase (realtime websocket + API) from NEXT_PUBLIC_SUPABASE_URL;
  *  - Stripe (checkout redirect / frames), Google avatars, Riot Data Dragon
- *    images, Sentry error reports, Vercel analytics.
+ *    images, Sentry error reports, Vercel analytics;
+ *  - tawk.to live chat (see TAWK below).
  * Inline scripts and styles stay allowed: Next.js injects inline bootstrap
  * scripts and a nonce would force every page to render dynamically. The
  * policy still blocks scripts, frames and connections to any other origin.
@@ -30,15 +31,21 @@ function supabaseOrigins(): string[] {
     return [];
   }
 }
+/**
+ * tawk.to live chat (components/support/TawkChat.tsx, loaded only after the
+ * visitor opens the chat): script and assets, emoji and file hosts, its
+ * websocket and the widget's frames.
+ */
+const TAWK = "https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://lh3.googleusercontent.com",
-  "font-src 'self' data:",
-  "media-src 'self'",
-  `connect-src 'self' ${[...supabaseOrigins(), "https://*.ingest.sentry.io", "https://*.ingest.de.sentry.io", "https://*.ingest.us.sentry.io", "https://api.stripe.com", "https://ddragon.leagueoflegends.com", "https://vitals.vercel-insights.com", ...(isDev ? ["ws://localhost:*", "http://localhost:*"] : [])].join(" ")}`,
-  "frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com ${TAWK}`,
+  `style-src 'self' 'unsafe-inline' ${TAWK} https://fonts.googleapis.com`,
+  `img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://lh3.googleusercontent.com ${TAWK} https://s3.amazonaws.com`,
+  "font-src 'self' data: https://*.tawk.to https://fonts.gstatic.com",
+  "media-src 'self' https://*.tawk.to",
+  `connect-src 'self' ${[...supabaseOrigins(), "https://*.ingest.sentry.io", "https://*.ingest.de.sentry.io", "https://*.ingest.us.sentry.io", "https://api.stripe.com", "https://ddragon.leagueoflegends.com", "https://vitals.vercel-insights.com", "https://*.tawk.to", "wss://*.tawk.to", ...(isDev ? ["ws://localhost:*", "http://localhost:*"] : [])].join(" ")}`,
+  "frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://*.tawk.to",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
