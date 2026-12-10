@@ -54,7 +54,9 @@ export type NotificationEventType =
   | "STALL_NO_CONTACT"
   | "STALL_WARNING"
   | "STALL_FINAL_WARNING"
-  | "ORDER_AUTO_RELEASED";
+  | "ORDER_AUTO_RELEASED"
+  // Admin "new purchase" alert with its own sound (2026-12-10), stored as PAYMENT_SUCCEEDED.
+  | "ORDER_PAID_ADMIN";
 
 export interface NotificationEventMetadata {
   orderId?: string;
@@ -107,6 +109,7 @@ const NOTIFICATION_STORED_AS = {
   STALL_WARNING: "INACTIVITY_WARNING",
   STALL_FINAL_WARNING: "INACTIVITY_WARNING",
   ORDER_AUTO_RELEASED: "BOOSTER_REMOVED",
+  ORDER_PAID_ADMIN: "PAYMENT_SUCCEEDED",
 } as const;
 
 /** Event types that exist as database NotificationType values. */
@@ -173,6 +176,7 @@ export const NOTIFICATION_TITLES: Record<NotificationEventType, string> = {
   STALL_WARNING: "Order Needs Activity",
   STALL_FINAL_WARNING: "Order Taken Back In 1 Hour",
   ORDER_AUTO_RELEASED: "Order Taken Back",
+  ORDER_PAID_ADMIN: "New Purchase",
 };
 
 export const NOTIFICATION_MESSAGES: Record<NotificationEventType, (metadata?: NotificationEventMetadata) => string> = {
@@ -270,6 +274,8 @@ export const NOTIFICATION_MESSAGES: Record<NotificationEventType, (metadata?: No
           ? `Your booster was inactive, so order #${ref(meta)} is back on the marketplace and a new booster will take it shortly.`
           : `Your booster was inactive, so we took order #${ref(meta)} back. Our team will assign a new booster and keep your progress.`
         : `Order #${ref(meta)} was taken back from its booster after ${String(meta?.hours ?? 24)} hours without activity (${meta?.toPool ? "back in the pool" : "moved to draft for review"}). Fine: ${String(meta?.fine ?? "none")}.${meta?.blocked ? " The booster can no longer take new orders: lift it on their admin page." : ""}`,
+  ORDER_PAID_ADMIN: (meta) =>
+    `Order #${ref(meta)} was just paid${meta?.amountLabel ? `: ${String(meta.amountLabel)}` : ""}${meta?.service ? ` (${String(meta.service)})` : ""}.`,
 };
 
 function ref(meta?: NotificationEventMetadata) {

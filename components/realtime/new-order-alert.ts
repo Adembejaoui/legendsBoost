@@ -258,6 +258,57 @@ export function playAlertSound(): void {
   }
 }
 
+/**
+ * New purchase (admins, 2026-12-10): a cash-register "cha-ching". A short
+ * noise burst (the drawer), then two ringing bell hits, so it never sounds
+ * like the alert chime or the tip notes. Never throws.
+ */
+export function playPurchaseSound(): void {
+  try {
+    if (!unlocked || soundMuted()) return;
+    const ac = audioContext();
+    if (!ac) return;
+    wake(ac);
+    const start = ac.currentTime + 0.02;
+
+    // "cha": 60 ms of filtered noise.
+    const len = Math.floor(ac.sampleRate * 0.06);
+    const buffer = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const noise = ac.createBufferSource();
+    noise.buffer = buffer;
+    const hp = ac.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 3000;
+    const ng = ac.createGain();
+    ng.gain.value = 0.25;
+    noise.connect(hp).connect(ng).connect(ac.destination);
+    noise.start(start);
+
+    // "ching-ching": two bell hits, each a fundamental plus a bright overtone.
+    [0.09, 0.24].forEach((offset, hit) => {
+      const t = start + offset;
+      const base = hit === 0 ? 1975.5 : 2637;
+      [base, base * 2.76].forEach((freq, partial) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const peak = partial === 0 ? 0.3 : 0.08;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + (hit === 0 ? 0.35 : 0.8));
+        osc.connect(gain).connect(ac.destination);
+        osc.start(t);
+        osc.stop(t + 0.85);
+      });
+    });
+  } catch {
+    /* sound is best effort */
+  }
+}
+
 /** Tip received: three bright rising notes ("coin"). Never throws. */
 export function playTipSound(): void {
   try {

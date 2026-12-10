@@ -21,6 +21,7 @@ import type Stripe from "stripe";
 import type { Prisma } from "@/app/generated/prisma/client";
 import { constructWebhookEvent, fromStripeCurrency, getStripe, getWebhookSecret, liveModeAllowed, safeErrorMessage, StripeConfigError } from "@/lib/stripe/server";
 import { postLedger } from "@/lib/finance/ledger";
+import { formatMoney } from "@/lib/money";
 import { reserveBoosterShare, holdEarningsForDispute, releaseDisputeHold } from "@/lib/finance/earnings";
 import { postReversal, reconcileStripeRefund } from "@/lib/finance/refunds";
 import { enqueueOutbox, notifyAdmins, dispatchOutbox } from "./outbox";
@@ -327,6 +328,18 @@ async function applySessionPaid(tx: Tx, s: Stripe.Checkout.Session, eventId: str
       type: "NOTIFY",
       dedupeKey: `payment-succeeded:${payment.id}`,
       payload: { notification: "PAYMENT_SUCCEEDED", recipients: [order.userId], orderId: order.id, actorId: order.userId },
+    },
+    // Admins: "New Purchase" pop-up with its own cha-ching sound (components/realtime/AdminOrderAlert.tsx).
+    {
+      type: "NOTIFY",
+      dedupeKey: `payment-succeeded:${payment.id}:admins`,
+      payload: {
+        notification: "ORDER_PAID_ADMIN",
+        recipients: "ADMINS",
+        orderId: order.id,
+        actorId: order.userId,
+        metadata: { orderId: order.id, amountLabel: formatMoney(amount, currency), service: `${order.gameSlug} / ${order.serviceSlug}` },
+      },
     },
     { type: "EMAIL_ORDER_CONFIRMED", dedupeKey: `order-confirmed-email:${order.id}`, payload: { orderId: order.id } },
     { type: "FETCH_STRIPE_FEE", dedupeKey: `stripe-fee:${payment.id}`, payload: { paymentId: payment.id } },
