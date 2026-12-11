@@ -245,6 +245,7 @@
     "guestEmailTaken": "Den här e-postadressen har redan ett konto. Logga in för att fortsätta.",
     "guestHaveAccount": "Har du redan ett konto?",
     "guestSignIn": "Logga in",
+    "guestOrSignInWith": "Eller logga in med",
     "guestEmailNotAllowed": "Den här e-postadressen kan inte användas för beställningar. Använd en annan.",
     "accountTitle": "Den här e-postadressen har redan ett konto",
     "accountText": "Ange lösenordet för att logga in och betala. Du kan också fortsätta utan att logga in: beställningen läggs till på det kontot.",

@@ -33,6 +33,7 @@ import { getTier } from '@/lib/catalog/rank-systems'
 import { getCheckoutConfig, getCheckoutOptionsForMode } from '@/lib/config/checkout-options'
 import { formatMoney } from '@/lib/money'
 import { evaluateOrderEligibility } from '@/lib/orders/order-eligibility'
+import { OAuthButtons, type OAuthProvider } from '@/components/auth/oauth-buttons'
 import { newIdempotencyKey, patchCheckout, readCheckout, type StoredCheckout } from '@/lib/checkout/session-state'
 import { PREFERRED_BOOSTER_KEY } from '@/components/boosters/ChooseBoosterButton'
 import { redirectToStripeCheckout } from '@/lib/checkout/redirect'
@@ -143,6 +144,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
   const [accountPassword, setAccountPassword] = useState('')
   const [accountError, setAccountError] = useState<string | null>(null)
   const [accountBusy, setAccountBusy] = useState(false)
+  const [oauthLoading, setOauthLoading] = useState<OAuthProvider | null>(null)
   // Bumped to force a new live quote for an unchanged configuration (e.g. after a 409 price change).
   const [quoteNonce, setQuoteNonce] = useState(0)
   // Synchronous guard: a second click arrives before React re-renders the disabled button.
@@ -948,6 +950,21 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
                 {t('guestSignIn')}
               </Link>
             </p>
+            <div className="pt-1.5">
+              <p className="mb-1.5 text-[11px] text-zinc-500">{t('guestOrSignInWith')}</p>
+              {/* Signing in brings the visitor back to this page; the configuration is kept in sessionStorage. */}
+              <OAuthButtons
+                compact
+                busy={busy || oauthLoading !== null}
+                loading={oauthLoading}
+                callbackUrl={typeof window === 'undefined' ? undefined : window.location.pathname + window.location.search}
+                onStart={(p) => setOauthLoading(p)}
+                onError={(m) => {
+                  setOauthLoading(null)
+                  setErrorMsg(m)
+                }}
+              />
+            </div>
           </div>
         ) : null}
         {signInRequired ? (

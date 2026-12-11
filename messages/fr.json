@@ -245,6 +245,7 @@
     "guestEmailTaken": "Cet e-mail a déjà un compte. Connectez-vous pour continuer.",
     "guestHaveAccount": "Vous avez déjà un compte ?",
     "guestSignIn": "Se connecter",
+    "guestOrSignInWith": "Ou connectez-vous avec",
     "guestEmailNotAllowed": "Cet e-mail ne peut pas être utilisé pour commander. Veuillez utiliser un autre e-mail.",
     "accountTitle": "Cet e-mail a déjà un compte",
     "accountText": "Saisissez son mot de passe pour vous connecter et payer. Vous pouvez aussi continuer sans vous connecter : la commande est ajoutée à ce compte.",

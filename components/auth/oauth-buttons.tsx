@@ -30,11 +30,17 @@ export function OAuthButtons({
   loading,
   onStart,
   onError,
+  callbackUrl,
+  compact = false,
 }: {
   busy: boolean;
   loading: string | null;
   onStart: (provider: OAuthProvider) => void;
   onError: (message: string) => void;
+  /** Where to come back after signing in (default: the page's ?callbackUrl=). */
+  callbackUrl?: string;
+  /** Side-by-side smaller buttons (checkout). */
+  compact?: boolean;
 }) {
   const t = useTranslations("Auth");
   const [discord, setDiscord] = useState(false);
@@ -54,22 +60,25 @@ export function OAuthButtons({
   async function go(provider: OAuthProvider) {
     onStart(provider);
     try {
-      await signIn(provider, { callbackUrl: safeCallbackPath(new URLSearchParams(window.location.search).get("callbackUrl")) });
+      await signIn(provider, {
+        callbackUrl: safeCallbackPath(callbackUrl ?? new URLSearchParams(window.location.search).get("callbackUrl")),
+      });
     } catch {
       onError(t(provider === "google" ? "googleFailed" : "discordFailed"));
     }
   }
 
+  const cls = compact ? `${buttonClass} h-9 min-w-0 flex-1 text-xs` : buttonClass;
   return (
-    <div className="space-y-2.5">
-      <Button type="button" variant="outline" className={buttonClass} disabled={busy} onClick={() => void go("google")}>
+    <div className={compact ? "flex gap-2" : "space-y-2.5"}>
+      <Button type="button" variant="outline" className={cls} disabled={busy} onClick={() => void go("google")}>
         {loading === "google" ? <Spinner /> : <GoogleIcon />}
-        {t("google")}
+        {compact ? "Google" : t("google")}
       </Button>
       {discord ? (
-        <Button type="button" variant="outline" className={buttonClass} disabled={busy} onClick={() => void go("discord")}>
+        <Button type="button" variant="outline" className={cls} disabled={busy} onClick={() => void go("discord")}>
           {loading === "discord" ? <Spinner /> : <DiscordIcon />}
-          {t("discord")}
+            {compact ? "Discord" : t("discord")}
         </Button>
       ) : null}
     </div>

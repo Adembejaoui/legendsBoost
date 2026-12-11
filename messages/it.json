@@ -245,6 +245,7 @@
     "guestEmailTaken": "Questa email ha già un account. Accedi per continuare.",
     "guestHaveAccount": "Hai già un account?",
     "guestSignIn": "Accedi",
+    "guestOrSignInWith": "Oppure accedi con",
     "guestEmailNotAllowed": "Questa email non può essere usata per gli ordini. Usa un'altra email.",
     "accountTitle": "Questa email ha già un account",
     "accountText": "Inserisci la password per accedere e pagare. Puoi anche continuare senza accedere: l'ordine viene aggiunto a quell'account.",

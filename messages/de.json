@@ -245,6 +245,7 @@
     "guestEmailTaken": "Für diese E-Mail gibt es schon ein Konto. Melde dich an, um fortzufahren.",
     "guestHaveAccount": "Du hast schon ein Konto?",
     "guestSignIn": "Anmelden",
+    "guestOrSignInWith": "Oder anmelden mit",
     "guestEmailNotAllowed": "Diese E-Mail kann nicht für Bestellungen verwendet werden. Bitte nutze eine andere E-Mail.",
     "accountTitle": "Für diese E-Mail gibt es schon ein Konto",
     "accountText": "Gib das Passwort ein, um dich anzumelden und zu bezahlen. Du kannst auch ohne Anmeldung fortfahren: Die Bestellung wird diesem Konto hinzugefügt.",

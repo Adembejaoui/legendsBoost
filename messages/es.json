@@ -245,6 +245,7 @@
     "guestEmailTaken": "Este correo ya tiene una cuenta. Inicia sesión para continuar.",
     "guestHaveAccount": "¿Ya tienes una cuenta?",
     "guestSignIn": "Iniciar sesión",
+    "guestOrSignInWith": "O inicia sesión con",
     "guestEmailNotAllowed": "Este correo no se puede usar para pedidos. Usa otro correo.",
     "accountTitle": "Este correo ya tiene una cuenta",
     "accountText": "Introduce su contraseña para iniciar sesión y pagar. También puedes continuar sin iniciar sesión: el pedido se añade a esa cuenta.",

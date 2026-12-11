@@ -245,6 +245,7 @@
     "guestEmailTaken": "This email already has an account. Sign in to continue.",
     "guestHaveAccount": "Already have an account?",
     "guestSignIn": "Sign in",
+    "guestOrSignInWith": "Or sign in with",
     "guestEmailNotAllowed": "This email cannot be used for orders. Please use another email.",
     "accountTitle": "This email already has an account",
     "accountText": "Enter its password to sign in and pay. You can also continue without signing in: the order is added to that account.",
