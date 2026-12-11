@@ -20,6 +20,7 @@ export const OLD_SITE_REDIRECTS: Record<string, string> = {
   "/tft-placement-matchesl": "/games/teamfight-tactics/services/placement-boost",
   // Other pages
   "/privacy-policy-2": "/privacy",
+  "/privacy-policy": "/privacy",
   "/terms-of-service": "/terms",
   "/reviews": "/about",
   "/booster-application": "/dashboard/customer/become-booster",
