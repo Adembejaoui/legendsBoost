@@ -21,6 +21,13 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: h.push }) }));
 vi.mock("next/image", () => ({ default: (p: any) => React.createElement("img", { src: p.src, alt: p.alt }) }));
 vi.mock("next/link", () => ({ default: (p: any) => React.createElement("a", { href: p.href, className: p.className }, p.children) }));
 vi.mock("@/lib/checkout/redirect", () => ({ redirectToStripeCheckout: h.redirect }));
+// The site wraps pages in next-auth's SessionProvider; here the customer is signed in
+// (guest checkout, which needs no session, is covered by payments/guest-checkout.test.ts).
+vi.mock("next-auth/react", () => ({
+  useSession: () => ({ status: "authenticated", data: { user: {} }, update: vi.fn() }),
+  signIn: vi.fn(),
+  getProviders: vi.fn(async () => ({})),
+}));
 
 import { ServiceConfiguratorNew } from "@/components/service-configurator/ServiceConfiguratorNew";
 import { gameServices } from "@/lib/catalog/game-services";
