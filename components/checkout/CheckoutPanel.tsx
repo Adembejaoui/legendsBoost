@@ -22,7 +22,7 @@
  */
 import type { CheckoutMode, CheckoutOption, ChampionsRolesConfig } from '@/lib/config/checkout-options'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSession } from 'next-auth/react'
+import { signIn, useSession } from 'next-auth/react'
 import { Link } from "@/i18n/navigation";
 import Image from 'next/image'
 import { ArrowRight, Loader2, Lock, ShoppingCart, User, UserRound, Users } from 'lucide-react'
@@ -134,10 +134,15 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
   })
   const [needsSignIn, setNeedsSignIn] = useState(false)
   // Guest checkout (not signed in): the email that gets the account and its password.
-  const { status: authStatus } = useSession()
+  const { status: authStatus, update: refreshSession } = useSession()
   const isGuest = authStatus === 'unauthenticated'
   const [guestEmail, setGuestEmail] = useState('')
   const [guestEmailTaken, setGuestEmailTaken] = useState(false)
+  // The email has an account: popup asking for its password (or continue without signing in).
+  const [accountPrompt, setAccountPrompt] = useState(false)
+  const [accountPassword, setAccountPassword] = useState('')
+  const [accountError, setAccountError] = useState<string | null>(null)
+  const [accountBusy, setAccountBusy] = useState(false)
   // Bumped to force a new live quote for an unchanged configuration (e.g. after a 409 price change).
   const [quoteNonce, setQuoteNonce] = useState(0)
   // Synchronous guard: a second click arrives before React re-renders the disabled button.
@@ -364,12 +369,13 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     return { res, data }
   }
 
-  async function createGuestOrder(attempt: NonNullable<StoredCheckout['attempt']>, expected: ServerQuote) {
+  async function createGuestOrder(attempt: NonNullable<StoredCheckout['attempt']>, expected: ServerQuote, attachToExisting = false) {
     const res = await fetch('/api/orders/guest', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.key },
       body: JSON.stringify({
         email: guestEmail.trim(),
+        ...(attachToExisting ? { attachToExisting: true } : {}),
         order: {
           ...payload,
           ...(chosenBooster ? { preferredBoosterId: chosenBooster } : {}),
@@ -381,7 +387,12 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     return { res, data }
   }
 
-  async function continueToPayment() {
+  /**
+   * asAccount: just signed in from the popup (the session hook may not have caught up yet).
+   * attachToExisting: "continue without signing in" on an email that has an account.
+   */
+  async function continueToPayment(opts: { asAccount?: boolean; attachToExisting?: boolean } = {}) {
+    const guest = isGuest && !opts.asAccount
     if (busyRef.current) return
     busyRef.current = true
     setErrorMsg(null)
@@ -389,7 +400,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     // 1. Validate.
     if (!canOrder) return fail(offer.purchase?.reason === 'unpriced' ? t('unpriced') : t('notPurchasable'))
     if (blockers.length) return fail(t('complete', { fields: blockers.join(', ') }))
-    if (isGuest && !GUEST_EMAIL_PATTERN.test(guestEmail.trim())) return fail(t('guestEmailInvalid'))
+    if (guest && !GUEST_EMAIL_PATTERN.test(guestEmail.trim())) return fail(t('guestEmailInvalid'))
 
     try {
       // 2. Quote for exactly this configuration (fresh, or refreshed now).
@@ -408,25 +419,29 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
 
       // 3. Create (or replay) the order. The key is bound to request + shown total.
       setPhase('creating')
-      const attemptBody = JSON.stringify({ payloadJson, total: q.totalAmount, currency: q.currency, ...(isGuest ? { guest: guestEmail.trim().toLowerCase() } : {}) })
+      const attemptBody = JSON.stringify({ payloadJson, total: q.totalAmount, currency: q.currency, ...(guest ? { guest: guestEmail.trim().toLowerCase() } : {}) })
       let attempt = attemptRef.current
       if (!attempt || attempt.payloadJson !== attemptBody) attempt = { key: newIdempotencyKey(), payloadJson: attemptBody }
       attemptRef.current = attempt
       remember({ attempt })
 
-      if (isGuest) {
+      if (guest) {
         // 3+4 in one call: guest account for this email, order, Stripe session.
-        let { res, data } = await createGuestOrder(attempt, q)
+        let { res, data } = await createGuestOrder(attempt, q, opts.attachToExisting === true)
         if (res.status === 409 && data.code === 'STALE_ATTEMPT') {
           attempt = { key: newIdempotencyKey(), payloadJson: attemptBody }
           attemptRef.current = attempt
           remember({ attempt })
-          ;({ res, data } = await createGuestOrder(attempt, q))
+          ;({ res, data } = await createGuestOrder(attempt, q, opts.attachToExisting === true))
         }
         if (res.status === 409 && data.code === 'EMAIL_HAS_ACCOUNT') {
           setGuestEmailTaken(true)
+          setAccountPassword('')
+          setAccountError(null)
+          setAccountPrompt(true)
           return fail(t('guestEmailTaken'))
         }
+        if (res.status === 409 && data.code === 'EMAIL_NOT_ALLOWED') return fail(t('guestEmailNotAllowed'))
         if (res.status === 409) {
           setQuoteResult(null)
           setQuoteNonce((n) => n + 1)
@@ -488,6 +503,29 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
       redirectToStripeCheckout(coData.url)
     } catch {
       fail(t('network'))
+    }
+  }
+
+  async function signInFromPrompt() {
+    if (accountBusy) return
+    setAccountBusy(true)
+    setAccountError(null)
+    try {
+      const r = await signIn('credentials', { email: guestEmail.trim(), password: accountPassword, redirect: false })
+      if (!r || r.error || !r.ok) {
+        setAccountError(r?.error === 'RATE_LIMITED' ? t('accountTooMany') : t('accountWrongPassword'))
+        return
+      }
+      await refreshSession().catch(() => null)
+      setAccountPrompt(false)
+      setGuestEmailTaken(false)
+      setAccountPassword('')
+      attemptRef.current = undefined
+      void continueToPayment({ asAccount: true })
+    } catch {
+      setAccountError(t('accountWrongPassword'))
+    } finally {
+      setAccountBusy(false)
     }
   }
 
@@ -800,6 +838,80 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
           {lastCouponError ? <p role="alert" className="mt-1 text-xs text-amber-300">{lastCouponError}</p> : null}
         </div>
 
+        {accountPrompt ? (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4" role="presentation" onClick={() => !accountBusy && setAccountPrompt(false)}>
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="account-prompt-title"
+              className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#111319] p-5 text-sm text-zinc-300 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 id="account-prompt-title" className="text-base font-bold text-white">
+                {t('accountTitle')}
+              </h2>
+              <p className="mt-1 break-all text-xs text-zinc-400">{guestEmail.trim()}</p>
+              <p className="mt-3 leading-relaxed">{t('accountText')}</p>
+              <form
+                className="mt-4 space-y-2"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  void signInFromPrompt()
+                }}
+              >
+                <label htmlFor="account-password" className="block text-xs font-medium text-zinc-300">
+                  {t('accountPassword')}
+                </label>
+                <input
+                  id="account-password"
+                  type="password"
+                  autoComplete="current-password"
+                  autoFocus
+                  value={accountPassword}
+                  onChange={(e) => {
+                    setAccountPassword(e.target.value)
+                    setAccountError(null)
+                  }}
+                  disabled={accountBusy}
+                  className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-white/30"
+                />
+                {accountError ? (
+                  <p role="alert" className="text-xs text-amber-300">
+                    {accountError}
+                  </p>
+                ) : null}
+                <button
+                  type="submit"
+                  disabled={accountBusy || !accountPassword}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 font-bold text-white hover:bg-orange-400 disabled:opacity-50"
+                >
+                  {accountBusy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Lock className="size-4" aria-hidden />}
+                  {t('accountSignInPay')}
+                </button>
+              </form>
+              <button
+                type="button"
+                disabled={accountBusy}
+                onClick={() => {
+                  setAccountPrompt(false)
+                  void continueToPayment({ attachToExisting: true })
+                }}
+                className="mt-2 w-full rounded-xl border border-white/15 px-4 py-2.5 font-semibold text-zinc-100 hover:bg-white/5 disabled:opacity-50"
+              >
+                {t('accountContinue')}
+              </button>
+              <p className="mt-2 text-[11px] leading-snug text-zinc-500">{t('accountContinueHint')}</p>
+              <div className="mt-3 flex justify-between text-xs">
+                <Link href="/forgot-password" className="text-zinc-400 underline underline-offset-2 hover:text-zinc-200">
+                  {t('accountForgot')}
+                </Link>
+                <button type="button" onClick={() => setAccountPrompt(false)} disabled={accountBusy} className="text-zinc-400 hover:text-zinc-200">
+                  {t('accountCancel')}
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
         {isGuest && !signInRequired ? (
           <div className="mb-3 space-y-1.5">
             <label htmlFor="guest-email" className="block text-xs font-medium text-zinc-300">
@@ -823,9 +935,9 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
             {guestEmailTaken ? (
               <p role="alert" className="text-xs text-amber-300">
                 {t('guestEmailTaken')}{' '}
-                <Link href={loginHref()} className="font-semibold underline underline-offset-2">
-                  {t('guestSignIn')}
-                </Link>
+                <button type="button" onClick={() => setAccountPrompt(true)} className="font-semibold underline underline-offset-2">
+                  {t('accountOpen')}
+                </button>
               </p>
             ) : (
               <p className="text-[11px] leading-snug text-zinc-500">{t('guestEmailHint')}</p>

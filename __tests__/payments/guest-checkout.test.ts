@@ -63,12 +63,12 @@ const orderBody = {
   riskAccepted: true,
 };
 
-function guestRequest(email: string, key = uid("guest-idem-key")) {
+function guestRequest(email: string, key = uid("guest-idem-key"), extra: Record<string, unknown> = {}) {
   return guestOrder(
     new Request("http://t/api/orders/guest", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Idempotency-Key": key, "x-forwarded-for": `10.0.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` },
-      body: JSON.stringify({ email, order: orderBody }),
+      body: JSON.stringify({ email, order: orderBody, ...extra }),
     }) as unknown as NextRequest
   );
 }
@@ -136,6 +136,7 @@ describe("guest checkout", () => {
     const status = await ok.json();
     expect(status.paid).toBe(true);
     expect(status.guestEmail).toBe(maskEmail(email.toLowerCase()));
+    expect(status.guestKind).toBe("new");
 
     // Sent once, even if the outbox runs again.
     await dispatchOutbox({ limit: 50 });
@@ -147,20 +148,54 @@ describe("guest checkout", () => {
     expect((await again.json()).code).toBe("EMAIL_HAS_ACCOUNT");
   });
 
-  it("refuses an email that already has an account (password or Google / Discord)", async () => {
-    const withPassword = await seedUser("CUSTOMER");
-    await prisma.user.update({ where: { id: withPassword.id }, data: { passwordHash: await hashPassword("secret-123") } });
-    const r1 = await guestRequest(`${withPassword.id}@t.test`);
+  it("asks for the password when the email has an account, and can add the order to it without signing in", async () => {
+    const owner = await seedUser("CUSTOMER");
+    const hash = await hashPassword("secret-123");
+    await prisma.user.update({ where: { id: owner.id }, data: { passwordHash: hash } });
+    const email = `${owner.id}@t.test`;
+
+    // First try: the checkout must ask for the password.
+    const r1 = await guestRequest(email);
     expect(r1.status).toBe(409);
     expect((await r1.json()).code).toBe("EMAIL_HAS_ACCOUNT");
+    expect(await prisma.order.count({ where: { userId: owner.id } })).toBe(0);
+
+    // "Continue without signing in": the order goes to that account.
+    const r2 = await guestRequest(email, uid("guest-idem-key"), { attachToExisting: true });
+    expect(r2.status).toBe(201);
+    const { order } = await r2.json();
+    expect((await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).userId).toBe(owner.id);
+
+    const payment = await payGuestOrder(order.id);
+    // The owner is told to sign in and check it; the password is untouched.
+    const mails = h.emails.filter((m) => m.to === email);
+    expect(mails.map((m) => m.subject)).toContain("A new order was placed with your email");
+    expect(mails.map((m) => m.subject)).not.toContain("Your LegendsBoost account");
+    expect((await prisma.user.findUniqueOrThrow({ where: { id: owner.id } })).passwordHash).toBe(hash);
+
+    const status = await (
+      await paymentStatus(new Request(`http://t/api/orders/${order.id}/payment?session_id=${payment.stripeCheckoutSessionId}`), { params: Promise.resolve({ orderId: order.id }) })
+    ).json();
+    expect(status.guestKind).toBe("existing");
+
+    // A normal paid order of that customer sends no such email.
+    h.emails = [];
+    const { createPaidOrder } = await import("../support/payment-fixtures");
+    await createPaidOrder(owner.id);
+    await dispatchOutbox({ limit: 50 });
+    expect(h.emails.map((m) => m.subject)).not.toContain("A new order was placed with your email");
+  });
+
+  it("never uses booster or admin emails, even without signing in", async () => {
+    const booster = await seedUser("BOOSTER");
+    const r = await guestRequest(`${booster.id}@t.test`, uid("guest-idem-key"), { attachToExisting: true });
+    expect(r.status).toBe(409);
+    expect((await r.json()).code).toBe("EMAIL_NOT_ALLOWED");
 
     const withGoogle = await seedUser("CUSTOMER");
     await prisma.account.create({ data: { userId: withGoogle.id, type: "oauth", provider: "google", providerAccountId: uid("g") } });
-    expect((await guestRequest(`${withGoogle.id}@t.test`)).status).toBe(409);
-
-    const booster = await seedUser("BOOSTER");
-    expect((await guestRequest(`${booster.id}@t.test`)).status).toBe(409);
-    expect(await prisma.order.count({ where: { userId: { in: [withPassword.id, withGoogle.id, booster.id] } } })).toBe(0);
+    expect((await (await guestRequest(`${withGoogle.id}@t.test`)).json()).code).toBe("EMAIL_HAS_ACCOUNT");
+    expect(await prisma.order.count({ where: { userId: booster.id } })).toBe(0);
   });
 
   it("reuses the guest account of an unpaid earlier attempt", async () => {
@@ -177,7 +212,7 @@ describe("guest checkout", () => {
     await payGuestOrder(body.order.id);
     const user = await prisma.user.findUniqueOrThrow({ where: { email } });
     expect(user.passwordHash).toBeNull();
-    const row = await prisma.outboxEvent.findFirstOrThrow({ where: { dedupeKey: `guest-account:${user.id}` } });
+    const row = await prisma.outboxEvent.findFirstOrThrow({ where: { dedupeKey: `guest-account:${body.order.id}` } });
     expect(row.status).toBe("PENDING");
     expect(row.lastError).toContain("not accepted");
 

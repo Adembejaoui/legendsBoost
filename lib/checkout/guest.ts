@@ -10,11 +10,16 @@
  *     sign in to follow the order and use the dashboard.
  *
  * A guest account is a CUSTOMER with no password and no Google / Discord
- * sign-in. Once its password is sent it is an ordinary account, and buying
- * with that email again requires signing in. An email that already belongs to
- * a real account is refused (EMAIL_HAS_ACCOUNT): nobody can place orders in
- * someone else's account. The password is never stored in clear: it only
- * exists in the email; the database keeps the bcrypt hash.
+ * sign-in. Once its password is sent it is an ordinary account.
+ *
+ * Email that already has a customer account (decision 2026-12-11): the
+ * checkout first answers EMAIL_HAS_ACCOUNT and asks for that account's
+ * password (signing in). The visitor may instead continue without signing
+ * in (attachToExisting): the order is added to that account, and once it is
+ * paid the account owner gets an email asking them to sign in and check it
+ * (order event GUEST_CHECKOUT_EXISTING_ACCOUNT). Booster and admin emails are
+ * never usable here. The password is never stored in clear: it only exists in
+ * the email; the database keeps the bcrypt hash.
  */
 import { randomInt } from "crypto";
 import { z } from "zod";
@@ -25,8 +30,11 @@ import { logger } from "@/lib/logger";
 
 export const guestEmailSchema = z.string().trim().toLowerCase().email().max(254);
 
+/** Order event marking a guest checkout placed on an existing account. */
+export const EXISTING_ACCOUNT_EVENT = "GUEST_CHECKOUT_EXISTING_ACCOUNT";
+
 export class GuestCheckoutError extends Error {
-  constructor(message: string, public readonly status: number, public readonly code: "EMAIL_HAS_ACCOUNT" | "INVALID_EMAIL") {
+  constructor(message: string, public readonly status: number, public readonly code: "EMAIL_HAS_ACCOUNT" | "EMAIL_NOT_ALLOWED" | "INVALID_EMAIL") {
     super(message);
     this.name = "GuestCheckoutError";
   }
@@ -41,8 +49,16 @@ export function isGuestAccount(u: UserLike): boolean {
 
 const guestSelect = { id: true, passwordHash: true, deletedAt: true, role: true, _count: { select: { accounts: true } } } as const;
 
-/** The guest account for this email (created if new). Throws when the email has a real account. */
-export async function resolveGuestCustomer(rawEmail: string): Promise<string> {
+/**
+ * The account that receives a guest order for this email: its guest account
+ * (created if new), or, with attachToExisting, the customer account that
+ * already uses it. Throws EMAIL_HAS_ACCOUNT so the checkout can ask for the
+ * password first, and EMAIL_NOT_ALLOWED for booster / admin / deleted accounts.
+ */
+export async function resolveGuestCustomer(
+  rawEmail: string,
+  opts: { attachToExisting?: boolean } = {}
+): Promise<{ userId: string; existingAccount: boolean }> {
   const parsed = guestEmailSchema.safeParse(rawEmail);
   if (!parsed.success) throw new GuestCheckoutError("Please enter a valid email address.", 400, "INVALID_EMAIL");
   const email = parsed.data;
@@ -50,7 +66,11 @@ export async function resolveGuestCustomer(rawEmail: string): Promise<string> {
   for (let attempt = 0; attempt < 2; attempt++) {
     const existing = await prisma.user.findUnique({ where: { email }, select: guestSelect });
     if (existing) {
-      if (isGuestAccount(existing)) return existing.id;
+      if (isGuestAccount(existing)) return { userId: existing.id, existingAccount: false };
+      if (existing.deletedAt || (existing.role ?? "CUSTOMER") !== "CUSTOMER") {
+        throw new GuestCheckoutError("This email cannot be used for orders. Please use another email.", 409, "EMAIL_NOT_ALLOWED");
+      }
+      if (opts.attachToExisting) return { userId: existing.id, existingAccount: true };
       throw new GuestCheckoutError("This email already has an account. Sign in to continue.", 409, "EMAIL_HAS_ACCOUNT");
     }
     try {
@@ -58,7 +78,7 @@ export async function resolveGuestCustomer(rawEmail: string): Promise<string> {
         data: { email, role: "CUSTOMER", customerProfile: { create: {} } },
         select: { id: true },
       });
-      return user.id;
+      return { userId: user.id, existingAccount: false };
     } catch (e) {
       // Two requests for the same new email: the other one created it, read it again.
       if ((e as { code?: string } | null)?.code !== "P2002") throw e;
@@ -98,14 +118,38 @@ export function guestAccountEmail(to: string, password: string, orderId: string)
   };
 }
 
+export function existingAccountOrderEmail(to: string, orderId: string) {
+  return {
+    to,
+    subject: "A new order was placed with your email",
+    text: [
+      "Someone placed and paid an order on LegendsBoost using your email address, without signing in. The order was added to your account.",
+      "Sign in to check the order, follow its progress and chat with your booster.",
+      "If you did not place this order, contact our support from your account.",
+    ].join("\n\n"),
+    action: { label: "Sign in and check the order", url: `${appUrl()}/login?callbackUrl=${encodeURIComponent(`/dashboard/${orderId}`)}` },
+  };
+}
+
 /**
  * Outbox handler (EMAIL_GUEST_ACCOUNT, queued when a payment is confirmed).
- * Does nothing unless the account is still a guest account. Throws when the
- * email provider refused, so the outbox retries with a new password.
+ *  - Guest account: set a password and email it. Throws when the email
+ *    provider refused, so the outbox retries with a new password.
+ *  - Existing account the order was added to without signing in: email the
+ *    owner to sign in and check it.
+ *  - Any other order: nothing.
  */
 export async function sendGuestAccountEmail(userId: string, orderId: string): Promise<void> {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { ...guestSelect, email: true } });
-  if (!user || !isGuestAccount(user)) return;
+  if (!user) return;
+  if (!isGuestAccount(user)) {
+    if (user.deletedAt) return;
+    const placedAsGuest = await prisma.orderEvent.findFirst({ where: { orderId, type: EXISTING_ACCOUNT_EVENT, order: { userId } }, select: { id: true } });
+    if (!placedAsGuest) return;
+    const { sent } = await sendEmail(existingAccountOrderEmail(user.email, orderId));
+    if (!sent && emailConfigured()) throw new Error("Existing account order email not accepted");
+    return;
+  }
 
   const password = generatePassword();
   const passwordHash = await hashPassword(password);

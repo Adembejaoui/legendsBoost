@@ -290,14 +290,17 @@ export async function getOrderPaymentStatus(userId: string | null, role: string 
   });
   if (!order) return null;
   let guestEmail: string | null = null;
+  let guestKind: "new" | "existing" | null = null;
   if (userId) {
     if (role !== "ADMIN" && order.userId !== userId) return null;
   } else {
     if (!stripeSessionId || stripeSessionId.length > 255) return null;
     const match = await prisma.payment.findFirst({ where: { orderId, stripeCheckoutSessionId: stripeSessionId }, select: { id: true } });
     if (!match) return null;
-    const { maskEmail } = await import("@/lib/checkout/guest");
+    const { EXISTING_ACCOUNT_EVENT, maskEmail } = await import("@/lib/checkout/guest");
     guestEmail = order.user?.email ? maskEmail(order.user.email) : null;
+    const onExisting = await prisma.orderEvent.findFirst({ where: { orderId, type: EXISTING_ACCOUNT_EVENT }, select: { id: true } });
+    guestKind = onExisting ? "existing" : "new";
   }
   const latest = order.payments[0] ?? null;
   return {
@@ -312,7 +315,9 @@ export async function getOrderPaymentStatus(userId: string | null, role: string 
     canPay: order.status === "AWAITING_PAYMENT" && order.paymentVerifiedAt === null && order.pricingSnapshot !== null && latest?.status !== "PROCESSING",
     /** What was bought, for the success page; only once the payment is confirmed. */
     summary: order.paymentVerifiedAt !== null ? buildOrderSummary(order) : null,
-    /** Guest checkout only: where the password was sent ("a•••@gmail.com"). */
+    /** Guest checkout only: the order's account email, masked ("a•••@gmail.com"). */
     guestEmail,
+    /** Guest checkout only: "new" = a password was emailed; "existing" = added to an account that already used this email. */
+    guestKind,
   };
 }

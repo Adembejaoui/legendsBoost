@@ -5,11 +5,12 @@ import { orderRequestSchema } from '@/lib/pricing/order-input'
 import { createOrderForCustomer, IDEMPOTENCY_KEY_PATTERN, OrderCreationError } from '@/lib/orders/order-creation.service'
 import { toPublicOrder } from '@/lib/orders/public-order'
 import { closeStaleCheckoutHolds, CheckoutError, createCheckoutForOrder } from '@/lib/payments/checkout.service'
-import { GuestCheckoutError, guestEmailSchema, resolveGuestCustomer } from '@/lib/checkout/guest'
+import { EXISTING_ACCOUNT_EVENT, GuestCheckoutError, guestEmailSchema, resolveGuestCustomer } from '@/lib/checkout/guest'
+import prisma from '@/lib/prisma'
 import { clientIp, LIMITS, sharedRateLimit } from '@/lib/security/shared-rate-limit'
 import { logger } from '@/lib/logger'
 
-const bodySchema = z.object({ email: z.string().max(320), order: z.unknown() }).strict()
+const bodySchema = z.object({ email: z.string().max(320), order: z.unknown(), attachToExisting: z.boolean().optional() }).strict()
 
 /**
  * Guest checkout: buy without an account, with just an email
@@ -17,7 +18,9 @@ const bodySchema = z.object({ email: z.string().max(320), order: z.unknown() }).
  * account and starts Stripe Checkout in one call; answers { order, url }.
  * The same rules as POST /api/orders apply (server price, strict body,
  * Idempotency-Key, optional expectedTotal). 409 { code: "EMAIL_HAS_ACCOUNT" }
- * when the email belongs to a real account: the visitor must sign in.
+ * when the email belongs to a customer account: the checkout asks for its
+ * password, or the visitor resends with attachToExisting: true to add the
+ * order to that account without signing in (the owner is emailed once paid).
  */
 export async function POST(req: NextRequest) {
   try {
@@ -43,12 +46,21 @@ export async function POST(req: NextRequest) {
     ])
     if (!byIp.success || !byEmail.success) return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 })
 
-    const customerId = await resolveGuestCustomer(email.data)
+    const { userId: customerId, existingAccount } = await resolveGuestCustomer(email.data, { attachToExisting: body.data.attachToExisting === true })
     await closeStaleCheckoutHolds(customerId).catch(() => 0)
     const { order: created, replayed } = await createOrderForCustomer(customerId, order.data, idempotencyKey)
     // Same key as an order that is already paid or closed: the client starts over with a new key.
     if (replayed && (created.status !== 'AWAITING_PAYMENT' || created.paymentVerifiedAt)) {
       return NextResponse.json({ error: 'This checkout has ended. Please try again.', code: 'STALE_ATTEMPT' }, { status: 409 })
+    }
+    if (existingAccount) {
+      // Remembered on the order: once paid, the account owner is asked to sign in and check it.
+      const marked = await prisma.orderEvent.findFirst({ where: { orderId: created.id, type: EXISTING_ACCOUNT_EVENT }, select: { id: true } })
+      if (!marked) {
+        await prisma.orderEvent.create({
+          data: { orderId: created.id, type: EXISTING_ACCOUNT_EVENT, message: 'Placed at checkout with this account\'s email, without signing in' },
+        })
+      }
     }
     const pay = await createCheckoutForOrder(customerId, created.id)
 

@@ -21,8 +21,10 @@ interface PaymentStatus {
   canPay: boolean
   /** Present once the payment is confirmed. */
   summary: OrderSummary | null
-  /** Guest checkout: where the account password is emailed. */
+  /** Guest checkout: the account email, masked. */
   guestEmail?: string | null
+  /** Guest checkout: "new" account (password emailed) or an "existing" one. */
+  guestKind?: 'new' | 'existing' | null
 }
 
 const POLL_MS = 2500
@@ -137,7 +139,7 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
     return (
       <>
         <SiteHeader />
-        {status.guestEmail ? <GuestAccountNotice orderId={orderId} email={status.guestEmail} /> : null}
+        {status.guestEmail ? <GuestAccountNotice orderId={orderId} email={status.guestEmail} existing={status.guestKind === 'existing'} /> : null}
         <OrderConfirmed orderId={orderId} summary={status.summary} />
         <SiteFooter />
       </>
@@ -172,15 +174,23 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
 }
 
 /** Guest checkout: the account and its password are on their way by email. */
-function GuestAccountNotice({ orderId, email }: { orderId: string; email: string }) {
+function GuestAccountNotice({ orderId, email, existing }: { orderId: string; email: string; existing: boolean }) {
   return (
     <div className="px-5 pt-8">
       <div role="status" className="mx-auto flex max-w-3xl flex-col gap-3 rounded-xl border border-violet-400/30 bg-violet-500/10 p-4 text-sm text-zinc-200 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          <span className="font-semibold text-white">Your account is ready.</span> We emailed your password to{' '}
-          <span className="font-semibold text-white">{email}</span>. Sign in with it to follow your order and chat with your booster. Check your spam folder if you
-          don&apos;t see it within a few minutes.
-        </p>
+        {existing ? (
+          <p>
+            <span className="font-semibold text-white">Order added to your account.</span> The order was added to the account that uses{' '}
+            <span className="font-semibold text-white">{email}</span>, and we emailed that address. Sign in to that account to follow your order and chat with your
+            booster.
+          </p>
+        ) : (
+          <p>
+            <span className="font-semibold text-white">Your account is ready.</span> We emailed your password to{' '}
+            <span className="font-semibold text-white">{email}</span>. Sign in with it to follow your order and chat with your booster. Check your spam folder if you
+            don&apos;t see it within a few minutes.
+          </p>
+        )}
         <Link
           href={`/login?callbackUrl=${encodeURIComponent(`/dashboard/${orderId}`)}`}
           className="shrink-0 rounded-md bg-violet-500 px-4 py-2 text-center font-semibold text-white hover:bg-violet-400"
