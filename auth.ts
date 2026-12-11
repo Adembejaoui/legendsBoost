@@ -22,7 +22,17 @@ const OAUTH_PROVIDERS = new Set(["google", "discord"]);
  */
 const discordProvider =
   process.env.AUTH_DISCORD_ID && process.env.AUTH_DISCORD_SECRET
-    ? [DiscordProvider({ clientId: process.env.AUTH_DISCORD_ID, clientSecret: process.env.AUTH_DISCORD_SECRET })]
+    ? [
+        DiscordProvider({
+          clientId: process.env.AUTH_DISCORD_ID,
+          clientSecret: process.env.AUTH_DISCORD_SECRET,
+          // Discord now sends `iss` back on the callback (RFC 9207); without a
+          // matching issuer openid-client refuses the sign-in
+          // ("issuer must be configured on the issuer"). Value from
+          // https://discord.com/.well-known/openid-configuration.
+          issuer: "https://discord.com",
+        }),
+      ]
     : [];
 
 export const authOptions: NextAuthOptions = {
