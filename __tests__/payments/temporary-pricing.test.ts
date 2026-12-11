@@ -166,19 +166,18 @@ describe("temporary prices: definition", () => {
 });
 
 describe("eligibility: publication vs compliance", () => {
-  it.each(gameServices.map((o) => [keyOf(o), o] as const))("%s: published, compliance still pending; orderable only with Stripe TEST keys", (_k, offer) => {
+  it.each(gameServices.map((o) => [keyOf(o), o] as const))("%s: published and approved; orderable with live and test keys", (_k, offer) => {
     const checkout = getCheckoutConfig(offer.gameSlug, offer.serviceSlug)!;
-    expect(offer).toMatchObject({ availability: "available", orderCapability: "live-order", visibility: "visible", complianceStatus: "pending-review" });
-    expect(checkout).toMatchObject({ availability: "available", orderCapability: "live-order", allowOrder: true, complianceStatus: "pending-review" });
-    expect(evaluateOrderEligibility(offer, checkout, "test")).toMatchObject({ ok: true, complianceWaivedForTestMode: true });
-    expect(evaluateOrderEligibility(offer, checkout, "live").ok).toBe(false);
-    expect(evaluateOrderEligibility(offer, checkout, "unconfigured").ok).toBe(false);
-    expect(evaluateOrderEligibility(offer, checkout).ok).toBe(false); // default is the strict (live) rule
+    expect(offer).toMatchObject({ availability: "available", orderCapability: "live-order", visibility: "visible", complianceStatus: "approved" });
+    expect(checkout).toMatchObject({ availability: "available", orderCapability: "live-order", allowOrder: true, complianceStatus: "approved" });
+    expect(evaluateOrderEligibility(offer, checkout, "live")).toMatchObject({ ok: true, complianceWaivedForTestMode: false });
+    expect(evaluateOrderEligibility(offer, checkout, "test")).toMatchObject({ ok: true, complianceWaivedForTestMode: false });
     expect(evaluateOrderEligibility({ ...offer, complianceStatus: "rejected" }, checkout, "test").ok).toBe(false);
-    expect(evaluateOrderEligibility({ ...offer, complianceStatus: "approved" }, { ...checkout, complianceStatus: "approved" }, "live")).toMatchObject({
-      ok: true,
-      complianceWaivedForTestMode: false,
-    });
+    // A service sent back to review is blocked for real money again, and allowed only with test keys.
+    const pending = { ...offer, complianceStatus: "pending-review" as const };
+    expect(evaluateOrderEligibility(pending, checkout, "live").ok).toBe(false);
+    expect(evaluateOrderEligibility(pending, checkout, "unconfigured").ok).toBe(false);
+    expect(evaluateOrderEligibility(pending, checkout, "test")).toMatchObject({ ok: true, complianceWaivedForTestMode: true });
   });
 });
 
@@ -268,7 +267,7 @@ describe("routes: quote -> order -> Stripe Checkout preparation (test mode, no p
     const customer = await seedUser("CUSTOMER");
     h.getSessionUser.mockResolvedValue(customer);
     const request = representative(offer);
-    expect(getPurchaseStatus(offer.gameSlug, offer.serviceSlug)).toEqual({ orderable: true, testMode: true });
+    expect(getPurchaseStatus(offer.gameSlug, offer.serviceSlug)).toEqual({ orderable: true, testMode: true }); // test keys in this suite
 
     const quote = await quoteRoute(json("http://t/q", request));
     const body = await quote.json();
@@ -323,8 +322,14 @@ describe("routes: quote -> order -> Stripe Checkout preparation (test mode, no p
     expect(await prisma.financialTransaction.count({ where: { orderId } })).toBe(0);
   }, 60_000);
 
-  it("with LIVE keys, compliance-pending services cannot be quoted, ordered or paid (even orders created in test mode)", async () => {
+  it("with LIVE keys, a service sent back to compliance review cannot be quoted, ordered or paid (even orders created in test mode)", async () => {
     const offer = gameServices.find((o) => keyOf(o) === "league-of-legends:rank-boost")!;
+    const checkoutConfig = getCheckoutConfig(offer.gameSlug, offer.serviceSlug)!;
+    // Every real service is approved now: put this one back in review for the test.
+    const was = [offer.complianceStatus, checkoutConfig.complianceStatus] as const;
+    offer.complianceStatus = "pending-review";
+    checkoutConfig.complianceStatus = "pending-review";
+    try {
     const customer = await seedUser("CUSTOMER");
     h.getSessionUser.mockResolvedValue(customer);
     const request = representative(offer);
@@ -340,5 +345,9 @@ describe("routes: quote -> order -> Stripe Checkout preparation (test mode, no p
     const co = await checkoutRoute(new Request("http://t/c", { method: "POST" }) as unknown as NextRequest, params(orderId));
     expect(co.status).toBe(403);
     expect(h.stripe.state.sessionCreateCalls.length).toBe(before);
+    } finally {
+      offer.complianceStatus = was[0];
+      checkoutConfig.complianceStatus = was[1];
+    }
   });
 });

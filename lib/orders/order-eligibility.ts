@@ -83,5 +83,6 @@ export function getGamePurchaseLabel(gameSlug: string): string {
 /** Display summary computed on the server (badges must match the server rule). */
 export function getPurchaseStatus(gameSlug: string, serviceSlug: string): { orderable: boolean; testMode: boolean } {
   const e = getOrderEligibility(gameSlug, serviceSlug);
-  return { orderable: e.ok, testMode: e.ok && e.complianceWaivedForTestMode };
+  // testMode drives the "test cards only" notice: it follows the Stripe key, not compliance.
+  return { orderable: e.ok, testMode: e.ok && serverPaymentMode() === "test" };
 }

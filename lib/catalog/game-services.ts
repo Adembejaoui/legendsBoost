@@ -34,7 +34,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'lol-ranked', true, 'Your rank before the boost starts.'),
       {
@@ -65,7 +65,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'lol-ranked', true, 'Your rank before the boost starts.'),
       // Client PDF 2026-11-19: Server and LP Gains under the division.
@@ -109,7 +109,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       // Client PDF 2026-11-24: the rank and division are required, no Current LP.
       rankField('currentRank', 'Current rank', 'lol-ranked', true, 'Your rank and division before placements.'),
@@ -142,7 +142,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current Rank', 'lol-arena', true, 'Select your current Arena rank.'),
       serverField(),
@@ -174,7 +174,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       {
         type: 'select',
@@ -228,7 +228,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       {
         type: 'champion-picker',
@@ -280,7 +280,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       serverField(),
       {
@@ -318,7 +318,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'lol-ranked', false, 'Your rank, so your coach can prepare.'),
       {
@@ -365,7 +365,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'valorant-competitive', true, 'Your rank before the boost starts.'),
       {
@@ -392,7 +392,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       // The price of a win depends on the rank (matched to gameboost.com, 2026-11-25).
       rankField('currentRank', 'Current rank', 'valorant-competitive', true, 'Your rank before the boost starts.'),
@@ -421,7 +421,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       {
         type: 'number',
@@ -449,7 +449,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       {
         type: 'number',
@@ -477,7 +477,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'valorant-competitive', false, 'Your rank, so your coach can prepare.'),
       {
@@ -524,7 +524,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'tft-ranked', true, 'Your rank before the boost starts.'),
       {
@@ -551,7 +551,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       {
         type: 'number',
@@ -580,7 +580,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       {
         type: 'number',
@@ -609,7 +609,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField(
         'currentRank',
@@ -640,7 +640,7 @@ export const gameServices: GameServiceOffer[] = [
     availabilityLabel: 'Available',
     visibility: 'visible',
     orderCapability: 'live-order',
-    complianceStatus: 'pending-review',
+    complianceStatus: 'approved',
     fields: [
       rankField('currentRank', 'Current rank', 'tft-ranked', false, 'Your rank, so your coach can prepare.'),
       {

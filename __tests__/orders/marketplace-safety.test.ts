@@ -301,7 +301,7 @@ describe("server-side catalog eligibility", () => {
     expect(evaluateOrderEligibility(liveOffer({ orderCapability: "draft-only" }) as any, liveCheckout() as any, "test").ok).toBe(false);
   });
 
-  it("no service in the real catalog can be sold for real money today (compliance not approved)", async () => {
+  it("every service in the real catalog is approved and can be sold for real money", async () => {
     const { gameServices } = await vi.importActual<typeof import("@/lib/catalog/game-services")>(
       "@/lib/catalog/game-services"
     );
@@ -313,8 +313,8 @@ describe("server-side catalog eligibility", () => {
       const checkout = checkoutConfigs.find(
         (c) => c.gameSlug === offer.gameSlug && c.serviceSlug === offer.serviceSlug
       );
-      expect(evaluateOrderEligibility(offer, checkout, "live").ok, `${offer.gameSlug}/${offer.serviceSlug}`).toBe(false);
-      expect(offer.complianceStatus).not.toBe("approved");
+      expect(evaluateOrderEligibility(offer, checkout, "live").ok, `${offer.gameSlug}/${offer.serviceSlug}`).toBe(true);
+      expect(offer.complianceStatus).toBe("approved");
     }
   });
 });
