@@ -20,6 +20,10 @@ export interface StoredCheckout {
   extras?: { solo: Record<string, boolean>; duo: Record<string, boolean> }
   championsRoles?: Record<'solo' | 'duo', { roles: string[]; champions: string[] }>
   attempt?: { key: string; payloadJson: string; orderId?: string }
+  /** Booster picked in the checkout ('' = anyone). */
+  preferredBoosterId?: string
+  /** Discount code entered (null = none). */
+  couponCode?: string | null
 }
 
 const PREFIX = 'lb:checkout:'

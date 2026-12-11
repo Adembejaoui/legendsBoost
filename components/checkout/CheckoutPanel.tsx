@@ -90,7 +90,8 @@ async function requestQuote(payloadJson: string, fallbackError: string, signal?:
 }
 
 function loginHref() {
-  const path = typeof window === 'undefined' ? '/games' : window.location.pathname
+  // Back to this exact page; the configuration itself is restored from sessionStorage.
+  const path = typeof window === 'undefined' ? '/games' : window.location.pathname + window.location.search
   return `/login?callbackUrl=${encodeURIComponent(path)}`
 }
 
@@ -160,6 +161,11 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
     if (saved.mode && enabledModes.some((m) => m.id === saved.mode)) setMode(saved.mode)
     if (saved.extras) setExtrasByMode(saved.extras)
     if (saved.championsRoles) setChampionsRolesByMode(saved.championsRoles)
+    if (typeof saved.preferredBoosterId === 'string') setPreferredBoosterId(saved.preferredBoosterId)
+    if (saved.couponCode) {
+      setCouponCode(saved.couponCode)
+      setCouponDraft(saved.couponCode)
+    }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [game.slug, offer.serviceSlug, enabledModes])
 
@@ -314,6 +320,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
           const c = r.kind === 'ok' ? r.quote.coupon : null
           if (c && !c.applied) {
             setCouponCode(null)
+            patchCheckout(game.slug, offer.serviceSlug, { couponCode: null })
             setLastCouponError(`${c.code}: ${c.reason ?? t('notValid')}`)
           }
         })
@@ -325,7 +332,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
       clearTimeout(timer)
       ctrl.abort()
     }
-  }, [payloadJson, ready, quoteNonce, t])
+  }, [payloadJson, ready, quoteNonce, t, game.slug, offer.serviceSlug])
 
   // Boosters the customer may choose for this exact configuration.
   const boosterKey = JSON.stringify({ gameSlug: game.slug, serviceSlug: offer.serviceSlug, configuration: values })
@@ -696,6 +703,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
                     aria-checked={chosenBooster === b.id}
                     onClick={() => {
                       setPreferredBoosterId(b.id)
+                      remember({ preferredBoosterId: b.id })
                       setBoosterPickerOpen(false)
                     }}
                     className={
@@ -804,6 +812,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
                 const code = couponDraft.trim().toUpperCase()
                 setLastCouponError(null)
                 setCouponCode(code || null)
+                remember({ couponCode: code || null })
               }}
             >
               <input
@@ -821,6 +830,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
                   onClick={() => {
                     setCouponCode(null)
                     setCouponDraft('')
+                    remember({ couponCode: null })
                   }}
                   className="rounded-md border border-white/10 px-3 py-1.5 text-xs text-zinc-300 hover:bg-white/5"
                 >
