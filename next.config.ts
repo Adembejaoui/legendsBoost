@@ -78,14 +78,7 @@ const nextConfig: NextConfig = {
   // Moved short addresses: permanent redirect, with or without a language prefix.
   async redirects() {
     return [
-      // One address for the whole site: legendsboost.com -> www.legendsboost.com
-      // (Hostinger serves both from the same app; its own redirect tool would loop).
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "legendsboost.com" }],
-        destination: "https://www.legendsboost.com/:path*",
-        permanent: true,
-      },
+      // www <-> bare domain: proxy.ts sends pages to APP_URL's host (read at run time).
       ...Object.entries(MOVED_SERVICE_PATHS).flatMap(([from, to]) => [
         { source: from, destination: to, permanent: true },
         { source: `/:locale(${ALL_LOCALES})${from}`, destination: `/:locale${to}`, permanent: true },
