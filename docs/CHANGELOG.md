@@ -2,6 +2,12 @@
 
 Build-plan work log (see `docs/BUILD_PLAN_PHASES.md`). Newest first.
 
+## 2026-12-17 · Blog editor: links
+
+- **Link button** in the blog editor: select words, then pick a page, game, service or live article (same language) from a searchable list, or type any address. With the cursor inside a link, the same button changes or removes it.
+- Site addresses are stored without host or language (`lib/blog/links.ts`), so readers stay in their own language. Opening is unchanged: site pages in the same tab, other websites in a new tab.
+- Links in the editor preview open in a new tab, so unsaved text is not lost. Links inside headings show as plain words in the table of contents.
+
 ## 2026-12-02 · Customer screens translated (FR, DE, ES, AR)
 
 - Customer dashboard, order cards, cashback, profile, account cards, support tickets, notifications, the order page (info, progress, review and tip, completion, account login, buttons and dialogs) and the chat now follow the site language. Namespaces: `Customer`, `OrderStatus`, `CustomerProfile`, `Account`, `Support`, `Notifications`, `Workspace`, `Chat`.

@@ -3,9 +3,11 @@
 import { useRef, useState } from 'react'
 import { useRouter } from '@/i18n/navigation'
 import { Link } from '@/i18n/navigation'
-import { ImagePlus, Loader2, ShoppingCart } from 'lucide-react'
+import { ImagePlus, Link2, Loader2, ShoppingCart } from 'lucide-react'
 import { BlogMarkdown } from '@/components/blog/BlogMarkdown'
+import { LinkDialog } from '@/components/blog/admin/LinkDialog'
 import { splitBody, slugify } from '@/lib/blog/content'
+import { findLinkAt, markdownLink, stripLinks, type FoundLink, type LinkTarget } from '@/lib/blog/links'
 import { blogImageUrl } from '@/lib/blog/image-url'
 import { LOCALE_NAMES, routing } from '@/i18n/routing'
 import { localizedPath } from '@/lib/i18n/alternates'
@@ -34,6 +36,8 @@ interface Props {
   games: { slug: string; name: string }[]
   services: { value: string; label: string }[]
   translations: { id: string; locale: string; title: string; status: string }[]
+  linkTargets: LinkTarget[]
+  siteHost: string
 }
 
 const input = 'w-full rounded-md border border-white/10 bg-[#0b0c10] px-3 py-2 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-violet-400/60'
@@ -58,9 +62,9 @@ async function upload(file: File): Promise<{ id: string; url: string }> {
 
 /**
  * Blog post editor (admins). Markdown body with a live preview, image
- * upload, order boxes, scheduling and translations.
+ * upload, links, order boxes, scheduling and translations.
  */
-export function BlogEditor({ initial, translationOf, games, services, translations }: Props) {
+export function BlogEditor({ initial, translationOf, games, services, translations, linkTargets, siteHost }: Props) {
   const router = useRouter()
   const [post, setPost] = useState<EditorPost>(initial)
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.id || initial.slug))
@@ -71,6 +75,8 @@ export function BlogEditor({ initial, translationOf, games, services, translatio
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState<string | null>(null)
   const [service, setService] = useState(services[0]?.value ?? '')
+  /** The part of the body the open link window will replace. */
+  const [link, setLink] = useState<(FoundLink & { editing: boolean }) | null>(null)
   const bodyRef = useRef<HTMLTextAreaElement>(null)
   const isNew = !post.id
   const set = <K extends keyof EditorPost>(k: K, v: EditorPost[K]) => {
@@ -89,6 +95,33 @@ export function BlogEditor({ initial, translationOf, games, services, translatio
       el?.focus()
       const pos = (before + block).length
       el?.setSelectionRange(pos, pos)
+    })
+  }
+
+  /** Link window for the selected words, or for the link the cursor is in. */
+  function openLink() {
+    const el = bodyRef.current
+    let start = el?.selectionStart ?? post.body.length
+    let end = el?.selectionEnd ?? post.body.length
+    setError(null)
+    const existing = findLinkAt(post.body, start, end)
+    if (existing) return setLink({ ...existing, editing: true })
+    // A double click also selects the space after the word.
+    while (start < end && /\s/.test(post.body[end - 1])) end--
+    while (start < end && /\s/.test(post.body[start])) start++
+    const text = post.body.slice(start, end)
+    if (text.includes('\n')) return setError('Select words in one paragraph to add a link.')
+    setLink({ start, end, text: stripLinks(text), href: '', editing: false })
+  }
+
+  function replaceLink(markdown: string) {
+    if (!link) return
+    set('body', post.body.slice(0, link.start) + markdown + post.body.slice(link.end))
+    const pos = link.start + markdown.length
+    setLink(null)
+    requestAnimationFrame(() => {
+      bodyRef.current?.focus()
+      bodyRef.current?.setSelectionRange(pos, pos)
     })
   }
 
@@ -219,6 +252,16 @@ export function BlogEditor({ initial, translationOf, games, services, translatio
               Image
               <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => onImage(e, 'body')} disabled={busy !== null} />
             </label>
+            <button
+              type="button"
+              onClick={openLink}
+              disabled={tab !== 'write'}
+              title="Select words in the text, then choose the page to open"
+              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-zinc-300 hover:bg-white/5 disabled:opacity-50"
+            >
+              <Link2 className="size-4" />
+              Link
+            </button>
             <select value={service} onChange={(e) => setService(e.target.value)} className="max-w-[14rem] rounded-md border border-white/10 bg-[#0b0c10] px-2 py-1.5 text-xs text-zinc-300">
               {services.map((s) => (
                 <option key={s.value} value={s.value}>{s.label}</option>
@@ -238,7 +281,16 @@ export function BlogEditor({ initial, translationOf, games, services, translatio
               placeholder={'## A heading\n\nWrite in Markdown: **bold**, *italic*, [links](/games), lists with "- ".\n\n[service:league-of-legends/rank-boost]'}
             />
           ) : (
-            <div className="min-h-[32rem] p-6">
+            <div
+              className="min-h-[32rem] p-6"
+              // Links can be tried from the preview without losing unsaved text.
+              onClickCapture={(e) => {
+                const a = (e.target as HTMLElement).closest('a')
+                if (!a || a.target === '_blank' || a.getAttribute('href')?.startsWith('#')) return
+                e.preventDefault()
+                window.open(a.href, '_blank', 'noopener')
+              }}
+            >
               {post.body.trim() ? (
                 splitBody(post.body).map((b, i) =>
                   b.type === 'markdown' ? (
@@ -256,10 +308,23 @@ export function BlogEditor({ initial, translationOf, games, services, translatio
           )}
         </div>
         <p className="text-xs text-zinc-500">
-          Markdown: <code>## Heading</code> (shown in the table of contents), <code>**bold**</code>, <code>- list</code>, <code>[text](/games)</code>, <code>&gt; quote</code>, tables. An order box is a line with only{' '}
+          To add a link, select words and click Link. To change one, put the cursor inside it and click Link again. Markdown: <code>## Heading</code> (shown in the table of contents), <code>**bold**</code>, <code>- list</code>, <code>[text](/games)</code>, <code>&gt; quote</code>, tables. An order box is a line with only{' '}
           <code>[service:game/service]</code>. HTML is not shown.
         </p>
       </div>
+
+      {link ? (
+        <LinkDialog
+          initialText={link.text}
+          initialHref={link.href}
+          editing={link.editing}
+          targets={linkTargets.filter((t) => (!t.locale || t.locale === post.locale) && (!t.postId || t.postId !== post.id))}
+          siteHost={siteHost}
+          onSave={(text, href) => replaceLink(markdownLink(text, href))}
+          onRemove={() => replaceLink(link.text)}
+          onClose={() => setLink(null)}
+        />
+      ) : null}
 
       <aside className="space-y-4">
         <div className="space-y-3 rounded-xl border border-white/10 bg-[#111319] p-4">

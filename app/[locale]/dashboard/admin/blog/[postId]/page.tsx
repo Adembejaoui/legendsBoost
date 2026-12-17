@@ -41,7 +41,7 @@ export default async function EditBlogPostPage({ params }: { params: Promise<{ p
           seoDescription: post.seoDescription,
         }}
         translations={translations}
-        {...blogEditorOptions()}
+        {...(await blogEditorOptions())}
       />
     </div>
   );

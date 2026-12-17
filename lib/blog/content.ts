@@ -6,6 +6,7 @@
  * service's live starting price and an order button.
  */
 import { getGameServiceOffer } from "@/lib/catalog/game-services";
+import { stripLinks } from "@/lib/blog/links";
 
 export type BodyBlock = { type: "markdown"; text: string } | { type: "service"; gameSlug: string; serviceSlug: string };
 
@@ -58,7 +59,7 @@ export function tableOfContents(body: string): { id: string; text: string }[] {
     if (/^\s*```/.test(line)) fenced = !fenced;
     const m = !fenced ? /^##\s+(.+?)\s*#*\s*$/.exec(line) : null;
     if (m) {
-      const text = m[1].replace(/[*_`]/g, "");
+      const text = stripLinks(m[1]).replace(/[*_`]/g, "");
       out.push({ id: headingId(text), text });
     }
   }

@@ -28,6 +28,8 @@ import {
 } from "@/lib/blog/service";
 import { setBlogImageStoreForTest, uploadBlogImage } from "@/lib/blog/images";
 import { splitBody, tableOfContents, isAllowedImage, slugify } from "@/lib/blog/content";
+import { findLinkAt, markdownLink, normalizeHref } from "@/lib/blog/links";
+import { blogEditorOptions } from "@/lib/blog/admin-options";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 import { POST as createRoute } from "@/app/api/admin/blog/route";
 import { GET as imageRoute } from "@/app/api/blog/images/[imageId]/route";
@@ -144,6 +146,44 @@ describe("images", () => {
 
   it("a cover must be an uploaded image", async () => {
     await expect(createBlogPost(admin.id, { ...post(), coverImageId: "missing-image-id" })).rejects.toThrow(/cover image/);
+  });
+});
+
+describe("links", () => {
+  const host = "www.legendsboost.com";
+
+  it("site addresses become paths without host or language; others keep https", () => {
+    expect(normalizeHref(" /games ", host)).toBe("/games");
+    expect(normalizeHref("https://legendsboost.com/fr/games?x=1#top", host)).toBe("/games?x=1#top");
+    expect(normalizeHref("www.legendsboost.com/en/blog", host)).toBe("/blog");
+    expect(normalizeHref("/fr", host)).toBe("/");
+    expect(normalizeHref("/friends", host)).toBe("/friends");
+    expect(normalizeHref("example.com/a (b)", host)).toBe("https://example.com/a%20%28b%29");
+    expect(normalizeHref("#how-to", host)).toBe("#how-to");
+    for (const bad of ["", "#", "games", "javascript:alert(1)", "mailto:a@b.co", "/\\evil.test"]) expect(normalizeHref(bad, host)).toBeNull();
+  });
+
+  it("writes a link that renders, and finds it again to change it", () => {
+    const md = markdownLink("our [best] boost", "/games");
+    expect(renderToStaticMarkup(createElement(BlogMarkdown, { text: md }))).toMatch(/href="\/games"[^>]*>our \[best\] boost</);
+    const body = `See ${md} now ![pic](/api/blog/images/abcdefghij12)`;
+    expect(findLinkAt(body, 8, 8)).toEqual({ start: 4, end: 4 + md.length, text: "our [best] boost", href: "/games" });
+    expect(findLinkAt(body, 0, 2)).toBeNull();
+    expect(findLinkAt(body, body.length - 5, body.length - 5)).toBeNull();
+    expect(markdownLink("see [a](/x) and b", "/y")).toBe("[see a and b](/y)");
+  });
+
+  it("a link in a heading does not break the table of contents", () => {
+    expect(tableOfContents("## Try [rank boost](/games) now")).toEqual([{ id: "try-rank-boost-now", text: "Try rank boost now" }]);
+  });
+
+  it("the editor offers live articles only, with their language", async () => {
+    const live = await createBlogPost(admin.id, { ...post({ locale: "fr" }), status: "PUBLISHED" });
+    const draft = await createBlogPost(admin.id, post());
+    const { linkTargets } = await blogEditorOptions();
+    expect(linkTargets).toContainEqual({ group: "Articles", label: live.title, href: `/blog/${live.slug}`, locale: "fr", postId: live.id });
+    expect(linkTargets.some((t) => t.postId === draft.id)).toBe(false);
+    expect(linkTargets).toContainEqual(expect.objectContaining({ group: "Services", href: "/league-of-legends-rank-boost" }));
   });
 });
 

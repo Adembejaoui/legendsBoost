@@ -40,7 +40,7 @@ export default async function NewBlogPostPage({ searchParams }: { searchParams: 
           Back to the blog
         </Link>
       </div>
-      <BlogEditor initial={initial} translationOf={source?.post.id} translations={[]} {...blogEditorOptions()} />
+      <BlogEditor initial={initial} translationOf={source?.post.id} translations={[]} {...(await blogEditorOptions())} />
     </div>
   );
 }

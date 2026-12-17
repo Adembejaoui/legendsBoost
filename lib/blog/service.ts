@@ -175,6 +175,15 @@ export async function listBlogPostsAdmin() {
   });
 }
 
+/** Articles that are live now, as link destinations in the editor. */
+export async function listLinkableArticles() {
+  return prisma.blogPost.findMany({
+    where: visible(new Date()),
+    orderBy: { publishedAt: "desc" },
+    select: { id: true, locale: true, slug: true, title: true },
+  });
+}
+
 export async function getBlogPostAdmin(id: string) {
   const post = await prisma.blogPost.findUnique({ where: { id } });
   if (!post) return null;
