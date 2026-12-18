@@ -49,7 +49,7 @@ export type OutboxMessage =
   /** Customer: booster started, progress posted, order completed (lib/email/order-update.ts). */
   | { type: "EMAIL_ORDER_UPDATE"; payload: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind } }
   /** One email of an admin marketing campaign (lib/email/marketing.ts). Sent in its own, slower batch. */
-  | { type: "EMAIL_MARKETING"; payload: { campaignId: string; userId: string } };
+  | { type: "EMAIL_MARKETING"; payload: { campaignId: string; userId: string } | { campaignId: string; email: string } };
 
 export async function enqueueOutbox(
   tx: Prisma.TransactionClient,
@@ -107,7 +107,7 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
     const { sendOrderUpdateEmail } = await import("@/lib/email/order-update");
     await sendOrderUpdateEmail(p);
   }) as Handler,
-  EMAIL_MARKETING: (async (p: { campaignId: string; userId: string }) => {
+  EMAIL_MARKETING: (async (p: import("@/lib/email/marketing").MarketingEmailPayload) => {
     const { sendMarketingEmail } = await import("@/lib/email/marketing");
     await sendMarketingEmail(p);
   }) as Handler,

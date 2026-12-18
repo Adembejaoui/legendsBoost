@@ -1868,9 +1868,21 @@ model MarketingCampaign {
   /// lib/email/marketing.ts MARKETING_AUDIENCES
   audience       String
   recipientCount Int      @map("recipientCount")
+  /// Addresses the admin typed in besides the audience (2026-12-18).
+  extraCount     Int      @default(0) @map("extraCount")
   createdById    String?  @map("createdById")
   createdAt      DateTime @default(now()) @map("createdAt")
 
   @@index([createdAt])
   @@map("marketingCampaign")
+}
+
+/// Email addresses without a customer account that unsubscribed from
+/// marketing emails (extra addresses typed in by an admin, 2026-12-18).
+model MarketingSuppression {
+  /// Lower case.
+  email     String   @id
+  createdAt DateTime @default(now()) @map("createdAt")
+
+  @@map("marketingSuppression")
 }

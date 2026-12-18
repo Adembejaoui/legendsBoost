@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { MARKETING_MAX_EXTRA_EMAILS, parseExtraEmails } from "@/lib/email/marketing-extras";
 
 const input = "w-full rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-white/30";
 
-type Audience = "all" | "ordered" | "no_orders";
+type Audience = "all" | "ordered" | "no_orders" | "none";
 
 /** Admin: write a marketing email, send a test to yourself, then send it to the chosen customers. */
 export function MarketingComposer({ audiences, games, configured }: { audiences: Record<Audience, string>; games: { slug: string; name: string }[]; configured: boolean }) {
@@ -16,10 +17,14 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
   const [buttonUrl, setButtonUrl] = useState("");
   const [audience, setAudience] = useState<Audience>("all");
   const [gameSlug, setGameSlug] = useState("");
+  const [extraEmails, setExtraEmails] = useState("");
+  const extras = parseExtraEmails(extraEmails);
   // Recipient count for the current audience (null while it loads).
   const countKey = `${audience}:${audience === "ordered" ? gameSlug : ""}`;
   const [counted, setCounted] = useState<{ key: string; count: number | null } | null>(null);
-  const count = counted?.key === countKey ? counted.count : null;
+  const audienceCount = counted?.key === countKey ? counted.count : null;
+  // At most: an extra address of a customer already in the audience is sent once.
+  const count = audienceCount === null ? null : audienceCount + extras.emails.length;
   const [busy, setBusy] = useState<"test" | "send" | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -35,12 +40,12 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
     };
   }, [audience, gameSlug, countKey]);
 
-  const campaign = { subject, body, buttonLabel, buttonUrl, audience, gameSlug: audience === "ordered" ? gameSlug : "" };
+  const campaign = { subject, body, buttonLabel, buttonUrl, audience, gameSlug: audience === "ordered" ? gameSlug : "", extraEmails };
 
   async function post(action: "test" | "send") {
     if (action === "send") {
       const n = count ?? "?";
-      if (!window.confirm(`Send "${subject}" to ${n} customer${n === 1 ? "" : "s"}? This cannot be undone.`)) return;
+      if (!window.confirm(`Send "${subject}" to ${n} recipient${n === 1 ? "" : "s"}? This cannot be undone.`)) return;
     }
     setBusy(action);
     setMsg(null);
@@ -55,11 +60,13 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
       if (action === "test") {
         setMsg(data.sent ? { ok: true, text: `Test sent to ${data.to}.` } : { ok: false, text: "The test was not sent: check RESEND_API_KEY and EMAIL_FROM." });
       } else {
-        setMsg({ ok: true, text: `Queued for ${data.recipientCount} customers. Emails go out in the background (about 80 every 5 minutes).` });
+        const skipped = data.skipped > 0 ? ` ${data.skipped} extra address${data.skipped === 1 ? " was" : "es were"} skipped (unsubscribed).` : "";
+        setMsg({ ok: true, text: `Queued for ${data.recipientCount} recipients.${skipped} Emails go out in the background (about 80 every 5 minutes).` });
         setSubject("");
         setBody("");
         setButtonLabel("");
         setButtonUrl("");
+        setExtraEmails("");
         router.refresh();
       }
     } catch (e) {
@@ -69,14 +76,15 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
     }
   }
 
-  const ready = subject.trim().length >= 3 && body.trim().length >= 10;
+  const extrasOk = extras.invalid.length === 0 && extras.emails.length <= MARKETING_MAX_EXTRA_EMAILS;
+  const ready = subject.trim().length >= 3 && body.trim().length >= 10 && extrasOk;
 
   return (
     <section className="space-y-4 rounded-xl border border-white/10 bg-white/[0.03] p-5">
       <div>
         <h2 className="text-base font-semibold">New marketing email</h2>
         <p className="text-sm text-zinc-400">
-          Sent to customers who did not unsubscribe. Every email gets an unsubscribe link. Write <code className="text-zinc-200">{"{name}"}</code> for the
+          Sent to customers who did not unsubscribe, and to any extra addresses you add. Every email gets an unsubscribe link. Write <code className="text-zinc-200">{"{name}"}</code> for the
           customer&apos;s first name.
         </p>
       </div>
@@ -111,8 +119,36 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
           </label>
         ) : null}
       </div>
+      <label className="block space-y-1 text-sm">
+        <span className="text-zinc-300">Extra email addresses (optional)</span>
+        <textarea
+          value={extraEmails}
+          onChange={(e) => setExtraEmails(e.target.value)}
+          rows={3}
+          className={input}
+          placeholder={"friend@example.com\npartner@example.com"}
+        />
+        <span className="block text-xs text-zinc-500">
+          People who are not customers: one address per line, or separated by commas. They get their own unsubscribe link. An address of a customer who
+          unsubscribed is skipped.
+        </span>
+        {extras.invalid.length > 0 ? (
+          <span className="block text-xs text-rose-400">
+            Not an email address: {extras.invalid.slice(0, 3).join(", ")}
+            {extras.invalid.length > 3 ? ` (and ${extras.invalid.length - 3} more)` : ""}
+          </span>
+        ) : extras.emails.length > MARKETING_MAX_EXTRA_EMAILS ? (
+          <span className="block text-xs text-rose-400">At most {MARKETING_MAX_EXTRA_EMAILS} extra addresses.</span>
+        ) : null}
+      </label>
       <p className="text-sm text-zinc-400">
         Recipients: <span className="font-semibold text-white">{count === null ? "…" : count}</span>
+        {extras.emails.length > 0 && audience !== "none" ? (
+          <span>
+            {" "}
+            ({audienceCount ?? "…"} customers + {extras.emails.length} extra)
+          </span>
+        ) : null}
       </p>
 
       <label className="block space-y-1 text-sm">
@@ -156,7 +192,7 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
           onClick={() => void post("send")}
           className="rounded-md bg-violet-500 px-4 py-2 text-sm font-semibold hover:bg-violet-400 disabled:opacity-50"
         >
-          {busy === "send" ? "Sending…" : `Send to ${count ?? "…"} customers`}
+          {busy === "send" ? "Sending…" : `Send to ${count ?? "…"} recipients`}
         </button>
         {msg ? (
           <p role="status" className={`text-sm ${msg.ok ? "text-emerald-300" : "text-rose-400"}`}>

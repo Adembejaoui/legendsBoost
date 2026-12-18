@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { verifyUnsubscribe } from "@/lib/email/marketing";
+import { verifyEmailUnsubscribe, verifyUnsubscribe } from "@/lib/email/marketing";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Unsubscribe");
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-type SP = { u?: string | string[]; t?: string | string[]; done?: string | string[] };
+type SP = { u?: string | string[]; e?: string | string[]; t?: string | string[]; done?: string | string[] };
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
 
 /**
@@ -20,9 +20,11 @@ const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : u
 export default async function UnsubscribePage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const u = one(sp.u);
+  // Extra address without an account (typed in by an admin).
+  const e = u ? undefined : one(sp.e);
   const tok = one(sp.t);
   const done = one(sp.done);
-  const valid = verifyUnsubscribe(u, tok);
+  const valid = u ? verifyUnsubscribe(u, tok) : verifyEmailUnsubscribe(e, tok);
   const t = await getTranslations("Unsubscribe");
 
   const state = !valid || done === "error" ? "error" : done === "unsubscribed" ? "unsubscribed" : done === "resubscribed" ? "resubscribed" : "ask";
@@ -30,7 +32,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
 
   const form = (resubscribe: boolean, label: string, cls: string) => (
     <form method="post" action="/api/email/unsubscribe">
-      <input type="hidden" name="u" value={u} />
+      {u ? <input type="hidden" name="u" value={u} /> : <input type="hidden" name="e" value={e} />}
       <input type="hidden" name="t" value={tok} />
       {resubscribe ? <input type="hidden" name="resubscribe" value="1" /> : null}
       <button type="submit" className={cls}>

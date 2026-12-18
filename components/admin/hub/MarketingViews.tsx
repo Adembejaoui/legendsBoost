@@ -32,7 +32,7 @@ export async function MarketingView() {
                 {campaigns.map((c) => (
                   <tr key={c.id} className="border-b border-white/[0.06] align-top">
                     <td className="px-3 py-2 font-medium">{c.subject}</td>
-                    <td className="px-3 py-2 text-zinc-400">{audienceLabel(c.audience)}</td>
+                    <td className="px-3 py-2 text-zinc-400">{audienceLabel(c.audience, c.extraCount)}</td>
                     <td className="px-3 py-2">
                       <span className="text-white">
                         {c.progress.sent} / {c.recipientCount}

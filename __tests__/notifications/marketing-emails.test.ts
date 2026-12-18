@@ -11,8 +11,10 @@ vi.mock("@/lib/prisma", async () => ({ default: await (await import("../support/
 import { closeTestDb, getTestPrisma } from "../support/pg-test-db";
 import { seedUser } from "../support/payment-fixtures";
 import {
-  audienceWhere, createCampaign, marketingEmail, sendMarketingEmail, setMarketingEmails, unsubscribeSignature, verifyUnsubscribe,
+  audienceWhere, campaignInputSchema, createCampaign, marketingEmail, sendMarketingEmail, setEmailMarketing, setMarketingEmails, unsubscribeSignature,
+  verifyEmailUnsubscribe, verifyUnsubscribe,
 } from "@/lib/email/marketing";
+import { parseExtraEmails } from "@/lib/email/marketing-extras";
 import { dispatchOutbox } from "@/lib/payments/outbox";
 
 let prisma: Awaited<ReturnType<typeof getTestPrisma>>;
@@ -90,5 +92,64 @@ describe("marketing emails", () => {
     expect(await pending()).toBe(before);
     await dispatchOutbox({ limit: 500, types: ["EMAIL_MARKETING"] });
     expect(await pending()).toBe(0);
+  });
+
+  it("parses pasted extra addresses", () => {
+    const out = parseExtraEmails("A@x.test, b@y.test;\nSam <c@z.test>\n a@x.test  nope");
+    expect(out.emails).toEqual(["a@x.test", "b@y.test", "c@z.test"]);
+    expect(out.invalid).toEqual(["nope"]);
+    expect(campaignInputSchema.safeParse({ ...campaign, extraEmails: "nope" }).success).toBe(false);
+    expect(campaignInputSchema.safeParse({ ...campaign, audience: "none", extraEmails: "" }).success).toBe(false);
+    expect(campaignInputSchema.safeParse({ ...campaign, audience: "none", extraEmails: "a@x.test" }).success).toBe(true);
+  });
+
+  it("extra addresses: non-customers queued by address, customers once, unsubscribed skipped", async () => {
+    const admin = await seedUser("ADMIN");
+    const inAudience = await seedUser("CUSTOMER");
+    const off = await seedUser("CUSTOMER");
+    await setMarketingEmails(off.id, false);
+    await setEmailMarketing("Gone@Outside.test", false);
+    const extraEmails = [`${inAudience.id}@t.test`.toUpperCase(), `${off.id}@t.test`, "new@outside.test", "gone@outside.test"].join("\n");
+
+    const out = await createCampaign(admin.id, { ...campaign, extraEmails });
+    const rows = await prisma.outboxEvent.findMany({ where: { dedupeKey: { startsWith: `marketing:${out.id}:` } } });
+    const payloads = rows.map((r) => r.payload as { userId?: string; email?: string });
+    expect(payloads.filter((p) => p.userId === inAudience.id)).toHaveLength(1);
+    expect(payloads.some((p) => p.userId === off.id)).toBe(false);
+    expect(payloads.filter((p) => p.email)).toEqual([{ campaignId: out.id, email: "new@outside.test" }]);
+    expect(out.extraCount).toBe(1);
+    expect(out.skipped).toBe(2);
+    expect(rows).toHaveLength(out.recipientCount);
+
+    const only = await createCampaign(admin.id, { ...campaign, audience: "none", extraEmails: "new@outside.test" });
+    expect(only.recipientCount).toBe(1);
+  });
+
+  it("an extra address gets its own signed unsubscribe link and is skipped once unsubscribed", async () => {
+    const m = marketingEmail({ to: "new2@outside.test", userId: null, name: null, subject: "Hi {name}", body: "Hello" });
+    expect(m.subject).toBe("Hi there");
+    const link = new URL(m.footerText!.replace("Unsubscribe: ", ""));
+    expect(link.searchParams.get("e")).toBe("new2@outside.test");
+    expect(verifyEmailUnsubscribe("new2@outside.test", link.searchParams.get("t"))).toBe(true);
+    expect(verifyEmailUnsubscribe("other@outside.test", link.searchParams.get("t"))).toBe(false);
+    expect(m.headers?.["List-Unsubscribe"]).toMatch(/\/api\/email\/unsubscribe\?e=/);
+
+    const admin = await seedUser("ADMIN");
+    const out = await createCampaign(admin.id, { ...campaign, audience: "none", extraEmails: "new2@outside.test" });
+    await setEmailMarketing("new2@outside.test", false);
+    const fetchSpy = vi.fn(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    process.env.RESEND_API_KEY = "re_test";
+    process.env.EMAIL_FROM = "LB <no-reply@t.test>";
+    try {
+      await sendMarketingEmail({ campaignId: out.id, email: "new2@outside.test" });
+      expect(fetchSpy).not.toHaveBeenCalled();
+      await setEmailMarketing("new2@outside.test", true);
+      await sendMarketingEmail({ campaignId: out.id, email: "new2@outside.test" });
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      delete process.env.RESEND_API_KEY;
+      delete process.env.EMAIL_FROM;
+    }
   });
 });
