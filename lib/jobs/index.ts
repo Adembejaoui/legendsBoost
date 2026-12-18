@@ -25,10 +25,16 @@ export interface JobDefinition {
 }
 
 export const JOBS: Record<string, JobDefinition> = {
-  /** Retry pending side effects (notifications, Stripe session expiry, fees). */
+  /**
+   * Retry pending side effects (notifications, Stripe session expiry, fees),
+   * then up to 80 marketing campaign emails (about 45 s, paced for Resend).
+   */
   "outbox-dispatch": {
     leaseMs: 4 * 60_000,
-    run: async () => dispatchOutbox({ limit: 100 }),
+    run: async () => ({
+      ...(await dispatchOutbox({ limit: 100 })),
+      marketing: await dispatchOutbox({ limit: 80, types: ["EMAIL_MARKETING"] }),
+    }),
   },
   /** Close unpaid checkout holds past their TTL (paid-only orders). */
   "close-stale-holds": {

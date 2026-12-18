@@ -492,6 +492,8 @@
   "CustomerProfile": {
     "emailsTitle": "E-post om bestillingen",
     "emailsText": "Få en e-post når boosteren starter, melder fremgang eller fullfører bestillingen.",
+    "marketingTitle": "Nyheter og tilbud",
+    "marketingText": "Få e-post om nye tjenester, rabatter og kampanjer.",
     "emailsError": "Kunne ikke lagre. Prøv igjen.",
     "eyebrow": "Kontoinnstillinger",
     "title": "Min profil",
@@ -1099,5 +1101,21 @@
     "faq4A": "Ja. Bestillingssiden viser fremdriften, lar deg chatte med boosteren din og sette bestillingen på pause når du vil spille.",
     "faq5Q": "Hvordan betaler jeg?",
     "faq5A": "Du betaler trygt via Stripe i USD, EUR, GBP eller AED. Du kan legge til en kupong i kassen, og bestillingen starter når betalingen er bekreftet."
+  },
+  "Unsubscribe": {
+    "metaTitle": "E-postinnstillinger — LegendsBoost",
+    "title": "Meld deg av nyheter og tilbud",
+    "subtitle": "Du får fortsatt e-post om bestillingene og kontoen din",
+    "button": "Meld meg av",
+    "doneTitle": "Du er meldt av",
+    "done": "Du får ikke lenger nyheter og tilbud fra LegendsBoost. E-post om bestillingene og kontoen din kommer fortsatt.",
+    "resubscribe": "Jeg ombestemte meg, meld meg på igjen",
+    "resubscribedTitle": "Du er meldt på igjen",
+    "resubscribed": "Takk! Du får nyheter og tilbud fra oss igjen.",
+    "errorTitle": "Denne lenken virket ikke",
+    "error": "Logg inn og slå av «Nyheter og tilbud» i profilen din.",
+    "sideHeading": "Din innboks, ditt valg.",
+    "sideNote": "Vi sender bare nyheter og tilbud til kunder, og hver e-post har en lenke for å stoppe dem.",
+    "home": "Til forsiden"
   }
 }

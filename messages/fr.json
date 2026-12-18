@@ -492,6 +492,8 @@
   "CustomerProfile": {
     "emailsTitle": "E-mails de suivi de commande",
     "emailsText": "Recevez un e-mail quand votre booster commence, publie une progression ou termine votre commande.",
+    "marketingTitle": "Actualités et offres",
+    "marketingText": "Recevez un e-mail pour les nouveaux services, réductions et promotions.",
     "emailsError": "Enregistrement impossible. Réessayez.",
     "eyebrow": "Paramètres du compte",
     "title": "Mon profil",
@@ -1099,5 +1101,21 @@
     "faq4A": "Oui. Votre page de commande affiche la progression, vous permet de discuter avec votre booster et de mettre la commande en pause dès que vous voulez jouer.",
     "faq5Q": "Comment payer ?",
     "faq5A": "Vous payez en toute sécurité via Stripe en USD, EUR, GBP ou AED. Vous pouvez ajouter un code promo au paiement, et votre commande démarre dès que le paiement est confirmé."
+  },
+  "Unsubscribe": {
+    "metaTitle": "Préférences e-mail — LegendsBoost",
+    "title": "Se désabonner des actualités et offres",
+    "subtitle": "Vous recevrez toujours les e-mails sur vos commandes et votre compte",
+    "button": "Se désabonner",
+    "doneTitle": "Vous êtes désabonné",
+    "done": "Vous ne recevrez plus les actualités et offres de LegendsBoost. Les e-mails sur vos commandes et votre compte continuent d’arriver.",
+    "resubscribe": "J’ai changé d’avis, me réabonner",
+    "resubscribedTitle": "Vous êtes à nouveau abonné",
+    "resubscribed": "Merci ! Vous recevrez à nouveau nos actualités et offres.",
+    "errorTitle": "Ce lien n’a pas fonctionné",
+    "error": "Connectez-vous et désactivez « Actualités et offres » dans votre profil.",
+    "sideHeading": "Votre boîte mail, votre choix.",
+    "sideNote": "Nous n’envoyons nos actualités et offres qu’aux clients, et chaque e-mail contient un lien pour les arrêter.",
+    "home": "Retour à l’accueil"
   }
 }

@@ -80,7 +80,10 @@ export default async function CustomerProfilePage() {
         <p className="mt-1 text-sm text-zinc-400">{t("intro")}</p>
       </div>
       <PersonalInformationForm initial={initial} />
-      <EmailPreferencesCard initial={ctx.customerProfile?.orderUpdateEmails ?? true} />
+      <EmailPreferencesCard
+        initial={ctx.customerProfile?.orderUpdateEmails ?? true}
+        initialMarketing={ctx.customerProfile?.marketingEmails ?? true}
+      />
       <AccountInformationCard
         role={initial.role}
         createdAt={initial.createdAt}

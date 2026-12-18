@@ -14,7 +14,7 @@ export const ADMIN_TABS = [
   { id: "boosters", label: "Boosters & users" },
   { id: "finance", label: "Finance" },
   { id: "support", label: "Support" },
-  { id: "more", label: "Blog & settings" },
+  { id: "more", label: "Blog, emails & settings" },
 ] as const;
 export type AdminTab = (typeof ADMIN_TABS)[number]["id"];
 

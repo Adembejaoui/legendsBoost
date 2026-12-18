@@ -492,6 +492,8 @@
   "CustomerProfile": {
     "emailsTitle": "Correos de seguimiento del pedido",
     "emailsText": "Recibe un correo cuando tu booster empiece, publique avances o complete tu pedido.",
+    "marketingTitle": "Novedades y ofertas",
+    "marketingText": "Recibe un correo sobre nuevos servicios, descuentos y promociones.",
     "emailsError": "No se pudo guardar. Inténtalo de nuevo.",
     "eyebrow": "Ajustes de la cuenta",
     "title": "Mi perfil",
@@ -1099,5 +1101,21 @@
     "faq4A": "Sí. Tu página de pedido muestra el progreso, te permite chatear con tu booster y pausar el pedido cuando quieras jugar.",
     "faq5Q": "¿Cómo pago?",
     "faq5A": "Pagas de forma segura con Stripe en USD, EUR, GBP o AED. Puedes añadir un cupón al pagar, y tu pedido empieza en cuanto se confirma el pago."
+  },
+  "Unsubscribe": {
+    "metaTitle": "Preferencias de correo — LegendsBoost",
+    "title": "Darse de baja de novedades y ofertas",
+    "subtitle": "Seguirás recibiendo los correos sobre tus pedidos y tu cuenta",
+    "button": "Darme de baja",
+    "doneTitle": "Te has dado de baja",
+    "done": "Ya no recibirás novedades ni ofertas de LegendsBoost. Los correos sobre tus pedidos y tu cuenta siguen llegando.",
+    "resubscribe": "He cambiado de opinión, suscribirme de nuevo",
+    "resubscribedTitle": "Te has suscrito de nuevo",
+    "resubscribed": "¡Gracias! Volverás a recibir nuestras novedades y ofertas.",
+    "errorTitle": "Este enlace no ha funcionado",
+    "error": "Inicia sesión y desactiva «Novedades y ofertas» en tu perfil.",
+    "sideHeading": "Tu bandeja, tu decisión.",
+    "sideNote": "Solo enviamos novedades y ofertas a clientes, y cada correo tiene un enlace para dejar de recibirlas.",
+    "home": "Volver al inicio"
   }
 }

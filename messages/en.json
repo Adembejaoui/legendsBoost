@@ -492,6 +492,8 @@
   "CustomerProfile": {
     "emailsTitle": "Order update emails",
     "emailsText": "Get an email when your booster starts, posts progress or completes your order.",
+    "marketingTitle": "News and offers",
+    "marketingText": "Get an email about new services, discounts and promotions.",
     "emailsError": "Could not save. Please try again.",
     "eyebrow": "Account Settings",
     "title": "My Profile",
@@ -1099,5 +1101,21 @@
     "faq4A": "Yes. Your order page shows the progress, lets you chat with your booster and lets you pause the order whenever you want to play.",
     "faq5Q": "How do I pay?",
     "faq5A": "You pay securely through Stripe in USD, EUR, GBP or AED. You can add a coupon at checkout, and your order starts once the payment is confirmed."
+  },
+  "Unsubscribe": {
+    "metaTitle": "Email preferences — LegendsBoost",
+    "title": "Unsubscribe from news and offers",
+    "subtitle": "You will still get emails about your orders and your account",
+    "button": "Unsubscribe",
+    "doneTitle": "You are unsubscribed",
+    "done": "You will not receive LegendsBoost news and offers any more. Emails about your orders and your account still arrive.",
+    "resubscribe": "I changed my mind, subscribe me again",
+    "resubscribedTitle": "You are subscribed again",
+    "resubscribed": "Thank you! You will receive our news and offers again.",
+    "errorTitle": "This link did not work",
+    "error": "Sign in and turn off \"News and offers\" in your profile instead.",
+    "sideHeading": "Your inbox, your choice.",
+    "sideNote": "We only send news and offers to customers, and every email has a link to stop them.",
+    "home": "Back to the home page"
   }
 }

@@ -137,6 +137,8 @@ model CustomerProfile {
   timezone          String?
   /// Emails when the booster starts, posts progress or completes (2026-12-02).
   orderUpdateEmails Boolean  @default(true) @map("orderUpdateEmails")
+  /// News and offers sent by an admin (lib/email/marketing.ts). Off = unsubscribed (2026-12-18).
+  marketingEmails   Boolean  @default(true) @map("marketingEmails")
   createdAt         DateTime @default(now()) @map("createdAt")
   updatedAt         DateTime @updatedAt @map("updatedAt")
   user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -1852,4 +1854,23 @@ model PushSubscription {
 
   @@index([userId])
   @@map("pushSubscription")
+}
+
+/// Marketing email sent by an admin to many customers (2026-12-18). One
+/// outbox row per recipient (EMAIL_MARKETING, dedupeKey "marketing:<id>:<userId>")
+/// does the sending; progress is read from those rows.
+model MarketingCampaign {
+  id             String   @id @default(cuid())
+  subject        String
+  body           String
+  buttonLabel    String?  @map("buttonLabel")
+  buttonUrl      String?  @map("buttonUrl")
+  /// lib/email/marketing.ts MARKETING_AUDIENCES
+  audience       String
+  recipientCount Int      @map("recipientCount")
+  createdById    String?  @map("createdById")
+  createdAt      DateTime @default(now()) @map("createdAt")
+
+  @@index([createdAt])
+  @@map("marketingCampaign")
 }

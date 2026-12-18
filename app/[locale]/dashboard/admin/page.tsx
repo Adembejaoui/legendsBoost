@@ -19,6 +19,7 @@ import {
 import { CashbackView, CouponsView, LedgerView, PricingView } from "@/components/admin/hub/FinanceViews";
 import { ChatFlagsSection, TicketsWaitingSection } from "@/components/admin/hub/SupportViews";
 import { BlogListView, SettingsView } from "@/components/admin/hub/ContentViews";
+import { MarketingView } from "@/components/admin/hub/MarketingViews";
 import { SupportTicketList } from "@/components/support/SupportTicketList";
 
 export const dynamic = "force-dynamic";
@@ -73,6 +74,7 @@ function views(tab: AdminTab, c: AdminQueueCounts): [string, string, number?][] 
     case "more":
       return [
         ["blog", "Blog"],
+        ["marketing", "Marketing emails"],
         ["settings", "Settings"],
       ];
     default:
@@ -196,6 +198,8 @@ async function TabContent({ tab, view, sp, c, topBoosters }: { tab: AdminTab; vi
       return <ChatFlagsSection />;
     case "more:blog":
       return <BlogListView />;
+    case "more:marketing":
+      return <MarketingView />;
     case "more:settings":
       return <SettingsView />;
     default:

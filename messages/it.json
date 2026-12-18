@@ -492,6 +492,8 @@
   "CustomerProfile": {
     "emailsTitle": "Email sugli aggiornamenti dell’ordine",
     "emailsText": "Ricevi un’email quando il booster inizia, pubblica un avanzamento o completa l’ordine.",
+    "marketingTitle": "Novità e offerte",
+    "marketingText": "Ricevi un’email su nuovi servizi, sconti e promozioni.",
     "emailsError": "Impossibile salvare. Riprova.",
     "eyebrow": "Impostazioni dell’account",
     "title": "Il mio profilo",
@@ -1099,5 +1101,21 @@
     "faq4A": "Sì. La pagina dell'ordine mostra i progressi, ti permette di chattare con il tuo booster e di mettere in pausa l'ordine quando vuoi giocare.",
     "faq5Q": "Come pago?",
     "faq5A": "Paghi in sicurezza con Stripe in USD, EUR, GBP o AED. Puoi aggiungere un coupon al pagamento, e l'ordine parte appena il pagamento è confermato."
+  },
+  "Unsubscribe": {
+    "metaTitle": "Preferenze email — LegendsBoost",
+    "title": "Annulla l’iscrizione a novità e offerte",
+    "subtitle": "Continuerai a ricevere le email sui tuoi ordini e sul tuo account",
+    "button": "Annulla l’iscrizione",
+    "doneTitle": "Iscrizione annullata",
+    "done": "Non riceverai più novità e offerte di LegendsBoost. Le email sui tuoi ordini e sul tuo account continuano ad arrivare.",
+    "resubscribe": "Ho cambiato idea, iscrivimi di nuovo",
+    "resubscribedTitle": "Sei di nuovo iscritto",
+    "resubscribed": "Grazie! Riceverai di nuovo le nostre novità e offerte.",
+    "errorTitle": "Questo link non ha funzionato",
+    "error": "Accedi e disattiva «Novità e offerte» nel tuo profilo.",
+    "sideHeading": "La tua casella, la tua scelta.",
+    "sideNote": "Inviamo novità e offerte solo ai clienti, e ogni email ha un link per interromperle.",
+    "home": "Torna alla home"
   }
 }

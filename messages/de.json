@@ -492,6 +492,8 @@
   "CustomerProfile": {
     "emailsTitle": "E-Mails zum Bestellstatus",
     "emailsText": "Erhalte eine E-Mail, wenn dein Booster beginnt, Fortschritt meldet oder deine Bestellung abschließt.",
+    "marketingTitle": "News und Angebote",
+    "marketingText": "Erhalte eine E-Mail zu neuen Services, Rabatten und Aktionen.",
     "emailsError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
     "eyebrow": "Kontoeinstellungen",
     "title": "Mein Profil",
@@ -1099,5 +1101,21 @@
     "faq4A": "Ja. Deine Bestellseite zeigt den Fortschritt, du kannst mit deinem Booster chatten und die Bestellung pausieren, wann immer du spielen willst.",
     "faq5Q": "Wie bezahle ich?",
     "faq5A": "Du bezahlst sicher über Stripe in USD, EUR, GBP oder AED. An der Kasse kannst du einen Gutschein einlösen, und deine Bestellung startet, sobald die Zahlung bestätigt ist."
+  },
+  "Unsubscribe": {
+    "metaTitle": "E-Mail-Einstellungen — LegendsBoost",
+    "title": "News und Angebote abbestellen",
+    "subtitle": "E-Mails zu deinen Bestellungen und deinem Konto erhältst du weiterhin",
+    "button": "Abbestellen",
+    "doneTitle": "Du bist abgemeldet",
+    "done": "Du erhältst keine News und Angebote von LegendsBoost mehr. E-Mails zu deinen Bestellungen und deinem Konto kommen weiterhin an.",
+    "resubscribe": "Ich habe es mir anders überlegt, wieder anmelden",
+    "resubscribedTitle": "Du bist wieder angemeldet",
+    "resubscribed": "Danke! Du erhältst wieder unsere News und Angebote.",
+    "errorTitle": "Dieser Link hat nicht funktioniert",
+    "error": "Melde dich an und schalte „News und Angebote“ in deinem Profil aus.",
+    "sideHeading": "Dein Postfach, deine Wahl.",
+    "sideNote": "Wir senden News und Angebote nur an Kunden, und jede E-Mail enthält einen Link zum Abbestellen.",
+    "home": "Zur Startseite"
   }
 }

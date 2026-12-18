@@ -10,6 +10,8 @@ const profileUpdateSchema = z.object({
   country: z.string().trim().min(1).max(100).nullable().optional(),
   // Order update emails (2026-12-02).
   orderUpdateEmails: z.boolean().optional(),
+  // News and offers from admins (2026-12-18).
+  marketingEmails: z.boolean().optional(),
 });
 
 export async function GET() {

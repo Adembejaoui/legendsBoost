@@ -108,7 +108,7 @@ export const navigationByRole: Record<UserRole, DashboardNavItem[]> = {
     { id: "admin-boosters", label: "Boosters & users", href: "/dashboard/admin?tab=boosters", icon: "Shield" },
     { id: "admin-finance", label: "Finance", href: "/dashboard/admin?tab=finance", icon: "Wallet" },
     { id: "admin-support", label: "Support", href: "/dashboard/admin?tab=support", icon: "LifeBuoy" },
-    { id: "admin-more", label: "Blog & settings", href: "/dashboard/admin?tab=more", icon: "Settings" },
+    { id: "admin-more", label: "Blog, emails & settings", href: "/dashboard/admin?tab=more", icon: "Settings" },
   ],
 };
 

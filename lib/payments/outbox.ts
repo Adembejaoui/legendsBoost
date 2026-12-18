@@ -47,7 +47,9 @@ export type OutboxMessage =
   /** Stalled order: 2 h warning, final warning, "order taken back" (lib/boosters/stall.ts). */
   | { type: "EMAIL_BOOSTER_STALL"; payload: import("@/lib/email/booster-stall").StallEmailPayload }
   /** Customer: booster started, progress posted, order completed (lib/email/order-update.ts). */
-  | { type: "EMAIL_ORDER_UPDATE"; payload: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind } };
+  | { type: "EMAIL_ORDER_UPDATE"; payload: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind } }
+  /** One email of an admin marketing campaign (lib/email/marketing.ts). Sent in its own, slower batch. */
+  | { type: "EMAIL_MARKETING"; payload: { campaignId: string; userId: string } };
 
 export async function enqueueOutbox(
   tx: Prisma.TransactionClient,
@@ -104,6 +106,10 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
   EMAIL_ORDER_UPDATE: (async (p: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind }) => {
     const { sendOrderUpdateEmail } = await import("@/lib/email/order-update");
     await sendOrderUpdateEmail(p);
+  }) as Handler,
+  EMAIL_MARKETING: (async (p: { campaignId: string; userId: string }) => {
+    const { sendMarketingEmail } = await import("@/lib/email/marketing");
+    await sendMarketingEmail(p);
   }) as Handler,
   POOL_SIGNAL: (async (p: Extract<OutboxMessage, { type: "POOL_SIGNAL" }>["payload"]) => {
     const { signalPool } = await import("@/lib/realtime/live");
@@ -175,13 +181,27 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
   }) as Handler,
 };
 
-/** Dispatch due outbox rows. Never throws. */
-export async function dispatchOutbox(opts: { limit?: number } = {}): Promise<{ done: number; failed: number }> {
+/** Only dispatched when asked for by `types` (paced, can be thousands of rows). */
+const BATCHED_SEPARATELY: OutboxMessage["type"][] = ["EMAIL_MARKETING"];
+
+/**
+ * Dispatch due outbox rows. Never throws. `types` / `excludeTypes` pick the
+ * rows. Marketing emails are left out unless `types` names them, so a big
+ * campaign never delays order emails, notifications or the request that
+ * dispatches after an action.
+ */
+export async function dispatchOutbox(
+  opts: { limit?: number; types?: OutboxMessage["type"][]; excludeTypes?: OutboxMessage["type"][] } = {}
+): Promise<{ done: number; failed: number }> {
   let done = 0;
   let failed = 0;
   try {
     const due = await prisma.outboxEvent.findMany({
-      where: { status: "PENDING", availableAt: { lte: new Date() } },
+      where: {
+        status: "PENDING",
+        availableAt: { lte: new Date() },
+        type: { ...(opts.types ? { in: opts.types } : {}), notIn: opts.excludeTypes ?? (opts.types ? [] : BATCHED_SEPARATELY) },
+      },
       orderBy: { createdAt: "asc" },
       take: opts.limit ?? 20,
     });

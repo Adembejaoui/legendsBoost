@@ -23,6 +23,7 @@ export type CustomerProfileSelection = {
   preferredLanguage: string | null;
   timezone: string | null;
   orderUpdateEmails: boolean;
+  marketingEmails: boolean;
 } | null;
 
 export type BoosterProfileSelection = {
@@ -89,6 +90,7 @@ export const getDashboardContext = cache(
                   preferredLanguage: true,
                   timezone: true,
                   orderUpdateEmails: true,
+                  marketingEmails: true,
                 },
               },
             }

@@ -23,6 +23,12 @@ export interface EmailMessage {
   accent?: string;
   /** Text colour on the button. */
   onAccent?: string;
+  /** Replaces the small line under the card (trusted, already escaped HTML). */
+  footerHtml?: string;
+  /** Appended to the plain-text body (e.g. the unsubscribe link). */
+  footerText?: string;
+  /** Extra headers (e.g. List-Unsubscribe for marketing emails). */
+  headers?: Record<string, string>;
 }
 
 export function emailConfigured(): boolean {
@@ -33,7 +39,8 @@ export function appUrl(): string {
   return (process.env.APP_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 }
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = escapeHtml;
 
 export function renderEmailHtml(m: EmailMessage): string {
   const paragraphs = m.text
@@ -53,7 +60,7 @@ export function renderEmailHtml(m: EmailMessage): string {
     <h1 style="margin:0 0 14px;font-size:18px;color:#ffffff">${esc(m.subject)}</h1>
     ${paragraphs}${m.html ?? ""}${button}
   </div>
-  <p style="margin:16px 0 0;color:#52525b;font-size:12px">You received this email because of an action on your LegendsBoost account.</p>
+  <p style="margin:16px 0 0;color:#52525b;font-size:12px">${m.footerHtml ?? "You received this email because of an action on your LegendsBoost account."}</p>
 </div></body></html>`;
 }
 
@@ -69,11 +76,12 @@ export async function sendEmail(m: EmailMessage): Promise<{ sent: boolean }> {
     return { sent: false };
   }
   try {
-    const text = m.action ? `${m.text}\n\n${m.action.label}: ${m.action.url}` : m.text;
+    let text = m.action ? `${m.text}\n\n${m.action.label}: ${m.action.url}` : m.text;
+    if (m.footerText) text += `\n\n--\n${m.footerText}`;
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [m.to], subject: m.subject, text, html: renderEmailHtml(m) }),
+      body: JSON.stringify({ from, to: [m.to], subject: m.subject, text, html: renderEmailHtml(m), ...(m.headers ? { headers: m.headers } : {}) }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
