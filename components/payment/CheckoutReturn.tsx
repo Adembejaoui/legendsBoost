@@ -7,6 +7,7 @@ import { CheckCircle2, Clock, Loader2, XCircle } from 'lucide-react'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { formatMoney } from '@/lib/money'
+import { servicePath } from '@/lib/seo/short-paths'
 import { clearAttemptForOrder } from '@/lib/checkout/session-state'
 import type { OrderSummary } from '@/lib/orders/order-summary'
 import { OrderConfirmed } from './OrderConfirmed'
@@ -65,7 +66,7 @@ export function CheckoutReturn({ variant }: { variant: 'success' | 'cancelled' }
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         const o = d?.order
-        if (!gone && o?.gameSlug && o?.serviceSlug) setEditHref(`/games/${encodeURIComponent(o.gameSlug)}/services/${encodeURIComponent(o.serviceSlug)}`)
+        if (!gone && o?.gameSlug && o?.serviceSlug) setEditHref(servicePath(encodeURIComponent(o.gameSlug), encodeURIComponent(o.serviceSlug)))
       })
       .catch(() => undefined)
     return () => {

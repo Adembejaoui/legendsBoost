@@ -11,6 +11,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
 import { catalogText } from '@/lib/i18n/catalog'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { gamePath } from '@/lib/seo/short-paths'
+import { sharedCopy } from '@/lib/seo/english-copy'
 import { GamesSeoContent } from '@/components/games/GamesSeoContent'
 import { FaqAccordion } from '@/components/game/faq-accordion'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -62,7 +64,7 @@ export default async function GamesPage() {
             <GamesSeoContent />
           </GameSection>
           <GameSection id="play-styles" title={tGame('waysTitle')} intro={tGame('waysText')}>
-            <PlayStyles accent={ACCENT} hasVpn={false} duoServices={[]} coachingHref={null} />
+            <PlayStyles accent={ACCENT} hasVpn={false} duoServices={[]} coachingHref={null} texts={sharedCopy(await getLocale(), null)} />
           </GameSection>
           <GameSection id="journey" title={tGame('journeyTitle')} intro={tGame('journeyText')}>
             <OrderJourney accent={ACCENT} />
@@ -81,7 +83,7 @@ function GameChoiceCard({ game, count }: { game: Game; count: number | null | un
   const countLabel = count == null ? t('viewServices') : count === 0 ? t('noServices') : t('servicesAvailable', { count })
   return (
     <Link
-      href={`/games/${game.slug}`}
+      href={gamePath(game.slug)}
       className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111319] transition-all hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400"
       aria-label={t('chooseAria', { name: game.name, count: countLabel })}
     >

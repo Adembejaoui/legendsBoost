@@ -1,15 +1,16 @@
 import { Check } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { ServiceSeo } from '@/lib/content/seoContent'
+import { InlineLinks } from '@/components/seo/InlineLinks'
 
 /**
  * Written guide under the order form (lib/content/seoContent.ts): what the
  * service is, what is included and how ordering works. Texts arrive already
  * translated.
  */
-export function ServiceGuide({ service, content }: { service: string; content: ServiceSeo }) {
+export function ServiceGuide({ service, content, step3 = null }: { service: string; content: ServiceSeo; step3?: string | null }) {
   const t = useTranslations('Service')
-  const steps = [t('guideStep1', { service }), t('guideStep2'), t('guideStep3'), t('guideStep4')]
+  const steps = [t('guideStep1', { service }), t('guideStep2'), step3 ?? t('guideStep3'), t('guideStep4')]
   return (
     <section aria-labelledby="service-guide" className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <article>
@@ -18,7 +19,9 @@ export function ServiceGuide({ service, content }: { service: string; content: S
         </h2>
         <div className="mt-4 max-w-[70ch] space-y-3 text-sm leading-7 text-zinc-400">
           {content.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}>
+              <InlineLinks text={p} />
+            </p>
           ))}
         </div>
         <h3 className="mt-6 text-sm font-semibold text-white">{t('guideIncluded')}</h3>

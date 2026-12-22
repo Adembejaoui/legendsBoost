@@ -173,7 +173,7 @@ export function MarketingComposer({ audiences, games, configured }: { audiences:
         </label>
         <label className="space-y-1 text-sm">
           <span className="text-zinc-300">Button link</span>
-          <input value={buttonUrl} onChange={(e) => setButtonUrl(e.target.value)} maxLength={500} className={input} placeholder="/games/league-of-legends or https://…" />
+          <input value={buttonUrl} onChange={(e) => setButtonUrl(e.target.value)} maxLength={500} className={input} placeholder="/league-of-legends or https://…" />
         </label>
       </div>
 

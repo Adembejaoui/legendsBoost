@@ -14,10 +14,9 @@ export const OLD_SITE_REDIRECTS: Record<string, string> = {
   "/lol-normal-games-boosting": "/lol-normal-games-boost",
   // "Pay Per Games": a pro teammate per ranked game; the closest service is Net Win Boost (Solo or Duo).
   "/lol-play-with-high-elo-teammate": "/lol-net-win-boost",
-  "/tft-rank-boost": "/games/teamfight-tactics/services/rank-boost",
-  "/tft-win-boost": "/games/teamfight-tactics/services/win-boost",
-  "/tft-placements-boost": "/games/teamfight-tactics/services/placement-boost",
-  "/tft-placement-matchesl": "/games/teamfight-tactics/services/placement-boost",
+  // /tft-rank-boost, /tft-win-boost and /tft-placements-boost are the TFT
+  // pages' own addresses again (lib/seo/short-paths.ts, 2026-12-22).
+  "/tft-placement-matchesl": "/tft-placements-boost",
   // Other pages
   "/privacy-policy-2": "/privacy",
   "/privacy-policy": "/privacy",

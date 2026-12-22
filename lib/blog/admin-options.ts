@@ -3,7 +3,7 @@ import { gameServices } from "@/lib/catalog/game-services";
 import { getServiceTemplate } from "@/lib/catalog/service-templates";
 import { listLinkableArticles } from "@/lib/blog/service";
 import type { LinkTarget } from "@/lib/blog/links";
-import { servicePath } from "@/lib/seo/short-paths";
+import { gamePath, servicePath } from "@/lib/seo/short-paths";
 import { siteUrl } from "@/lib/site/url";
 
 const PAGES: LinkTarget[] = [
@@ -30,7 +30,7 @@ export async function blogEditorOptions() {
   const articles = await listLinkableArticles();
   const linkTargets: LinkTarget[] = [
     ...PAGES,
-    ...games.map((g) => ({ group: "Games", label: g.name, href: `/games/${g.slug}` })),
+    ...games.map((g) => ({ group: "Games", label: g.name, href: gamePath(g.slug) })),
     ...offers.map((s) => ({ group: "Services", label: s.label, href: s.href })),
     ...articles.map((a) => ({ group: "Articles", label: a.title, href: `/blog/${a.slug}`, locale: a.locale, postId: a.id })),
   ];

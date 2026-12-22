@@ -5,6 +5,7 @@ import type { GameServiceOffer } from '@/types/catalog'
 import type { ServiceTemplate } from '@/types/catalog'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { getServiceTemplate } from '@/lib/catalog/service-templates'
+import { gamePath } from '@/lib/seo/short-paths'
 import { Trophy, Target, FileText, Star, Gamepad2, GraduationCap, Medal, ShieldCheck, TrendingUp, User } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
@@ -12,6 +13,8 @@ interface ServicePageHeaderProps {
   game: GameDefinition
   offer: GameServiceOffer
   template: ServiceTemplate
+  /** H1 written for this page (English SEO texts); null = the generated one. */
+  heading?: string | null
 }
 
 const iconMap: Record<string, any> = {
@@ -27,7 +30,7 @@ const iconMap: Record<string, any> = {
   'double-up-boost': User,
 }
 
-export function ServicePageHeader({ game, offer, template }: ServicePageHeaderProps) {
+export function ServicePageHeader({ game, offer, template, heading: customHeading = null }: ServicePageHeaderProps) {
   const t = useTranslations('Service')
   const title = offer.title ?? template.title
   // Heading with the game for search engines ("Net Win Boost League of Legends"),
@@ -36,7 +39,7 @@ export function ServicePageHeader({ game, offer, template }: ServicePageHeaderPr
   const namesGame =
     [game.name, game.shortName, 'LoL', 'TFT'].some((n) => n && words.includes(n.toLowerCase())) ||
     title.toLowerCase().includes(game.name.toLowerCase())
-  const heading = namesGame ? title : t('h1', { service: title, game: game.name })
+  const heading = customHeading ?? (namesGame ? title : t('h1', { service: title, game: game.name }))
   const Icon = iconMap[offer.serviceSlug] ?? Trophy
 
   return (
@@ -44,7 +47,7 @@ export function ServicePageHeader({ game, offer, template }: ServicePageHeaderPr
       <Breadcrumb
         items={[
           { label: t('games'), href: '/games' },
-          { label: game.name, href: `/games/${game.slug}` },
+          { label: game.name, href: gamePath(game.slug) },
           { label: title },
         ]}
       />

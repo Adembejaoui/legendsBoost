@@ -18,7 +18,7 @@ import { getRequestCurrency } from '@/lib/currency/server'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { seoOverride } from '@/lib/seo/page-overrides'
 import { breadcrumbLd, faqLd, itemListLd } from '@/lib/seo/structured-data'
-import { servicePath } from '@/lib/seo/short-paths'
+import { gamePath, servicePath } from '@/lib/seo/short-paths'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getOffersWithTemplate as offersFor } from '@/lib/catalog/catalog-utils'
 import type { Game } from '@/types/game'
@@ -27,6 +27,8 @@ import { GameSection, OrderJourney, OrderPreview, PlayStyles, TrustStrip } from 
 import { getRankSystemsByGame } from '@/lib/catalog/rank-systems'
 
 import { DUO_SERVICES } from '@/lib/catalog/duo'
+import { applyIntro, gameCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
+import { formatMoney } from '@/lib/money'
 
 interface GamePageProps {
   params: Promise<{ gameSlug: string }>
@@ -50,13 +52,23 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
     .slice(0, 4)
     .map(({ offer, template }) => ct(offer.title ?? template.title))
     .join(', ')
-  const path = `/games/${game.slug}`
-  const custom = seoOverride(locale, path)
+  const custom = seoOverride(locale, `/games/${game.slug}`)
+  // English SEO texts from the client PDFs (2026-12-22); "From {price}" is the lowest live price.
+  const copy = gameCopy(locale, game.slug)
+  let description = custom?.description ?? seo('gameDescription', { game: game.name, services })
+  if (copy?.description) {
+    const prices = copy.description.includes('{price}')
+      ? (await getStorefrontServices(game.slug, await getRequestCurrency()).catch(() => []))
+          .flatMap((s) => (s.availability === 'available' && s.startingPrice ? [s.startingPrice] : []))
+          .sort((a, b) => a.amount - b.amount)
+      : []
+    description = withPrice(copy.description, prices[0] ? formatMoney(prices[0].amount, prices[0].currency) : null)
+  }
   return pageMetadata({
-    title: custom?.title ?? seo('gameTitle', { game: game.name }),
-    description: custom?.description ?? seo('gameDescription', { game: game.name, services }),
-    absoluteTitle: !!custom,
-    path,
+    title: copy?.title ?? custom?.title ?? seo('gameTitle', { game: game.name }),
+    description,
+    absoluteTitle: !!(copy?.title ?? custom),
+    path: gamePath(game.slug),
     locale,
   })
 }
@@ -84,7 +96,12 @@ export default async function GamePage({ params }: GamePageProps) {
   const locale = await getLocale()
   const seo = await getTranslations('Seo')
   const tService = await getTranslations('Service')
-  const guide = gameSeo[game.slug]
+  const copy = gameCopy(locale, game.slug)
+  const shared = sharedCopy(locale, game.slug)
+  const seoGuide = gameSeo[game.slug]
+  const guide = seoGuide
+    ? { heading: copy?.heading ?? ct(seoGuide.heading), paragraphs: applyIntro(seoGuide.paragraphs.map((p) => ct(p)), copy) }
+    : null
   const faqs = (gameFaqs[game.slug] ?? []).map((f) => ({ question: ct(f.q), answer: ct(f.a) }))
   const tPage = await getTranslations('GamePage')
 
@@ -114,7 +131,7 @@ export default async function GamePage({ params }: GamePageProps) {
             [
               { name: seo('home'), path: '/' },
               { name: tService('games'), path: '/games' },
-              { name: game.name, path: `/games/${game.slug}` },
+              { name: game.name, path: gamePath(game.slug) },
             ],
             locale,
           ),
@@ -135,7 +152,7 @@ export default async function GamePage({ params }: GamePageProps) {
               <div className="mb-2 text-xs font-medium uppercase tracking-[0.2em]" style={{ color: game.accent }}>
                 {game.name}
               </div>
-              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('h1', { game: game.name })}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{copy?.h1 ?? t('h1', { game: game.name })}</h1>
               <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
                 {ct(game.shortDescription)} {tPage('servicesText')}
               </p>
@@ -159,6 +176,7 @@ export default async function GamePage({ params }: GamePageProps) {
             hasVpn={game.slug === 'league-of-legends'}
             duoServices={duoServices}
             coachingHref={titleOf('coaching') ? servicePath(game.slug, 'coaching') : null}
+            texts={shared}
           />
         </GameSection>
 
@@ -184,11 +202,11 @@ export default async function GamePage({ params }: GamePageProps) {
           <section aria-labelledby="game-guide" className="border-t border-white/[0.06]">
             <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:px-10">
               <h2 id="game-guide" className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                {ct(guide.heading)}
+                {guide.heading}
               </h2>
               <div className="max-w-[70ch] space-y-4 text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">
                 {guide.paragraphs.map((p) => (
-                  <p key={p}>{ct(p)}</p>
+                  <p key={p}>{p}</p>
                 ))}
               </div>
             </div>

@@ -2,6 +2,7 @@ import type { Game } from '@/types/game'
 import { ArrowRight } from 'lucide-react'
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from 'next-intl'
+import { gamePath } from '@/lib/seo/short-paths'
 
 export function RelatedGames({ games }: { games: Game[] }) {
   const t = useTranslations('Game')
@@ -24,7 +25,7 @@ export function RelatedGames({ games }: { games: Game[] }) {
           {games.map((game) => (
             <Link
               key={game.slug}
-              href={`/games/${game.slug}`}
+              href={gamePath(game.slug)}
               className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111319] transition-all hover:border-white/20"
             >
               <div className="relative h-32 overflow-hidden">

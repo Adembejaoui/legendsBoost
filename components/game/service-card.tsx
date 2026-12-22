@@ -1,5 +1,6 @@
 import type { Service } from '@/types/service'
 import { cn } from '@/lib/utils'
+import { servicePath } from '@/lib/seo/short-paths'
 import { ArrowRight } from 'lucide-react'
 import { Link } from "@/i18n/navigation";
 
@@ -12,7 +13,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ service, gameSlug, gameName, accent = '#8b5cf6', priority = false }: ServiceCardProps) {
-  const href = `/games/${gameSlug}/services/${service.slug}`
+  const href = servicePath(gameSlug, service.slug)
   const Icon = service.icon
 
   return (

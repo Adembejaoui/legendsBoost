@@ -37,7 +37,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "LoL, VALORANT & TFT boosting",
+      "eyebrow": "League of Legends Boost | Safe LoL Boosting Service",
       "title": "Play smarter.<br></br><muted>Reach your</muted><br></br>next level.",
       "text": "Discover gaming services with transparent pricing, clear service rules, and support throughout your order.",
       "explore": "Explore games",
@@ -125,7 +125,7 @@
   "Games": {
     "metaTitle": "Boosting Services for LoL, VALORANT & TFT | LegendsBoost",
     "metaDescription": "Pick your game: League of Legends, VALORANT or Teamfight Tactics. Rank boosts, wins, placements and coaching with live prices and secure payment.",
-    "title": "Choose your game",
+    "title": "Game Boosting Services | Choose Your Game",
     "text": "Pick a game to see its services. You configure your order next and pay securely with Stripe.",
     "viewServices": "View services",
     "noServices": "No services available yet",
@@ -1084,7 +1084,7 @@
   },
   "GamesPage": {
     "seoTitle": "Boosting and coaching for every game",
-    "intro1": "We offer boosting and coaching for League of Legends, VALORANT and Teamfight Tactics. Every order is handled by a verified booster or coach, and you follow it from your own order page.",
+    "intro1": "We offer boosting and coaching for League of Legends, VALORANT and Teamfight Tactics. Every order is handled by Challenger boosters or coaches, and you follow it from your own order page.",
     "intro2": "Pick a game, choose a service and set your current rank, your goal and your options. You see the full price before you pay, and you can pause your order whenever you want to play.",
     "gameHeading": "{game} boosting",
     "lolText": "Climb the ranked ladder, win ranked games, finish your placement matches, or level up your account and champion mastery. Arena and normal games are covered too, and coaching helps you improve on your own.",

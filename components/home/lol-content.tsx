@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import type { HomeContent } from '@/lib/content/home'
+import { InlineLinks } from '@/components/seo/InlineLinks'
 
 /**
  * Home page text sections from the client PDFs (2026-12-04): the League of
@@ -27,7 +28,7 @@ export function LolIntroSection({ content, eyebrow }: { content: HomeContent; ey
               <article key={s.title} className="py-9 first:pt-8">
                 <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{s.title}</h3>
                 <div className="mt-4 max-w-[68ch] space-y-4 text-sm leading-7 text-zinc-400">
-                  {s.paras.map((p, i) => <p key={i}>{p}</p>)}
+                  {s.paras.map((p, i) => <p key={i}><InlineLinks text={p} /></p>)}
                 </div>
               </article>
             ))}

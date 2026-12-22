@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { MOVED_SERVICE_PATHS, SHORT_SERVICE_PATHS } from "./lib/seo/short-paths";
+import { MOVED_SERVICE_PATHS, SHORT_GAME_PATHS, SHORT_SERVICE_PATHS } from "./lib/seo/short-paths";
 import { routing } from "./i18n/routing";
 import { OLD_SITE_REDIRECTS } from "./lib/seo/old-site-redirects";
 
@@ -9,6 +9,16 @@ const ALL_LOCALES = routing.locales.join("|");
 const OTHER_LOCALES = routing.locales.filter((l) => l !== routing.defaultLocale).join("|");
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+/**
+ * Long address -> short main address of every game and service page that has
+ * one (client SEO PDFs 2026-12-22): "/games/valorant/services/rank-boost" ->
+ * "/valorant-rank-boost", "/games/valorant" -> "/valorant".
+ */
+const LONG_TO_SHORT: [string, string][] = [
+  ...Object.entries(SHORT_SERVICE_PATHS).map(([key, short]): [string, string] => [`/games/${key.replace("/", "/services/")}`, short]),
+  ...Object.entries(SHORT_GAME_PATHS).map(([game, short]): [string, string] => [`/games/${game}`, short]),
+];
 
 /**
  * Content-Security-Policy (production audit, 2026-11-15). Only the services
@@ -71,8 +81,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "ddragon.leagueoflegends.com" }],
   },
-  // Short page addresses (client PDFs 2026-11-19). The browser keeps the short
-  // address; the old /games/... links keep working. The language proxy runs
+  // Short page addresses (client PDFs 2026-11-19, 2026-12-22). The browser keeps
+  // the short address; old /games/... links get a 301 to it. The language proxy runs
   // first and turns /lol-boosting into /en/lol-boosting (or /fr/...), so the
   // short addresses are matched with the language in front.
   // Moved short addresses: permanent redirect, with or without a language prefix.
@@ -83,6 +93,13 @@ const nextConfig: NextConfig = {
         { source: from, destination: to, permanent: true },
         { source: `/:locale(${ALL_LOCALES})${from}`, destination: `/:locale${to}`, permanent: true },
       ]),
+      // Long /games/... addresses -> the short main address, in one step (no chain):
+      // English goes straight to the address without a prefix.
+      ...LONG_TO_SHORT.flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: true },
+        { source: `/${routing.defaultLocale}${from}`, destination: to, permanent: true },
+        { source: `/:locale(${OTHER_LOCALES})${from}`, destination: `/:locale${to}`, permanent: true },
+      ]),
       // Public booster list and profiles, removed 2026-12-04: send old links to the About page.
       { source: "/boosters/:name*", destination: "/about", permanent: true },
       { source: `/:locale(${OTHER_LOCALES})/boosters/:name*`, destination: "/:locale/about", permanent: true },
@@ -92,10 +109,16 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // One list (lib/seo/short-paths.ts) for these rewrites, links, the sitemap and canonical tags.
-    return Object.entries(SHORT_SERVICE_PATHS).map(([key, short]) => ({
-      source: `/:locale(${ALL_LOCALES})${short}`,
-      destination: `/:locale/games/${key.replace("/", "/services/")}`,
-    }));
+    return [
+      ...Object.entries(SHORT_SERVICE_PATHS).map(([key, short]) => ({
+        source: `/:locale(${ALL_LOCALES})${short}`,
+        destination: `/:locale/games/${key.replace("/", "/services/")}`,
+      })),
+      ...Object.entries(SHORT_GAME_PATHS).map(([game, short]) => ({
+        source: `/:locale(${ALL_LOCALES})${short}`,
+        destination: `/:locale/games/${game}`,
+      })),
+    ];
   },
   async headers() {
     return [

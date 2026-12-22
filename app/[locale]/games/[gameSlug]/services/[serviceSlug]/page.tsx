@@ -14,13 +14,14 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { catalogText, localizeField } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { servicePath } from '@/lib/seo/short-paths'
+import { gamePath, servicePath } from '@/lib/seo/short-paths'
 import { serviceReviews } from '@/lib/reviews/service'
 import { breadcrumbLd, faqLd, serviceLd } from '@/lib/seo/structured-data'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { faqFor } from '@/lib/content/faqAC'
 import { seoForService } from '@/lib/content/seoContent'
 import { formatMoney } from '@/lib/money'
+import { applyIntro, serviceCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
 
 interface ServicePageProps {
   params: Promise<{ gameSlug: string; serviceSlug: string }>
@@ -42,12 +43,21 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   // "LoL Coaching" already names the game: no "League of Legends" after it.
   const namesGame = [entry.game.name, entry.game.shortName, 'LoL', 'TFT'].some((n) => n && service.toLowerCase().split(/[\s-]+/).includes(n.toLowerCase())) || service.toLowerCase().includes(entry.game.name.toLowerCase())
   const title = namesGame ? t('serviceTitleOwn', { service }) : t('serviceTitle', { service, game: entry.game.name })
-  const desc = price
-    ? t('serviceDescriptionPrice', { description, price: formatMoney(price.amount, price.currency) })
+  const priceText = price ? formatMoney(price.amount, price.currency) : null
+  const desc = priceText
+    ? t('serviceDescriptionPrice', { description, price: priceText })
     : t('serviceDescription', { description })
+  // English SEO texts from the client PDFs (2026-12-22).
+  const copy = serviceCopy(locale, gameSlug, serviceSlug)
   return {
     // One indexed address per service: the short one when it exists.
-    ...pageMetadata({ title, description: desc, path: servicePath(gameSlug, serviceSlug), locale }),
+    ...pageMetadata({
+      title: copy?.title ?? title,
+      description: copy?.description ? withPrice(copy.description, priceText) : desc,
+      absoluteTitle: !!copy?.title,
+      path: servicePath(gameSlug, serviceSlug),
+      locale,
+    }),
   }
 }
 
@@ -120,9 +130,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const reviews = await serviceReviews(game.slug, offer.serviceSlug).catch(() => null)
   const faqs = faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))
   const seoText = seoForService(game.slug, offer.serviceSlug)
+  const copy = serviceCopy(locale, game.slug, offer.serviceSlug)
   const guide = seoText
-    ? { heading: ct(seoText.heading), paragraphs: seoText.paragraphs.map((p) => ct(p)), included: seoText.included.map((i) => ct(i)) }
+    ? {
+        heading: copy?.heading ?? ct(seoText.heading),
+        paragraphs: applyIntro(seoText.paragraphs.map((p) => ct(p)), copy),
+        included: seoText.included.map((i) => ct(i)),
+      }
     : null
+  const pageText = { h1: copy?.h1 ?? null, whyExtra: copy?.whyExtra ?? null, shared: sharedCopy(locale, game.slug) }
 
   return (
     <>
@@ -132,7 +148,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             [
               { name: seo('home'), path: '/' },
               { name: tService('games'), path: '/games' },
-              { name: game.name, path: `/games/${game.slug}` },
+              { name: game.name, path: gamePath(game.slug) },
               { name: serviceName, path },
             ],
             locale,
@@ -159,6 +175,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           champions={champions}
           reviews={reviews}
           guide={guide}
+          pageText={pageText}
         />
       </main>
       <SiteFooter />

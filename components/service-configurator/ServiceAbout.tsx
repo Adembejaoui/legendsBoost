@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
  * service pages (legendsboost.com, 2026-12-05), reworded to match how this app
  * works; messages Service.about* and Service.why*.
  */
-export function ServiceAbout({ game }: { game: string }) {
+export function ServiceAbout({ game, about1 = null, whyExtra = null }: { game: string; about1?: string | null; whyExtra?: string | null }) {
   const t = useTranslations('Service')
   return (
     <section aria-labelledby="service-about">
@@ -15,7 +15,7 @@ export function ServiceAbout({ game }: { game: string }) {
       <div className="rounded-xl border border-white/[0.07] bg-[#111319] p-5 sm:p-6">
         <p className="text-[15px] font-medium leading-relaxed text-zinc-100">{t('aboutIntro', { game })}</p>
         <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-400">
-          <p>{t('about1')}</p>
+          <p>{about1 ?? t('about1')}</p>
           <p>{t('about2', { game })}</p>
           <p>{t('about3')}</p>
         </div>
@@ -29,6 +29,7 @@ export function ServiceAbout({ game }: { game: string }) {
               </li>
             ))}
           </ul>
+          {whyExtra ? <p className="mt-4 text-sm leading-relaxed text-zinc-400">{whyExtra}</p> : null}
         </div>
       </div>
     </section>

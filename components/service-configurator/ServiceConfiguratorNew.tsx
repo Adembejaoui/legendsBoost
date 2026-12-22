@@ -15,6 +15,7 @@ import { ServiceAbout } from '@/components/service-configurator/ServiceAbout'
 import { ServiceReviews } from '@/components/service-configurator/ServiceReviews'
 import { ServiceGuide } from '@/components/service-configurator/ServiceGuide'
 import type { ServiceSeo } from '@/lib/content/seoContent'
+import type { SharedCopy } from '@/lib/seo/english-copy'
 import type { ServiceReviews as ServiceReviewsData } from '@/lib/reviews/service'
 import { faqFor } from '@/lib/content/faqAC'
 import { ChampionPicker } from '@/components/configurator/ChampionPicker'
@@ -42,9 +43,17 @@ interface ServiceConfiguratorNewProps {
   reviews?: ServiceReviewsData | null
   /** Written guide under the form (lib/content/seoContent.ts), already translated. */
   guide?: ServiceSeo | null
+  /** English SEO texts of this page (lib/seo/english-copy.ts); null fields keep the defaults. */
+  pageText?: ServicePageText
 }
 
-export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null, guide = null }: ServiceConfiguratorNewProps) {
+export interface ServicePageText {
+  h1: string | null
+  whyExtra: string | null
+  shared: SharedCopy | null
+}
+
+export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null, guide = null, pageText }: ServiceConfiguratorNewProps) {
   const t = useTranslations('Service')
   const ct = useCatalogText()
   const [values, setValues] = useState<Record<string, unknown>>(() => {
@@ -286,7 +295,7 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
 
   return (
     <ServiceConfiguratorLayout
-      header={<ServicePageHeader game={game} offer={offer} template={template} />}
+      header={<ServicePageHeader game={game} offer={offer} template={template} heading={pageText?.h1 ?? null} />}
       tabs={<ServiceNavigationTabs gameSlug={game.slug} activeServiceSlug={offer.serviceSlug} offers={allOffers} />}
       left={
         <div className="space-y-3">
@@ -297,10 +306,10 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
       footer={
         <>
           <ServiceReviews data={reviews} />
-          {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} /> : null}
+          {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} step3={pageText?.shared?.guideStep3 ?? null} /> : null}
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
-            <ServiceAbout game={game.name} />
+            <ServiceAbout game={game.name} about1={pageText?.shared?.about1 ?? null} whyExtra={pageText?.whyExtra ?? null} />
           </div>
         </>
       }

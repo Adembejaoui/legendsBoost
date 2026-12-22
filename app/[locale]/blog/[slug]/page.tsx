@@ -19,6 +19,7 @@ import { blogImageUrl } from '@/lib/blog/image-url'
 import { localizedPath } from '@/lib/i18n/alternates'
 import { siteUrl } from '@/lib/site/url'
 import { clipDescription } from '@/lib/seo/metadata'
+import { gamePath } from '@/lib/seo/short-paths'
 
 type Params = Promise<{ slug: string }>
 
@@ -205,7 +206,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               <h2 className={cn(display.className, 'text-3xl font-semibold leading-none text-white sm:text-4xl')}>{t('ctaTitle')}</h2>
               <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">{t('ctaText')}</p>
               <Link
-                href={game ? `/games/${game.slug}` : '/games'}
+                href={game ? gamePath(game.slug) : '/games'}
                 className="mt-5 inline-flex h-11 items-center rounded-lg bg-orange-500 px-5 text-sm font-semibold text-white hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {game ? t('ctaGame', { game: game.name }) : t('ctaButton')}

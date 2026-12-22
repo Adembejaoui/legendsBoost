@@ -37,12 +37,15 @@ export async function PlayStyles({
   hasVpn,
   duoServices,
   coachingHref,
+  texts = null,
 }: {
   accent: string
   /** VPN and Appear Offline are free extras on League of Legends Solo orders. */
   hasVpn: boolean
   duoServices: { title: string; href: string }[]
   coachingHref: string | null
+  /** English texts for this page (lib/seo/english-copy.ts); null = the translated defaults. */
+  texts?: { soloText: string; coachText: string } | null
 }) {
   const t = await getTranslations('GamePage')
   const cards = [
@@ -51,7 +54,7 @@ export async function PlayStyles({
       icon: KeyRound,
       title: t('soloTitle'),
       best: t('soloBest'),
-      text: t('soloText'),
+      text: texts?.soloText ?? t('soloText'),
       extra: hasVpn ? t('soloVpn') : null,
       links: [] as { title: string; href: string }[],
     },
@@ -69,7 +72,7 @@ export async function PlayStyles({
       icon: Headset,
       title: t('coachTitle'),
       best: t('coachBest'),
-      text: t('coachText'),
+      text: texts?.coachText ?? t('coachText'),
       extra: null,
       links: coachingHref ? [{ title: t('coachLink'), href: coachingHref }] : [],
     },
