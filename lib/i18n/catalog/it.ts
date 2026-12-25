@@ -261,6 +261,7 @@ export const catalogIt: Record<string, string> = {
   "A focused service catalog is in preparation.": "Un catalogo di servizi mirato è in preparazione.",
   "Services will appear after eligibility review.": "I servizi appariranno dopo la verifica.",
   "Arena Boost": "Boost Arena",
+  "Level Boost": "Boost livello",
   "Normal Matches": "Partite normali",
   "Normal (unranked) matches played with optional game-mode preferences.": "Partite normali (non classificate) con preferenze facoltative sulla modalità di gioco.",
   "Champion Mastery": "Champion Mastery",

@@ -261,6 +261,7 @@ export const catalogNb: Record<string, string> = {
   "A focused service catalog is in preparation.": "Et målrettet tjenesteutvalg er under arbeid.",
   "Services will appear after eligibility review.": "Tjenestene vises etter vurdering.",
   "Arena Boost": "Arena-boost",
+  "Level Boost": "Nivåboost",
   "Normal Matches": "Vanlige kamper",
   "Normal (unranked) matches played with optional game-mode preferences.": "Vanlige (urangerte) kamper med valgfrie ønsker om spillmodus.",
   "Champion Mastery": "Champion Mastery",

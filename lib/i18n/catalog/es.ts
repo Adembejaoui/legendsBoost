@@ -29,6 +29,7 @@ export const catalogEs: Record<string, string> = {
   "Placement Boost": "Placement Boost",
   "Placement matches played at the start of a ranked season or after a rank reset. Quantity depends on the game-specific configuration.": "Partidas de clasificación al inicio de una temporada o tras un reinicio de rango. La cantidad depende de la configuración de cada juego.",
   "Arena Boost": "Arena Boost",
+  "Level Boost": "Boost de nivel",
   "Arena mode wins. This service does not use a ranked ladder; its fields are defined by the Arena offer configuration.": "Victorias en modo Arena. Este servicio no usa una escalera clasificatoria; sus campos vienen de la configuración de Arena.",
   "Normal Matches": "Partidas normales",
   "Normal (unranked) matches played with optional game-mode preferences.": "Partidas normales (no clasificatorias) con tus modos de juego preferidos opcionales.",

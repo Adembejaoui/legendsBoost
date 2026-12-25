@@ -29,6 +29,7 @@ export const catalogAr: Record<string, string> = {
   "Placement Boost": "بوست مباريات التصنيف",
   "Placement matches played at the start of a ranked season or after a rank reset. Quantity depends on the game-specific configuration.": "مباريات تصنيف تُلعب في بداية الموسم أو بعد إعادة ضبط الرتبة. تعتمد الكمية على إعدادات كل لعبة.",
   "Arena Boost": "بوست Arena",
+  "Level Boost": "بوست المستوى",
   "Arena mode wins. This service does not use a ranked ladder; its fields are defined by the Arena offer configuration.": "انتصارات في وضع Arena. لا تستخدم هذه الخدمة سلم تصنيف؛ تأتي حقولها من إعدادات Arena.",
   "Normal Matches": "المباريات العادية",
   "Normal (unranked) matches played with optional game-mode preferences.": "مباريات عادية (غير مصنفة) مع أوضاع لعب مفضلة اختيارية.",

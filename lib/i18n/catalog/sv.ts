@@ -261,6 +261,7 @@ export const catalogSv: Record<string, string> = {
   "A focused service catalog is in preparation.": "Ett fokuserat tjänsteutbud förbereds.",
   "Services will appear after eligibility review.": "Tjänsterna visas efter granskning.",
   "Arena Boost": "Arena-boost",
+  "Level Boost": "Nivåboost",
   "Normal Matches": "Vanliga matcher",
   "Normal (unranked) matches played with optional game-mode preferences.": "Vanliga (orankade) matcher med valfria önskemål om spelläge.",
   "Champion Mastery": "Champion Mastery",
