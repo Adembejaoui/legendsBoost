@@ -114,7 +114,7 @@ export async function POST(req: Request) {
         fullName: data.personal.fullName,
         email: dbUser.email,
         country: data.personal.country,
-        phoneNumber: data.personal.phoneNumber ?? null,
+        phoneNumber: data.personal.phoneNumber || null,
         discordUsername: data.personal.discordUsername,
       },
       games: data.games,

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import type { RankDivision } from '@/types/catalog'
 import { cn } from '@/lib/utils'
 
@@ -16,16 +17,18 @@ export function DivisionPicker({
   onChange,
   disabled = false,
 }: DivisionPickerProps) {
+  const t = useTranslations('Service')
+  const tf = useTranslations('BoosterForm')
   if (!divisions || divisions.length === 0) return null
 
   return (
     <div className="space-y-2">
       <span className="text-xs font-medium text-zinc-400 uppercase tracking-[0.16em]">
-        Division
+        {t('division')}
       </span>
       <div
         role="radiogroup"
-        aria-label="Division"
+        aria-label={t('division')}
         className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
       >
         {divisions.map((division) => {
@@ -59,7 +62,7 @@ export function DivisionPicker({
         onClick={() => onChange(null)}
         className="mt-1 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-transparent px-3 py-1.5 text-xs text-zinc-400 hover:bg-white/5 hover:text-white"
       >
-        Clear division
+        {tf('clearDivision')}
       </button>
     </div>
   )

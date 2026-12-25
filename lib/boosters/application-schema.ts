@@ -39,10 +39,10 @@ export const boosterApplicationSchema = z.object({
       .min(2, "Full name must be at least 2 characters")
       .max(100, "Full name is too long"),
     country: z.string().trim().min(1, "Country is required").max(100, "Country is too long"),
+    // Optional: the form sends "" when it is left empty.
     phoneNumber: z
       .string()
       .trim()
-      .min(1, "Phone number is required")
       .max(50, "Phone number is too long")
       .optional()
       .nullable(),

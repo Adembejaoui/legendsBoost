@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import type { RankSelection, RankSystem } from '@/types/catalog'
 import { ImageFallback } from '@/components/ui/image-fallback'
 import { DivisionPicker } from './DivisionPicker'
@@ -26,6 +27,7 @@ export function RankPicker({
   required,
   disabled = false,
 }: RankPickerProps) {
+  const t = useTranslations('BoosterForm')
   const [selectedTierId, setSelectedTierId] = useState<string | null>(null)
   const [selectedDivisionId, setSelectedDivisionId] = useState<string | null>(null)
 
@@ -142,12 +144,12 @@ export function RankPicker({
 
       {(selectedTierId || selectedDivisionId) && !disabled && (
         <p className="text-xs text-zinc-500">
-          Selected: {formatSelectionDisplay(rankSystem, selectedTierId, selectedDivisionId)}
+          {t('selected')} {formatSelectionDisplay(rankSystem, selectedTierId, selectedDivisionId)}
         </p>
       )}
 
       {required && !value ? (
-        <p className="text-xs text-rose-400">This field is required.</p>
+        <p className="text-xs text-rose-400">{t('errRequired')}</p>
       ) : null}
     </div>
   )

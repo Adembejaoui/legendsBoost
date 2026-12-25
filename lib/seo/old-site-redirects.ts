@@ -17,12 +17,17 @@ export const OLD_SITE_REDIRECTS: Record<string, string> = {
   // /tft-rank-boost, /tft-win-boost and /tft-placements-boost are the TFT
   // pages' own addresses again (lib/seo/short-paths.ts, 2026-12-22).
   "/tft-placement-matchesl": "/tft-placements-boost",
+  // Still known to Google but answering 404 (Search Console, 2026-12-25).
+  "/rank-boost-val": "/valorant-rank-boost",
+  "/win-boost-val": "/valorant-win-boost",
+  "/unrated-matches-val": "/valorant-unrated-matches",
+  "/coaching": "/lol-coaching",
   // Other pages
   "/privacy-policy-2": "/privacy",
   "/privacy-policy": "/privacy",
   "/terms-of-service": "/terms",
   "/reviews": "/about",
-  "/booster-application": "/dashboard/customer/become-booster",
+  "/booster-application": "/become-a-booster",
   "/user-dashboard": "/dashboard",
   "/password-reset": "/forgot-password",
   // Blog posts: same address under /blog (imported with the same slug).

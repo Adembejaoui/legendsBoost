@@ -38,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...gameServices.filter((s) => s.visibility !== "hidden").map((s) => page(servicePath(s.gameSlug, s.serviceSlug), "weekly", 0.7)),
     page("/blog", "daily", 0.6),
     page("/about", "weekly", 0.4),
+    page("/become-a-booster", "weekly", 0.4),
   ].flat();
 
   let posts: Awaited<ReturnType<typeof sitemapPosts>> = [];

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound, redirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server'
 import { ArrowLeft } from 'lucide-react'
 import { SiteHeader } from '@/components/layout/site-header'
@@ -19,6 +19,7 @@ import { blogImageUrl } from '@/lib/blog/image-url'
 import { localizedPath } from '@/lib/i18n/alternates'
 import { siteUrl } from '@/lib/site/url'
 import { clipDescription } from '@/lib/seo/metadata'
+import { blogSeo } from '@/lib/seo/blog-overrides'
 import { gamePath } from '@/lib/seo/short-paths'
 
 type Params = Promise<{ slug: string }>
@@ -39,8 +40,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   for (const tr of translations) languages[tr.locale] = localizedPath(`/blog/${tr.slug}`, tr.locale)
   const en = translations.find((tr) => tr.locale === routing.defaultLocale)
   languages['x-default'] = locale === routing.defaultLocale ? path : en ? `/blog/${en.slug}` : localizedPath(path, locale)
-  const title = post.seoTitle ?? `${post.title} — LegendsBoost`
-  const description = clipDescription(post.seoDescription ?? post.excerpt)
+  const custom = blogSeo(locale, post.slug, post.seoTitle)
+  const title = custom?.title ?? post.seoTitle ?? `${post.title} — LegendsBoost`
+  const description = clipDescription(custom?.description ?? post.seoDescription ?? post.excerpt)
   const image = post.coverImageId ? blogImageUrl(post.coverImageId) : '/images/og.jpg'
   return {
     title,
@@ -57,8 +59,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const { locale, data } = await load(slug)
   if (!data) {
     // Opened in another language (e.g. after switching): go to that language's version.
+    // Permanent, so search engines drop the mixed-language address for the real one.
     const other = await findTranslationSlug(slug, locale).catch(() => null)
-    if (other && other !== slug) redirect(localizedPath(`/blog/${other}`, locale))
+    if (other && other !== slug) permanentRedirect(localizedPath(`/blog/${other}`, locale))
     notFound()
   }
   const { post, related } = data

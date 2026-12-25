@@ -25,8 +25,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const path = qs.size ? `/blog?${qs}` : '/blog'
   return {
     ...pageMetadata({ title: t('metaTitle'), description: t('metaDescription'), path, locale }),
-    // Search results and tag lists are thin duplicates: followed, not indexed.
-    ...(sp.q || sp.tag ? { robots: { index: false, follow: true } } : {}),
+    // Search results, tag lists and game filters repeat the blog's own title and articles: followed, not indexed.
+    ...(sp.q || sp.tag || game ? { robots: { index: false, follow: true } } : {}),
   }
 }
 

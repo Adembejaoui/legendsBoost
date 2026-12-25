@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
 import { devLogRedirect, getRoleHomePath } from "@/lib/dashboard/role-routing";
 import { BecomeBoosterForm } from "./BecomeBoosterForm";
@@ -65,15 +66,13 @@ export default async function BecomeBoosterPage() {
     redirect("/dashboard/booster");
   }
 
+  const t = await getTranslations("BoosterForm");
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">Booster Application</p>
-        <h1 className="mt-2 text-2xl font-bold text-white">Become a Booster</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Share your gaming expertise and availability. Applications are reviewed by our admin team.
-          We never ask for game account passwords or login credentials.
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">{t("eyebrow")}</p>
+        <h1 className="mt-2 text-2xl font-bold text-white">{t("title")}</h1>
+        <p className="mt-1 text-sm text-zinc-400">{t("subtitle")}</p>
       </div>
 
      {/* Application status */}
