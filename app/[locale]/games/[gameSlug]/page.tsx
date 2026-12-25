@@ -13,7 +13,7 @@ import { gameSeo } from '@/lib/content/seoContent'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { catalogText } from '@/lib/i18n/catalog'
+import { catalogText, gameCatalogText } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { seoOverride } from '@/lib/seo/page-overrides'
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
     .map(({ offer, template }) => ct(offer.title ?? template.title))
     .join(', ')
   const custom = seoOverride(locale, `/games/${game.slug}`)
-  // English SEO texts from the client PDFs (2026-12-22); "From {price}" is the lowest live price.
+  // SEO texts from the client PDFs (English 2026-12-22, German 2026-12-25); "From {price}" is the lowest live price.
   const copy = gameCopy(locale, game.slug)
   let description = custom?.description ?? seo('gameDescription', { game: game.name, services })
   if (copy?.description) {
@@ -62,12 +62,13 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
           .flatMap((s) => (s.availability === 'available' && s.startingPrice ? [s.startingPrice] : []))
           .sort((a, b) => a.amount - b.amount)
       : []
-    description = withPrice(copy.description, prices[0] ? formatMoney(prices[0].amount, prices[0].currency) : null)
+    description = withPrice(copy.description, prices[0] ? formatMoney(prices[0].amount, prices[0].currency, locale) : null)
   }
   return pageMetadata({
     title: copy?.title ?? custom?.title ?? seo('gameTitle', { game: game.name }),
     description,
     absoluteTitle: !!(copy?.title ?? custom),
+    fullDescription: !!(copy?.description ?? custom),
     path: gamePath(game.slug),
     locale,
   })
@@ -82,7 +83,7 @@ export default async function GamePage({ params }: GamePageProps) {
   }
 
   const t = await getTranslations('Game')
-  const ct = catalogText(await getLocale())
+  const ct = gameCatalogText(await getLocale(), gameSlug, null)
   const entries = getOffersWithTemplate(gameSlug).map(({ offer, template }) => ({
     offer: { ...offer, title: offer.title && ct(offer.title), description: offer.description && ct(offer.description) },
     template: { ...template, title: ct(template.title), description: ct(template.description) },
@@ -154,7 +155,7 @@ export default async function GamePage({ params }: GamePageProps) {
               </div>
               <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{copy?.h1 ?? t('h1', { game: game.name })}</h1>
               <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
-                {ct(game.shortDescription)} {tPage('servicesText')}
+                {copy?.lead ?? `${ct(game.shortDescription)} ${tPage('servicesText')}`}
               </p>
             </div>
             <span className="text-sm text-zinc-500">

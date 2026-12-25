@@ -32,8 +32,10 @@ export function pageMetadata(p: {
   type?: "website" | "article";
   /** Absolute title: the layout template must not change it. */
   absoluteTitle?: boolean;
+  /** Written by hand for this page (client SEO PDFs): keep every word, also past DESCRIPTION_MAX. */
+  fullDescription?: boolean;
 }): Metadata {
-  const description = clipDescription(p.description);
+  const description = p.fullDescription ? p.description : clipDescription(p.description);
   const alternates = languageAlternates(p.path, p.locale);
   const image = p.image ?? DEFAULT_OG_IMAGE;
   return {

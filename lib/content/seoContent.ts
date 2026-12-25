@@ -68,7 +68,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     heading: 'LoL Rank Boost: reach the rank you want',
     paragraphs: [
       'A League of Legends Rank Boost (also called elo boost) takes your account from its current rank to the rank you choose, division by division. Set your current LP and LP gains and the price adjusts to the real number of games needed.',
-      'Choose Solo to let a verified booster play on your account, or Duo to climb together in your own games. Extras such as Priority Order, Solo Queue Only or a specific champion let you shape the boost the way you want.',
+      'Choose Solo to let a Challenger booster play on your account, or Duo to climb together in your own games. Extras such as Priority Order, Solo Queue Only or a specific champion let you shape the boost the way you want.',
     ],
     included: [LOGIN, FREE_SAFETY, TRACK, PAUSE, CHECK],
   },
@@ -83,7 +83,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   'league-of-legends:placement-boost': {
     heading: 'LoL Placement Boost: start the season strong',
     paragraphs: [
-      'Your placement matches decide where your ranked season starts. With a Placement Boost, a verified booster plays your remaining placement games, up to 5 per order, to give you the best possible starting rank.',
+      'Your placement matches decide where your ranked season starts. With a Placement Boost, a Challenger booster plays your remaining placement games, up to 5 per order, to give you the best possible starting rank.',
       'Already played a few? Enter only the games you have left. Choose Solo, or Duo to play every placement match together with the booster.',
     ],
     included: [DUO, LOGIN, TRACK, CHECK],
@@ -131,7 +131,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   'valorant:rank-boost': {
     heading: 'VALORANT Rank Boost: climb the competitive ladder',
     paragraphs: [
-      'A VALORANT Rank Boost takes your account from its current rank to the rank you choose, from Iron up to Radiant. A verified high-rank player handles the games so you skip the grind.',
+      'A VALORANT Rank Boost takes your account from its current rank to the rank you choose, from Iron up to Radiant. A high-rank booster handles the games so you skip the grind.',
       'Choose Solo to let the booster play on your account, or Duo to queue together and keep your login to yourself.',
     ],
     included: [DUO, LOGIN, TRACK, PAUSE, CHECK],

@@ -1,7 +1,18 @@
+import { GAME_COPY_DE, SERVICE_COPY_DE, sharedCopyDe } from './german-copy'
+import { GAME_COPY_FR, SERVICE_COPY_FR, sharedCopyFr } from './french-copy'
+import { GAME_COPY_ES, SERVICE_COPY_ES, sharedCopyEs } from './spanish-copy'
+import { GAME_COPY_SV, SERVICE_COPY_SV, sharedCopySv } from './swedish-copy'
+import { GAME_COPY_NB, SERVICE_COPY_NB, sharedCopyNb } from './norwegian-copy'
+import { GAME_COPY_AR, SERVICE_COPY_AR, sharedCopyAr } from './arabic-copy'
+import { GAME_COPY_IT, SERVICE_COPY_IT, sharedCopyIt } from './italian-copy'
+
 /**
- * English-only page texts from the client's on-page SEO PDFs (2026-12-22):
+ * English page texts from the client's on-page SEO PDFs (2026-12-22):
  * H1, meta title, meta description and the intro under the first H2 of the
- * game and service pages. Other languages keep their own translated texts
+ * game and service pages. The other languages have their own PDFs
+ * (lib/seo/german-copy.ts, french-copy.ts, spanish-copy.ts, swedish-copy.ts,
+ * norwegian-copy.ts, arabic-copy.ts, italian-copy.ts);
+ * the functions below pick the language. Other languages keep their translated texts
  * (lib/content/seoContent.ts + lib/i18n/catalog/<code>.ts), so nothing here
  * needs a translation.
  *
@@ -17,14 +28,19 @@ export interface PageCopy {
   /** Full title, used as is (already ends with "| LegendsBoost"). */
   title?: string
   description?: string
+  /** Text right under the H1, in place of the short description. */
+  lead?: string
   /** New H2 text above the intro. */
   heading?: string
   /**
    * "add": the paragraph goes first, above the existing ones.
    * "replace": these paragraphs replace every paragraph under the H2.
    * "replace-first": only the first paragraph is replaced.
+   * "replace-sentence": only the first sentence is replaced.
+   * "after-sentence": the text goes right after the first sentence.
+   * "last" is one more paragraph at the end.
    */
-  intro?: { mode: 'add' | 'replace' | 'replace-first'; paragraphs: string[] }
+  intro?: { mode: 'add' | 'replace' | 'replace-first' | 'replace-sentence' | 'after-sentence'; paragraphs: string[]; last?: string }
   /** Extra paragraph at the end of the "Why choose us?" box (service pages). */
   whyExtra?: string
 }
@@ -290,30 +306,42 @@ export function sharedCopyEn(gameSlug: string | null) {
 }
 export type SharedCopy = ReturnType<typeof sharedCopyEn>
 
-const isEnglish = (locale: string) => locale === 'en'
+const GAME_COPY: Record<string, Record<string, PageCopy>> = { en: GAME_COPY_EN, de: GAME_COPY_DE, fr: GAME_COPY_FR, es: GAME_COPY_ES, sv: GAME_COPY_SV, nb: GAME_COPY_NB, ar: GAME_COPY_AR, it: GAME_COPY_IT }
+const SERVICE_COPY: Record<string, Record<string, PageCopy>> = { en: SERVICE_COPY_EN, de: SERVICE_COPY_DE, fr: SERVICE_COPY_FR, es: SERVICE_COPY_ES, sv: SERVICE_COPY_SV, nb: SERVICE_COPY_NB, ar: SERVICE_COPY_AR, it: SERVICE_COPY_IT }
 
 export function gameCopy(locale: string, gameSlug: string): PageCopy | null {
-  return isEnglish(locale) ? (GAME_COPY_EN[gameSlug] ?? null) : null
+  return GAME_COPY[locale]?.[gameSlug] ?? null
 }
 
 export function serviceCopy(locale: string, gameSlug: string, serviceSlug: string): PageCopy | null {
-  return isEnglish(locale) ? (SERVICE_COPY_EN[`${gameSlug}:${serviceSlug}`] ?? null) : null
+  return SERVICE_COPY[locale]?.[`${gameSlug}:${serviceSlug}`] ?? null
 }
 
-export function sharedCopy(locale: string, gameSlug: string | null): SharedCopy | null {
-  return isEnglish(locale) ? sharedCopyEn(gameSlug) : null
+export function sharedCopy(locale: string, gameSlug: string | null, serviceSlug: string | null = null): SharedCopy | null {
+  if (locale === 'en') return sharedCopyEn(gameSlug)
+  if (locale === 'de') return sharedCopyDe(gameSlug, serviceSlug)
+  if (locale === 'fr') return sharedCopyFr(gameSlug, serviceSlug)
+  if (locale === 'es') return sharedCopyEs(gameSlug)
+  if (locale === 'sv') return sharedCopySv(gameSlug, serviceSlug)
+  if (locale === 'nb') return sharedCopyNb(gameSlug)
+  if (locale === 'ar') return sharedCopyAr(gameSlug)
+  return locale === 'it' ? sharedCopyIt(gameSlug) : null
 }
 
-/** Fill "{price}", or drop the "From {price}." sentence when there is no live price. */
+/** Fill "{price}", or drop the price ("From {price}.", "Ab {price}.", "LoL Rank Boost dès {price}.") when there is no live price. */
 export function withPrice(description: string, price: string | null): string {
-  return price ? description.replace('{price}', price) : description.replace(/\s*From \{price\}\.?/, '').trim()
+  return price ? description.replace('{price}', price) : description.replace(/\s*(?:From|Ab) \{price\}\.?|\s*(?:dès|desde|från|fra|ابتداءً من|da) \{price\}/, '').trim()
 }
 
 /** The paragraphs under the H2 once the copy's intro is applied. */
 export function applyIntro(paragraphs: string[], copy: PageCopy | null): string[] {
   const intro = copy?.intro
   if (!intro) return paragraphs
-  if (intro.mode === 'add') return [...intro.paragraphs, ...paragraphs]
-  if (intro.mode === 'replace') return intro.paragraphs
-  return [...intro.paragraphs, ...paragraphs.slice(1)]
+  const last = intro.last ? [intro.last] : []
+  if (intro.mode === 'add') return [...intro.paragraphs, ...paragraphs, ...last]
+  if (intro.mode === 'replace') return [...intro.paragraphs, ...last]
+  if (intro.mode === 'replace-first') return [...intro.paragraphs, ...paragraphs.slice(1), ...last]
+  const [, sentence, rest] = /^(.*?[.!?])(?:\s+(.*))?$/.exec(paragraphs[0] ?? '') ?? [null, '', '']
+  const first = [intro.mode === 'after-sentence' ? sentence : '', ...intro.paragraphs, rest].filter(Boolean).join(' ')
+  return [first, ...paragraphs.slice(1), ...last]
 }

@@ -37,7 +37,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Boost i LoL, VALORANT och TFT",
+      "eyebrow": "League of Legends Boost | Säker LoL-boost",
       "title": "Spela smartare.<br></br><muted>Nå din</muted><br></br>nästa nivå.",
       "text": "Upptäck speltjänster med tydliga priser, tydliga regler och support genom hela beställningen.",
       "explore": "Utforska spel",
@@ -123,10 +123,10 @@
     "completed": "(klart, gå tillbaka)"
   },
   "Games": {
-    "metaTitle": "Boosttjänster för LoL, VALORANT och TFT | LegendsBoost",
-    "metaDescription": "Välj ditt spel: League of Legends, VALORANT eller Teamfight Tactics. Rankboost, vinster, placeringsmatcher och coaching med livepriser och säker betalning.",
-    "title": "Välj ditt spel",
-    "text": "Välj ett spel för att se dess tjänster. Sedan anpassar du beställningen och betalar säkert med Stripe.",
+    "metaTitle": "LoL-, VALORANT- och TFT-boost: välj ditt spel | LegendsBoost",
+    "metaDescription": "Välj ditt spel: LoL boost, Valorant boost eller TFT boost. Boosters med hög rank, Solo eller Duo, säker betalning med Stripe.",
+    "title": "Boostingtjänster för spel | Välj ditt spel",
+    "text": "Välj ett spel för att se dess tjänster: LoL boost, Valorant boost eller TFT boost. Sedan anpassar du beställningen och betalar säkert med Stripe.",
     "viewServices": "Visa tjänster",
     "noServices": "Inga tjänster tillgängliga än",
     "servicesAvailable": "{count, plural, one {# tjänst tillgänglig} other {# tjänster tillgängliga}}",
@@ -178,7 +178,7 @@
     "reviewsScopeGame": "Omdömen om våra tjänster för det här spelet",
     "reviewsCount": "{count, plural, one {# omdöme} other {# omdömen}}",
     "reviewsAverage": "Genomsnittligt betyg {average} av 5",
-    "reviewsVerified": "Verifierad beställning",
+    "reviewsVerified": "Kontrollerad beställning",
     "aboutTitle": "Om oss",
     "aboutIntro": "Ta din rank i {game} längre, redan i dag.",
     "about1": "På LegendsBoost handlar det om mer än en högre rank: vi vill hjälpa dig att spela på din bästa nivå. Varje beställning sköts av en verifierad booster eller coach, så att din klättring blir smidig, välplanerad och värd det.",
@@ -1084,7 +1084,7 @@
   },
   "GamesPage": {
     "seoTitle": "Boosting och coaching för alla spel",
-    "intro1": "Vi erbjuder boosting och coaching för League of Legends, VALORANT och Teamfight Tactics. Varje beställning sköts av en verifierad booster eller coach, och du följer den på din egen beställningssida.",
+    "intro1": "Vi erbjuder boosting och coaching för League of Legends, VALORANT och Teamfight Tactics. Varje beställning sköts av en booster eller coach med hög rank, och du följer den på din egen beställningssida.",
     "intro2": "Välj ett spel och en tjänst och ange din nuvarande rank, ditt mål och dina tillval. Du ser hela priset innan du betalar, och du kan pausa beställningen när du vill spela själv.",
     "gameHeading": "{game}-boosting",
     "lolText": "Klättra på rankingstegen, vinn rankade matcher, gör klart dina placeringsmatcher eller höj ditt kontos nivå och din champion mastery. Arena och vanliga matcher ingår också, och coaching hjälper dig att bli bättre på egen hand.",

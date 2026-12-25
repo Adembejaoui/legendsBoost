@@ -101,7 +101,7 @@ export const faqAC: Record<string, FaqItem[]> = {
     {
       question: 'How does a Rank Boost work?',
       answer:
-        'Choose your current and desired rank, your server and the extras you want, then pay. A verified booster takes your order and plays until your desired rank is reached. In Solo the booster plays on your account; in Duo you play together with the booster.',
+        'Choose your current and desired rank, your server and the extras you want, then pay. A Challenger booster takes your order and plays until your desired rank is reached. In Solo the booster plays on your account; in Duo you play together with the booster.',
     },
     {
       question: 'How long does it take?',
@@ -328,7 +328,7 @@ export const faqAC: Record<string, FaqItem[]> = {
     {
       question: 'How does a VALORANT Rank Boost work?',
       answer:
-        'Choose your current and desired rank, then pay. A verified booster plays until your desired rank is reached. In Solo the booster plays on your account; in Duo you play together with the booster and share no login.',
+        'Choose your current and desired rank, then pay. A high-rank booster plays until your desired rank is reached. In Solo the booster plays on your account; in Duo you play together with the booster and share no login.',
     },
     START,
     PROGRESS,

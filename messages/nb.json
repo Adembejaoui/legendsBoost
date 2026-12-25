@@ -37,7 +37,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Boost i LoL, VALORANT og TFT",
+      "eyebrow": "League of Legends Boost | Trygg LoL-boost",
       "title": "Spill smartere.<br></br><muted>Nå ditt</muted><br></br>neste nivå.",
       "text": "Oppdag spilltjenester med tydelige priser, klare regler og kundestøtte gjennom hele bestillingen.",
       "explore": "Utforsk spill",
@@ -123,10 +123,10 @@
     "completed": "(ferdig, gå tilbake)"
   },
   "Games": {
-    "metaTitle": "Boosttjenester for LoL, VALORANT og TFT | LegendsBoost",
-    "metaDescription": "Velg spillet ditt: League of Legends, VALORANT eller Teamfight Tactics. Rankboost, seire, plasseringskamper og coaching med livepriser og sikker betaling.",
-    "title": "Velg spillet ditt",
-    "text": "Velg et spill for å se tjenestene. Deretter tilpasser du bestillingen og betaler trygt med Stripe.",
+    "metaTitle": "LoL-, VALORANT- og TFT-boost: velg spillet ditt | LegendsBoost",
+    "metaDescription": "Velg spillet ditt: LoL boost, Valorant boost eller TFT boost. Boostere med høy rank, Solo eller Duo, sikker betaling med Stripe.",
+    "title": "Boostingtjenester for spill | Velg spillet ditt",
+    "text": "Velg et spill for å se tjenestene: LoL boost, Valorant boost eller TFT boost. Deretter tilpasser du bestillingen og betaler trygt med Stripe.",
     "viewServices": "Se tjenester",
     "noServices": "Ingen tjenester tilgjengelig ennå",
     "servicesAvailable": "{count, plural, one {# tjeneste tilgjengelig} other {# tjenester tilgjengelig}}",
@@ -181,7 +181,7 @@
     "reviewsVerified": "Bekreftet bestilling",
     "aboutTitle": "Om oss",
     "aboutIntro": "Ta ranken din i {game} lenger, fra i dag.",
-    "about1": "Hos LegendsBoost handler det om mer enn en høyere rank: vi vil hjelpe deg å spille på ditt beste. Hver bestilling håndteres av en verifisert booster eller coach, så klatringen blir smidig, godt planlagt og verdt det.",
+    "about1": "Hos LegendsBoost handler det om mer enn en høyere rank: vi vil hjelpe deg å spille på ditt beste. Hver bestilling håndteres av en booster eller coach med høy rank, så klatringen blir smidig, godt planlagt og verdt det.",
     "about2": "Står du fast på samme rank og føler at solo queue holder deg tilbake? Vi har laget {game}-tjenestene våre for spillere som deg, som er klare for neste steg.",
     "about3": "Teamet vårt kan spillet i dybden og spiller med omhu. Du følger hvert steg på bestillingssiden og kan chatte med boosteren din når som helst.",
     "whyTitle": "Hvorfor velge oss?",
@@ -191,7 +191,7 @@
     "guideHowTitle": "Slik fungerer det",
     "guideStep1": "Sett opp {service}: velg målet ditt og tilleggene du vil ha.",
     "guideStep2": "Betal trygt gjennom Stripes kasse.",
-    "guideStep3": "En verifisert booster eller coach tar bestillingen din, vanligvis innen en time.",
+    "guideStep3": "En booster eller coach med høy rank tar bestillingen din, vanligvis innen en time.",
     "guideStep4": "Følg fremgangen på bestillingssiden til bestillingen er fullført.",
     "h1": "{service} {game}"
   },
@@ -1036,7 +1036,7 @@
     "waysText": "La en booster spille for deg, spill sammen eller lær av en coach. Velg det som passer deg.",
     "soloTitle": "Solo",
     "soloBest": "Best når du har dårlig tid",
-    "soloText": "En verifisert booster spiller på kontoen din mens du er borte. Innloggingen din er kryptert, og bare boosteren din kan se den under en økt. Sett på pause når du vil spille.",
+    "soloText": "En booster med høy rank spiller på kontoen din mens du er borte. Innloggingen din er kryptert, og bare boosteren din kan se den under en økt. Sett på pause når du vil spille.",
     "soloVpn": "VPN og Appear Offline er gratis.",
     "duoTitle": "Duo",
     "duoBest": "Best når du vil spille selv",
@@ -1044,7 +1044,7 @@
     "duoServices": "Tilgjengelig som Duo:",
     "coachTitle": "Coaching",
     "coachBest": "Best når du vil bli bedre",
-    "coachText": "En verifisert coach jobber med deg live med tale og skjermdeling, 1 til 10 timer. Du deler aldri innloggingen din.",
+    "coachText": "En coach med høy rank jobber med deg live med tale og skjermdeling, 1 til 10 timer. Du deler aldri innloggingen din.",
     "coachLink": "Se coaching",
     "journeyTitle": "Hva som skjer etter betaling",
     "journeyText": "Fra kassen til siste kamp: slik foregår bestillingen din.",
@@ -1084,7 +1084,7 @@
   },
   "GamesPage": {
     "seoTitle": "Boosting og coaching for alle spill",
-    "intro1": "Vi tilbyr boosting og coaching for League of Legends, VALORANT og Teamfight Tactics. Hver bestilling håndteres av en verifisert booster eller coach, og du følger den på din egen bestillingsside.",
+    "intro1": "Vi tilbyr boosting og coaching for League of Legends, VALORANT og Teamfight Tactics. Hver bestilling håndteres av en booster eller coach med høy rank, og du følger den på din egen bestillingsside.",
     "intro2": "Velg et spill og en tjeneste, og oppgi nåværende rank, målet ditt og tilvalgene dine. Du ser hele prisen før du betaler, og du kan sette bestillingen på pause når du vil spille selv.",
     "gameHeading": "{game}-boosting",
     "lolText": "Klatre på rangstigen, vinn rangerte kamper, fullfør plasseringskampene dine, eller øk kontonivået og champion mastery. Arena og vanlige kamper dekkes også, og coaching hjelper deg å bli bedre på egen hånd.",

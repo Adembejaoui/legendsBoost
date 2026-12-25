@@ -25,8 +25,8 @@ import { getRankSystem } from '@/lib/catalog/catalog-utils'
 import { getOffersWithTemplate } from '@/lib/catalog/catalog-utils'
 import { Image } from 'lucide-react'
 import { isTargetAboveCurrent } from '@/lib/catalog/catalog-utils'
-import { useTranslations } from 'next-intl'
-import { useCatalogText } from '@/lib/i18n/catalog'
+import { useLocale, useTranslations } from 'next-intl'
+import { gameCatalogText, useCatalogText } from '@/lib/i18n/catalog'
 
 /** Fields shown side by side in the current-rank box. */
 const INLINE_FIELD_KEYS = new Set(['currentLp', 'lpGain', 'server', 'queueType', 'gameMode'])
@@ -49,6 +49,7 @@ interface ServiceConfiguratorNewProps {
 
 export interface ServicePageText {
   h1: string | null
+  lead: string | null
   whyExtra: string | null
   shared: SharedCopy | null
 }
@@ -56,6 +57,7 @@ export interface ServicePageText {
 export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null, guide = null, pageText }: ServiceConfiguratorNewProps) {
   const t = useTranslations('Service')
   const ct = useCatalogText()
+  const gameCt = gameCatalogText(useLocale(), game.slug, offer.serviceSlug)
   const [values, setValues] = useState<Record<string, unknown>>(() => {
     const next: Record<string, unknown> = {}
     for (const field of offer.fields) {
@@ -295,7 +297,7 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
 
   return (
     <ServiceConfiguratorLayout
-      header={<ServicePageHeader game={game} offer={offer} template={template} heading={pageText?.h1 ?? null} />}
+      header={<ServicePageHeader game={game} offer={offer} template={template} heading={pageText?.h1 ?? null} lead={pageText?.lead ?? null} />}
       tabs={<ServiceNavigationTabs gameSlug={game.slug} activeServiceSlug={offer.serviceSlug} offers={allOffers} />}
       left={
         <div className="space-y-3">
@@ -308,7 +310,7 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
           <ServiceReviews data={reviews} />
           {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} step3={pageText?.shared?.guideStep3 ?? null} /> : null}
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))} />
+            <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: gameCt(f.question), answer: gameCt(f.answer) }))} />
             <ServiceAbout game={game.name} about1={pageText?.shared?.about1 ?? null} whyExtra={pageText?.whyExtra ?? null} />
           </div>
         </>

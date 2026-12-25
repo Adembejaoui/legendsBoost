@@ -29,77 +29,77 @@ const OVERRIDES: Record<string, Record<string, SeoText>> = {
   },
   fr: {
     "/games/league-of-legends": {
-      title: "Boost Elo LoL : rang, victoires et placements | LegendsBoost",
+      title: "LoL Elo Boost : rang, victoires et placements | LegendsBoost",
       description:
-        "Montez sur League of Legends avec des boosters vérifiés : boost de rang, victoires, placements, Arène, maîtrise et coaching. Solo ou Duo, pause libre.",
+        "LoL Elo Boost avec des boosters Challenger. Boost de rang, victoires, placements, Arena, maîtrise et coaching, en Solo ou Duo. Prix affiché tout de suite.",
     },
     "/games/valorant": {
-      title: "Boost VALORANT : rang, victoires et non classées | LegendsBoost",
+      title: "Valorant Boost : service de boosting de rang | LegendsBoost",
       description:
-        "Atteignez votre rang VALORANT avec des boosters vérifiés : boost de rang, victoires, placements, parties non classées et coaching. Solo ou Duo.",
+        "Valorant boost avec des boosters de haut rang. Boost de rang, de victoires et de parties non classées, en Solo ou Duo. Prix affiché tout de suite.",
     },
     "/games/teamfight-tactics": {
-      title: "Boost TFT : rang, victoires et Double Up | LegendsBoost",
+      title: "TFT Boost : rang, victoires et Double Up | LegendsBoost",
       description:
-        "Montez dans le classement Teamfight Tactics avec des boosters vérifiés : boost de rang, victoires, placements, Double Up et coaching. Paiement sécurisé.",
+        "TFT boost avec des boosters Challenger. Boost de rang, victoires, placements, Double Up et coaching, en Solo ou Duo. Paiement sécurisé, prix affiché tout de suite.",
     },
   },
   es: {
     "/games/league-of-legends": {
-      title: "Elo Boost LoL: sube de rango y gana partidas | LegendsBoost",
+      title: "LoL Elo Boost: rango, victorias y partidas | LegendsBoost",
       description:
-        "Sube en League of Legends con boosters verificados: boost de rango, victorias, posicionamiento, Arena, maestría y coaching. Solo o Duo, pausa cuando quieras.",
+        "LoL Elo Boost con boosters Challenger: rango, victorias, posicionamiento, Arena, maestría y coaching. Solo o Dúo, con pausa libre.",
     },
     "/games/valorant": {
-      title: "Boost VALORANT: sube de rango y gana partidas | LegendsBoost",
+      title: "Valorant Boost: sube de rango y gana partidas | LegendsBoost",
       description:
-        "Alcanza tu rango en VALORANT con boosters verificados: boost de rango, victorias, posicionamiento, partidas no clasificatorias y coaching. Solo o Duo.",
+        "Valorant boost con boosters de rango alto: boost de rango, victorias, posicionamiento, partidas no competitivas y coaching. Solo o Dúo, con pausa libre.",
     },
     "/games/teamfight-tactics": {
       title: "Boost TFT: rango, victorias y Double Up | LegendsBoost",
       description:
-        "Sube en Teamfight Tactics con boosters verificados: boost de rango, victorias, posicionamiento, Double Up y coaching. Pago seguro y pausa cuando quieras.",
+        "TFT boost con boosters Challenger: boost de rango, victorias, posicionamiento, Double Up y coaching. Pago seguro y pausa libre.",
     },
   },
   de: {
     "/games/league-of-legends": {
       title: "LoL Elo Boost: Rang, Siege & Placements | LegendsBoost",
       description:
-        "Steig in League of Legends mit verifizierten Boostern auf: Rank Boost, Siege, Placements, Arena, Meisterschaft und Coaching. Solo oder Duo, pausierbar.",
+        "Steig in League of Legends mit Challenger-Boostern auf: Rank Boost, Siege, Placements, Arena, Meisterschaft und Coaching. Solo oder Duo, jederzeit pausierbar.",
     },
     "/games/valorant": {
       title: "VALORANT Boost: Rang, Siege & Unrated | LegendsBoost",
       description:
-        "Erreiche deinen VALORANT-Zielrang mit verifizierten Boostern: Rank Boost, Siege, Placements, ungewertete Matches und Coaching. Solo oder Duo.",
+        "Steig in VALORANT auf mit Boostern mit hohem Rang: Rank Boost, Siege, Placements, Unrated und Coaching. Solo oder Duo, jederzeit pausierbar.",
     },
     "/games/teamfight-tactics": {
       title: "TFT Boost: Rang, Siege & Double Up | LegendsBoost",
       description:
-        "Steig in Teamfight Tactics mit verifizierten Boostern auf: Rank Boost, Siege, Placements, Double Up und Coaching. Sichere Zahlung, jederzeit pausierbar.",
+        "Steig in Teamfight Tactics auf mit Challenger-Boostern: Rank Boost, Siege, Placements, Double Up und Coaching. Solo oder Duo, jederzeit pausierbar.",
     },
   },
   it: {
     "/games/league-of-legends": {
-      title: "Elo Boost LoL: rango, vittorie e piazzamenti | LegendsBoost",
+      title: "LoL Boost: rango, vittorie e piazzamenti | LegendsBoost",
       description:
-        "Sali su League of Legends con booster verificati: rank boost, vittorie, piazzamenti, Arena, maestria e coaching. Solo o Duo, pausa quando vuoi.",
+        "LoL Boost con booster Challenger: rank boost, vittorie, piazzamenti, Arena, maestria e coaching. Solo o Duo, pausa quando vuoi.",
     },
     "/games/valorant": {
-      title: "Boost VALORANT: rango, vittorie e unrated | LegendsBoost",
+      title: "Valorant Boost: rango, vittorie e unrated | LegendsBoost",
       description:
-        "Raggiungi il tuo rango VALORANT con booster verificati: rank boost, vittorie, piazzamenti, partite non classificate e coaching. Solo o Duo.",
+        "Valorant boost con booster di alto rango: rank boost, vittorie, piazzamenti, partite non competitive e coaching. Solo o Duo, pausa quando vuoi.",
     },
     "/games/teamfight-tactics": {
-      title: "Boost TFT: rango, vittorie e Double Up | LegendsBoost",
+      title: "TFT Boost: rango, vittorie e Double Up | LegendsBoost",
       description:
-        "Sali in classificata su Teamfight Tactics con booster verificati: rank boost, vittorie, piazzamenti, Double Up e coaching. Pagamento sicuro.",
+        "TFT boost con booster Challenger: rank boost, vittorie, piazzamenti, Double Up e coaching. Pagamento sicuro e pausa quando vuoi.",
     },
   },
   sv: {
     "/games/league-of-legends": {
-      title: "LoL Elo Boost: rank, vinster & placeringar | LegendsBoost",
+      title: "LoL Boost: rank, vinster & placeringar | LegendsBoost",
       description:
-        "Klättra i League of Legends med verifierade boosters: rank boost, vinster, placeringar, Arena, champion mastery och coaching. Solo eller Duo.",
+        "LoL Boost med Challenger-boosters: rank boost, vinster, placeringar, Arena, champion mastery och coaching. Solo eller Duo, pausa när du vill.",
     },
     "/games/valorant": {
       title: "VALORANT Boost: rank, vinster & unrated | LegendsBoost",
@@ -109,41 +109,41 @@ const OVERRIDES: Record<string, Record<string, SeoText>> = {
     "/games/teamfight-tactics": {
       title: "TFT Boost: rank, vinster & Double Up | LegendsBoost",
       description:
-        "Klättra på rankingstegen i Teamfight Tactics med verifierade boosters: rank boost, vinster, placeringar, Double Up och coaching. Säker betalning.",
+        "TFT boost med Challenger-boosters: rank boost, vinster, placeringar, Double Up och coaching. Säker betalning och pausa när du vill.",
     },
   },
   nb: {
     "/games/league-of-legends": {
-      title: "LoL Elo Boost: rank, seire og plasseringer | LegendsBoost",
+      title: "LoL Boost: rank, seire og plasseringer | LegendsBoost",
       description:
-        "Klatre i League of Legends med verifiserte boostere: rank boost, seire, plasseringer, Arena, champion mastery og coaching. Solo eller Duo, pause når du vil.",
+        "LoL Boost med Challenger-boostere: rank boost, seire, plasseringer, Arena, champion mastery og coaching. Solo eller Duo, pause når du vil.",
     },
     "/games/valorant": {
       title: "VALORANT Boost: rank, seire og unrated | LegendsBoost",
       description:
-        "Nå målranken din i VALORANT med verifiserte boostere: rank boost, seire, plasseringer, unrated-kamper og coaching. Solo eller Duo, pause når du vil.",
+        "Valorant boost med boostere med høy rank: rank boost, seire, plasseringer, urangerte kamper og coaching. Solo eller Duo, pause når du vil.",
     },
     "/games/teamfight-tactics": {
       title: "TFT Boost: rank, seire og Double Up | LegendsBoost",
       description:
-        "Klatre på rangstigen i Teamfight Tactics med verifiserte boostere: rank boost, seire, plasseringer, Double Up og coaching. Trygg betaling.",
+        "TFT boost med Challenger-boostere: rank boost, seire, plasseringer, Double Up og coaching. Sikker betaling og pause når du vil.",
     },
   },
   ar: {
     "/games/league-of-legends": {
-      title: "بوست إيلو LoL: الرتبة والانتصارات والتصنيف | LegendsBoost",
+      title: "LoL Boost: الرتبة والانتصارات والتصنيف | LegendsBoost",
       description:
-        "تقدّم في League of Legends مع معزّزين موثّقين: بوست الرتبة والانتصارات ومباريات التصنيف وArena والإتقان والتدريب. فردي أو Duo، مع إيقاف مؤقت متى شئت.",
+        "LoL Boost مع بوسترز Challenger: بوست الرتبة والانتصارات ومباريات التصنيف وArena والإتقان والتدريب. فردي أو ثنائي، مع إيقاف مؤقت متى شئت.",
     },
     "/games/valorant": {
-      title: "بوست VALORANT: الرتبة والانتصارات وغير المصنّفة | LegendsBoost",
+      title: "Valorant Boost: الرتبة والانتصارات وغير المصنّفة | LegendsBoost",
       description:
-        "اوصل إلى رتبتك في VALORANT مع معزّزين موثّقين: بوست الرتبة والانتصارات ومباريات التصنيف والمباريات غير المصنّفة والتدريب. فردي أو Duo.",
+        "Valorant Boost مع معزّزين برتبة عالية: بوست الرتبة والانتصارات ومباريات التصنيف والمباريات غير المصنّفة والتدريب. فردي أو ثنائي، مع إيقاف مؤقت متى شئت.",
     },
     "/games/teamfight-tactics": {
-      title: "بوست TFT: الرتبة والانتصارات وDouble Up | LegendsBoost",
+      title: "TFT Boost: الرتبة والانتصارات وDouble Up | LegendsBoost",
       description:
-        "تقدّم في تصنيف Teamfight Tactics مع معزّزين موثّقين: بوست الرتبة والانتصارات ومباريات التصنيف وDouble Up والتدريب. دفع آمن.",
+        "TFT Boost مع بوسترز Challenger: بوست الرتبة والانتصارات ومباريات التصنيف وDouble Up والتدريب. دفع آمن وإيقاف مؤقت متى شئت.",
     },
   },
 };

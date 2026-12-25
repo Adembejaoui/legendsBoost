@@ -11,7 +11,7 @@ import { ServiceConfiguratorNew } from '@/components/service-configurator/Servic
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { catalogText, localizeField } from '@/lib/i18n/catalog'
+import { gameCatalogText, localizeField } from '@/lib/i18n/catalog'
 import { getRequestCurrency } from '@/lib/currency/server'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { gamePath, servicePath } from '@/lib/seo/short-paths'
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return { title: (await getTranslations('Service'))('notFound') }
   }
   const locale = await getLocale()
-  const ct = catalogText(locale)
+  const ct = gameCatalogText(locale, gameSlug, serviceSlug)
   const t = await getTranslations('Seo')
   const storefront = await getStorefrontService(gameSlug, serviceSlug, await getRequestCurrency()).catch(() => null)
   const price = storefront?.availability === 'available' ? storefront.startingPrice : null
@@ -47,14 +47,16 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const desc = priceText
     ? t('serviceDescriptionPrice', { description, price: priceText })
     : t('serviceDescription', { description })
-  // English SEO texts from the client PDFs (2026-12-22).
+  // SEO texts from the client PDFs (English 2026-12-22, German 2026-12-25).
   const copy = serviceCopy(locale, gameSlug, serviceSlug)
+  const copyPrice = price ? formatMoney(price.amount, price.currency, locale) : null
   return {
     // One indexed address per service: the short one when it exists.
     ...pageMetadata({
       title: copy?.title ?? title,
-      description: copy?.description ? withPrice(copy.description, priceText) : desc,
+      description: copy?.description ? withPrice(copy.description, copyPrice) : desc,
       absoluteTitle: !!copy?.title,
+      fullDescription: !!copy?.description,
       path: servicePath(gameSlug, serviceSlug),
       locale,
     }),
@@ -74,7 +76,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const { game, offer, template } = entry
   // Shown texts in the visitor's language; keys and option values stay as they are.
-  const ct = catalogText(await getLocale())
+  const ct = gameCatalogText(await getLocale(), gameSlug, serviceSlug)
   const rankSystems = getRankSystemsByGame(game.slug)
   const champions = getChampions()
   const eligibility = getPurchaseStatus(offer.gameSlug, offer.serviceSlug)
@@ -138,7 +140,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         included: seoText.included.map((i) => ct(i)),
       }
     : null
-  const pageText = { h1: copy?.h1 ?? null, whyExtra: copy?.whyExtra ?? null, shared: sharedCopy(locale, game.slug) }
+  const pageText = { h1: copy?.h1 ?? null, lead: copy?.lead ?? null, whyExtra: copy?.whyExtra ?? null, shared: sharedCopy(locale, game.slug, offer.serviceSlug) }
 
   return (
     <>

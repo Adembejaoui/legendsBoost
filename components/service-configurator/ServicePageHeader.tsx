@@ -15,6 +15,8 @@ interface ServicePageHeaderProps {
   template: ServiceTemplate
   /** H1 written for this page (English SEO texts); null = the generated one. */
   heading?: string | null
+  /** Text under the H1 written for this page; null = the service description. */
+  lead?: string | null
 }
 
 const iconMap: Record<string, any> = {
@@ -30,7 +32,7 @@ const iconMap: Record<string, any> = {
   'double-up-boost': User,
 }
 
-export function ServicePageHeader({ game, offer, template, heading: customHeading = null }: ServicePageHeaderProps) {
+export function ServicePageHeader({ game, offer, template, heading: customHeading = null, lead = null }: ServicePageHeaderProps) {
   const t = useTranslations('Service')
   const title = offer.title ?? template.title
   // Heading with the game for search engines ("Net Win Boost League of Legends"),
@@ -64,7 +66,7 @@ export function ServicePageHeader({ game, offer, template, heading: customHeadin
             {heading}
           </h1>
           <p className="max-w-2xl text-xs text-zinc-400 sm:text-sm">
-            {offer.description ?? template.description}
+            {lead ?? offer.description ?? template.description}
           </p>
         </div>
       </div>

@@ -20,7 +20,7 @@ export function LolIntroSection({ content, eyebrow }: { content: HomeContent; ey
             <div className={`${eyebrowClass} text-violet-300`}>{eyebrow}</div>
             <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{intro.title}</h2>
             <div className="mt-8 space-y-5 text-sm leading-7 text-zinc-400">
-              {intro.paras.map((p, i) => <p key={i}>{p}</p>)}
+              {intro.paras.map((p, i) => <p key={i}><InlineLinks text={p} /></p>)}
             </div>
           </div>
           <div className="divide-y divide-white/10 border-y border-white/10">

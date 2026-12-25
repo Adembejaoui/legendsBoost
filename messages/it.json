@@ -37,7 +37,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Boost LoL, VALORANT e TFT",
+      "eyebrow": "League of Legends Boost | Servizio di boost LoL sicuro",
       "title": "Gioca meglio.<br></br><muted>Raggiungi il tuo</muted><br></br>prossimo livello.",
       "text": "Scopri servizi di gaming con prezzi trasparenti, regole chiare e assistenza per tutto l’ordine.",
       "explore": "Scopri i giochi",
@@ -52,7 +52,7 @@
     "games": {
       "eyebrow": "Scegli la tua arena",
       "title": "Servizi, senza<br></br><muted>sorprese.</muted>",
-      "text": "Ogni gioco e servizio viene verificato prima di diventare disponibile. Parti da ciò che ti interessa.",
+      "text": "Ogni gioco e servizio viene controllato prima di diventare disponibile. Parti da ciò che ti interessa.",
       "artwork": "Illustrazione di {name}"
     },
     "how": {
@@ -72,7 +72,7 @@
       "pricingTitle": "Prezzi trasparenti",
       "pricingText": "Vedi cosa comprende il servizio e il prezzo prima di continuare.",
       "eligibilityTitle": "Disponibilità chiara",
-      "eligibilityText": "Solo giochi e servizi verificati possono diventare disponibili.",
+      "eligibilityText": "Solo giochi e servizi controllati possono diventare disponibili.",
       "visibilityTitle": "Ordine sempre visibile",
       "visibilityText": "Aggiornamenti di stato e assistenza per tutto l’ordine.",
       "policiesTitle": "Condizioni in vista",
@@ -123,10 +123,10 @@
     "completed": "(completato, torna indietro)"
   },
   "Games": {
-    "metaTitle": "Servizi di boost per LoL, VALORANT e TFT | LegendsBoost",
-    "metaDescription": "Scegli il gioco: League of Legends, VALORANT o Teamfight Tactics. Rank boost, vittorie, piazzamenti e coaching con prezzi in tempo reale e pagamento sicuro.",
-    "title": "Scegli il gioco",
-    "text": "Scegli un gioco per vederne i servizi. Poi configuri l’ordine e paghi in sicurezza con Stripe.",
+    "metaTitle": "Boost LoL, VALORANT e TFT: scegli il gioco | LegendsBoost",
+    "metaDescription": "Scegli il gioco: LoL boost, Valorant boost o TFT boost. Booster di alto rango, Solo o Duo, pagamento sicuro con Stripe.",
+    "title": "Servizi di boosting per giochi | Scegli il gioco",
+    "text": "Scegli un gioco per vederne i servizi: LoL boost, Valorant boost o TFT boost. Poi configuri l’ordine e paghi in sicurezza con Stripe.",
     "viewServices": "Vedi i servizi",
     "noServices": "Ancora nessun servizio disponibile",
     "servicesAvailable": "{count, plural, one {# servizio disponibile} other {# servizi disponibili}}",
@@ -178,10 +178,10 @@
     "reviewsScopeGame": "Recensioni dei nostri servizi per questo gioco",
     "reviewsCount": "{count, plural, one {# recensione} other {# recensioni}}",
     "reviewsAverage": "Valutazione media {average} su 5",
-    "reviewsVerified": "Ordine verificato",
+    "reviewsVerified": "Ordine controllato",
     "aboutTitle": "Chi siamo",
     "aboutIntro": "Porta più in alto il tuo grado su {game}, a partire da oggi.",
-    "about1": "In LegendsBoost il nostro obiettivo va oltre un grado più alto: vogliamo aiutarti a giocare al tuo meglio. Ogni ordine è seguito da un booster o coach verificato, perché la tua scalata sia fluida, ben pianificata e ne valga la pena.",
+    "about1": "In LegendsBoost il nostro obiettivo va oltre un grado più alto: vogliamo aiutarti a giocare al tuo meglio. Ogni ordine è seguito da un booster o coach di alto rango, perché la tua scalata sia fluida, ben pianificata e ne valga la pena.",
     "about2": "Bloccato allo stesso grado e senti che la coda solo ti frena? Abbiamo creato i nostri servizi per {game} per giocatori come te, pronti al passo successivo.",
     "about3": "Il nostro team conosce a fondo il gioco e gioca con cura. Segui ogni passo nella pagina dell’ordine e puoi scrivere al tuo booster in qualsiasi momento.",
     "whyTitle": "Perché sceglierci?",
@@ -191,7 +191,7 @@
     "guideHowTitle": "Come funziona",
     "guideStep1": "Configura il tuo {service}: scegli l’obiettivo e le opzioni che vuoi.",
     "guideStep2": "Paga in sicurezza con il checkout di Stripe.",
-    "guideStep3": "Un booster o coach verificato prende il tuo ordine, di solito entro un’ora.",
+    "guideStep3": "Un booster o coach di alto rango prende il tuo ordine, di solito entro un’ora.",
     "guideStep4": "Segui i progressi nella pagina dell’ordine fino al completamento.",
     "h1": "{service} {game}"
   },
@@ -1036,7 +1036,7 @@
     "waysText": "Lascia giocare un booster per te, giocate insieme o impara da un coach. Scegli quello che fa per te.",
     "soloTitle": "Solo",
     "soloBest": "Ideale se hai poco tempo",
-    "soloText": "Un booster verificato gioca sul tuo account mentre non ci sei. Le tue credenziali sono cifrate e solo il tuo booster può vederle durante una sessione. Metti in pausa quando vuoi giocare.",
+    "soloText": "Un booster di alto rango gioca sul tuo account mentre non ci sei. Le tue credenziali sono cifrate e solo il tuo booster può vederle durante una sessione. Metti in pausa quando vuoi giocare.",
     "soloVpn": "VPN e Appear Offline sono extra gratuiti.",
     "duoTitle": "Duo",
     "duoBest": "Ideale se vuoi giocare",
@@ -1044,7 +1044,7 @@
     "duoServices": "Disponibile in Duo:",
     "coachTitle": "Coaching",
     "coachBest": "Ideale per migliorare",
-    "coachText": "Un coach verificato lavora con te dal vivo in voce con condivisione schermo, da 1 a 10 ore. Non condividi mai le tue credenziali.",
+    "coachText": "Un coach di alto rango lavora con te dal vivo in voce con condivisione schermo, da 1 a 10 ore. Non condividi mai le tue credenziali.",
     "coachLink": "Vedi il coaching",
     "journeyTitle": "Cosa succede dopo il pagamento",
     "journeyText": "Dal checkout all'ultima partita, ecco come procede il tuo ordine.",
@@ -1084,7 +1084,7 @@
   },
   "GamesPage": {
     "seoTitle": "Boosting e coaching per ogni gioco",
-    "intro1": "Offriamo boosting e coaching per League of Legends, VALORANT e Teamfight Tactics. Ogni ordine è seguito da un booster o un coach verificato, e lo segui dalla tua pagina dell'ordine.",
+    "intro1": "Offriamo boosting e coaching per League of Legends, VALORANT e Teamfight Tactics. Ogni ordine è seguito da un booster o un coach di alto rango, e lo segui dalla tua pagina dell'ordine.",
     "intro2": "Scegli un gioco e un servizio, poi indica il tuo rango attuale, il tuo obiettivo e le opzioni. Vedi il prezzo totale prima di pagare e puoi mettere in pausa l'ordine quando vuoi giocare.",
     "gameHeading": "Boosting {game}",
     "lolText": "Sali in classificata, vinci partite classificate, completa le partite di piazzamento o aumenta il livello del tuo account e la maestria dei campioni. Sono coperte anche l'Arena e le partite normali, e il coaching ti aiuta a migliorare da solo.",
