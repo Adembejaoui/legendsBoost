@@ -104,7 +104,7 @@ const OVERRIDES: Record<string, Record<string, SeoText>> = {
     "/games/valorant": {
       title: "VALORANT Boost: rank, vinster & unrated | LegendsBoost",
       description:
-        "Nå din målrank i VALORANT med verifierade boosters: rank boost, vinster, placeringar, unrated-matcher och coaching. Solo eller Duo, pausa när du vill.",
+        "Valorant boost med boosters med hög rank: rank boost, vinster, placeringar, orankade matcher och coaching. Solo eller Duo, pausa när du vill.",
     },
     "/games/teamfight-tactics": {
       title: "TFT Boost: rank, vinster & Double Up | LegendsBoost",

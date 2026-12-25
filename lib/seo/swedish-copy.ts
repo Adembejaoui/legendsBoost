@@ -9,12 +9,16 @@ import type { PageCopy, SharedCopy } from './english-copy'
  * the game pages in lib/seo/page-overrides.ts.
  *
  * PDFs 119, 125, 128, 130 and 134 were not delivered: the VALORANT game page
- * and LoL level, Arena, LoL coaching and VALORANT unrated keep their old texts.
- * When they arrive, add the pages here and take them out of `noPdf` in
- * lib/i18n/catalog.ts.
+ * and LoL level, Arena, LoL coaching and VALORANT unrated have texts we wrote
+ * in the same style (2026-12-25). Replace them if those PDFs arrive.
  */
 
 export const GAME_COPY_SV: Record<string, PageCopy> = {
+  valorant: {
+    h1: "Valorant Boost | Boostingtjänster för VALORANT",
+    lead:
+      "Vässa ditt försprång på hela competitive-stegen med vår Valorant boost-tjänst. Välj rank boost, vinster eller orankade matcher: varje tjänst visar sitt startpris och rank, tillval och extra väljer du i nästa steg.",
+  },
   'league-of-legends': {
     h1: "LoL Boost | Boostingtjänster för League of Legends",
     lead:
@@ -44,6 +48,14 @@ export const SERVICE_COPY_SV: Record<string, PageCopy> = {
     lead:
       "Dina placeringsmatcher avgör var din rankade säsong börjar. Med en LoL Placement Boost spelar en Challenger-booster dina återstående matcher, upp till 5 per beställning, för bästa möjliga startrank.",
   },
+  'league-of-legends:level-boost': {
+    h1: "LoL Level Boost | LoL-nivåboost",
+    title: "LoL Level Boost: levla upp snabbt | LegendsBoost",
+    description:
+      "LoL Level Boost från {price}. Ditt konto levlas upp från nuvarande nivå till den nivå du vill ha (nivå 30 låser upp rankat). Säker betalning.",
+    lead:
+      "En LoL Level Boost levlar upp ditt League of Legends-konto från nuvarande nivå till den nivå du vill ha. Nivå 30 låser upp rankat, och du följer beställningen live.",
+  },
   'league-of-legends:normal-matches': {
     h1: "LoL Normal Games Boost | LoL-boost för vanliga matcher",
     title: "LoL Normal Games Boost: vanliga matcher | LegendsBoost",
@@ -60,6 +72,14 @@ export const SERVICE_COPY_SV: Record<string, PageCopy> = {
     lead:
       "En LoL Net Win Boost ger dig ett bestämt antal rankade nettovinster i League of Legends: en Challenger-booster spelar på ditt konto tills målet är nått.",
   },
+  'league-of-legends:arena-boost': {
+    h1: "LoL Arena Boost | LoL Arena-boost",
+    title: "LoL Arena Boost: förstaplatser | LegendsBoost",
+    description:
+      "LoL Arena Boost från {price}. Vinster i Arena-läget (förstaplatser) på ditt konto eller tillsammans med ett proffs. Säker betalning och live-spårning.",
+    lead:
+      "En LoL Arena Boost ger dig vinster i Arena-läget (förstaplatser) i League of Legends, på ditt konto eller tillsammans med ett proffs.",
+  },
   'league-of-legends:champion-mastery': {
     h1: "LoL Champion Mastery Boost | LoL-boost för Champion Mastery",
     title: "LoL Champion Mastery Boost: mastery | LegendsBoost",
@@ -67,6 +87,14 @@ export const SERVICE_COPY_SV: Record<string, PageCopy> = {
       "LoL Champion Mastery Boost från {price}. Höj mästarnivån på en viss champion i League of Legends med en Challenger-booster. Följ beställningen live.",
     lead:
       "En LoL Champion Mastery Boost höjer mästarnivån på en viss champion i League of Legends till den nivå du väljer.",
+  },
+  'league-of-legends:coaching': {
+    h1: "LoL Coaching | LoL-coaching live",
+    title: "LoL Coaching: Challenger-coach live | LegendsBoost",
+    description:
+      "LoL Coaching från {price}. Live-coaching ett-mot-ett med en Challenger-coach: går igenom dina matcher och ger dig en tydlig plan för att klättra.",
+    lead:
+      "Live-coaching ett-mot-ett med en Challenger-coach: hen ser dig spela, går igenom dina matcher och ger dig en tydlig plan för att klättra i League of Legends.",
   },
   'valorant:rank-boost': {
     h1: "Valorant Rank Boost | Rankboost VALORANT",
@@ -91,6 +119,14 @@ export const SERVICE_COPY_SV: Record<string, PageCopy> = {
       "Valorant Placement Boost från {price}. Dina placeringsmatcher i competitive, spelade av en booster med hög rank, upp till 5 per beställning.",
     lead:
       "Med en Valorant Placement Boost spelar en booster med hög rank dina återstående placeringsmatcher i competitive på ditt konto, upp till 5 per beställning.",
+  },
+  'valorant:unrated-matches': {
+    h1: "Valorant Unrated Boost | Orankade matcher VALORANT",
+    title: "Valorant Unrated Boost: orankade matcher | LegendsBoost",
+    description:
+      "Valorant Unrated Boost från {price}. Orankade matcher i VALORANT, spelade av en booster med hög rank. Säker betalning och live-spårning.",
+    lead:
+      "En Valorant Unrated Boost ger dig orankade matcher i VALORANT, spelade av en booster med hög rank, med live-spårning av beställningen.",
   },
   'valorant:coaching': {
     h1: "Valorant Coaching | VALORANT-coaching live",
@@ -144,10 +180,9 @@ export const SERVICE_COPY_SV: Record<string, PageCopy> = {
 
 /**
  * Shared texts: "Challenger" on League of Legends and TFT, "med hög rank" on
- * VALORANT and /games. Null (the old texts) on a page without a PDF.
+ * VALORANT and /games.
  */
-export function sharedCopySv(gameSlug: string | null, serviceSlug: string | null): SharedCopy | null {
-  if (gameSlug && !(serviceSlug ? SERVICE_COPY_SV[`${gameSlug}:${serviceSlug}`] : GAME_COPY_SV[gameSlug])) return null
+export function sharedCopySv(gameSlug: string | null): SharedCopy {
   const highRank = gameSlug === null || gameSlug === 'valorant'
   const both = highRank ? 'booster eller coach med hög rank' : 'Challenger-booster eller Challenger-coach'
   const booster = highRank ? 'booster med hög rank' : 'Challenger-booster'

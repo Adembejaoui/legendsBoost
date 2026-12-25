@@ -32,12 +32,11 @@ export function catalogText(locale: string): CatalogText {
  * Legends and TFT say "Challenger", and the French VALORANT game page says
  * "coach expérimenté".
  */
-const COACH_WORDS: Record<string, { catalog: string; challenger: string; valorant?: string; valorantHub?: string; noPdf?: string[] }> = {
+const COACH_WORDS: Record<string, { catalog: string; challenger: string; valorantHub?: string }> = {
   de: { catalog: "Coach mit hohem Rang", challenger: "Challenger-Coach" },
   fr: { catalog: "coach de haut rang", challenger: "coach Challenger", valorantHub: "coach expérimenté" },
   es: { catalog: "coach de rango alto", challenger: "coach Challenger" },
-  // noPdf: Swedish pages whose PDF is still missing keep the old words.
-  sv: { catalog: "granskad coach", challenger: "Challenger-coach", valorant: "coach med hög rank", noPdf: ["valorant", "league-of-legends:coaching"] },
+  sv: { catalog: "coach med hög rank", challenger: "Challenger-coach" },
   nb: { catalog: "coach med høy rank", challenger: "Challenger-coach" },
   ar: { catalog: "مدرب برتبة عالية", challenger: "مدرب Challenger" },
   it: { catalog: "coach di alto rango", challenger: "coach Challenger" },
@@ -47,8 +46,8 @@ const COACH_WORDS: Record<string, { catalog: string; challenger: string; valoran
 export function gameCatalogText(locale: string, gameSlug: string, serviceSlug: string | null): CatalogText {
   const ct = catalogText(locale);
   const words = COACH_WORDS[locale];
-  if (!words || words.noPdf?.includes(serviceSlug ? `${gameSlug}:${serviceSlug}` : gameSlug)) return ct;
-  const coach = gameSlug !== "valorant" ? words.challenger : ((serviceSlug ? undefined : words.valorantHub) ?? words.valorant);
+  if (!words) return ct;
+  const coach = gameSlug !== "valorant" ? words.challenger : (serviceSlug ? undefined : words.valorantHub);
   return coach ? (s) => ct(s).replaceAll(words.catalog, coach) : ct;
 }
 

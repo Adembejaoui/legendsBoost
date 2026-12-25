@@ -15,17 +15,11 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 const VERIFIED = /\bverified\b|verifizierte|geprüfte[nr]? (?:Coach|Booster|Spieler)|vérifiée?s?(?!\p{L})|verificad[oa]s?|verifierade?\b|verifierat|granskad coach|verifiserte?\b|(?:godkjent|kontrollert) coach|موثّ?ق|موثوق(?!ة)|verificat[oaie](?!\p{L})/iu;
 
-/** Swedish PDFs 119, 125, 128, 130 and 134 are not delivered yet. */
-const NO_PDF: Record<string, string[]> = {
-  sv: ["valorant", "league-of-legends:level-boost", "league-of-legends:arena-boost", "league-of-legends:coaching", "valorant:unrated-matches"],
-};
-
 describe("page copy from the SEO PDFs", () => {
   for (const locale of ["en", "de", "fr", "es", "sv", "nb", "ar", "it"]) {
     it(`${locale}: every service page has a title, a description and no "verified"`, () => {
       for (const { gameSlug, serviceSlug, title, description } of gameServices.filter((s) => s.visibility !== "hidden")) {
         const key = `${gameSlug}:${serviceSlug}`;
-        if (NO_PDF[locale]?.includes(key)) continue;
         const ct = gameCatalogText(locale, gameSlug, serviceSlug);
         const copy = serviceCopy(locale, gameSlug, serviceSlug);
         expect(copy?.title, key).toMatch(/\| LegendsBoost$/);
@@ -42,7 +36,6 @@ describe("page copy from the SEO PDFs", () => {
 
     it(`${locale}: the game pages have no "verified"`, () => {
       for (const game of Object.keys(gameSeo)) {
-        if (NO_PDF[locale]?.includes(game)) continue;
         const ct = gameCatalogText(locale, game, null);
         const copy = gameCopy(locale, game);
         const description = copy?.description ?? seoOverride(locale, `/games/${game}`)!.description;
@@ -89,16 +82,10 @@ describe("page copy from the SEO PDFs", () => {
     expect(gameCatalogText("it", "valorant", null)(text)).toContain("un coach di alto rango");
   });
 
-  it("Swedish pages without a PDF keep their old texts", () => {
+  it("Swedish coaching names the coach per game", () => {
     const text = "Live 1-on-1 coaching hours with a vetted coach.";
-    expect(gameCatalogText("sv", "teamfight-tactics", "coaching")(text)).toContain("en Challenger-coach");
-    expect(gameCatalogText("sv", "valorant", "coaching")(text)).toContain("en coach med hög rank");
-    expect(gameCatalogText("sv", "league-of-legends", "coaching")(text)).toContain("en granskad coach");
-    for (const key of NO_PDF.sv) {
-      const [game, service = null] = key.split(":");
-      expect(sharedCopy("sv", game, service), key).toBeNull();
-      expect(service ? serviceCopy("sv", game, service) : gameCopy("sv", game), key).toBeNull();
-    }
+    expect(gameCatalogText("sv", "league-of-legends", "coaching")(text)).toContain("en Challenger-coach");
+    expect(gameCatalogText("sv", "valorant", null)(text)).toContain("en coach med hög rank");
   });
 
   it("puts the intro where the PDF asks", () => {

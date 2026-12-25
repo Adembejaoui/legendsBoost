@@ -322,7 +322,7 @@ export function sharedCopy(locale: string, gameSlug: string | null, serviceSlug:
   if (locale === 'de') return sharedCopyDe(gameSlug, serviceSlug)
   if (locale === 'fr') return sharedCopyFr(gameSlug, serviceSlug)
   if (locale === 'es') return sharedCopyEs(gameSlug)
-  if (locale === 'sv') return sharedCopySv(gameSlug, serviceSlug)
+  if (locale === 'sv') return sharedCopySv(gameSlug)
   if (locale === 'nb') return sharedCopyNb(gameSlug)
   if (locale === 'ar') return sharedCopyAr(gameSlug)
   return locale === 'it' ? sharedCopyIt(gameSlug) : null
