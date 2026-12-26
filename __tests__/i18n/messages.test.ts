@@ -12,6 +12,8 @@ import ar from "@/messages/ar.json";
 import it_ from "@/messages/it.json";
 import sv from "@/messages/sv.json";
 import nb from "@/messages/nb.json";
+import pl from "@/messages/pl.json";
+import ru from "@/messages/ru.json";
 import { routing } from "@/i18n/routing";
 import { languageAlternates, localizedPath, stripLocale } from "@/lib/i18n/alternates";
 
@@ -29,7 +31,7 @@ function flatten(tree: Tree, prefix = ""): Record<string, string> {
 
 const tokens = (s: string) => [...s.matchAll(/\{(\w+)[^}]*\}|<(\w+)>/g)].map((m) => m[1] ?? `<${m[2]}>`).sort();
 
-const languages: Record<string, Tree> = { fr, es, de, it: it_, sv, nb, ar };
+const languages: Record<string, Tree> = { fr, es, de, it: it_, sv, nb, pl, ru, ar };
 
 describe("language files", () => {
   const base = flatten(en);
@@ -70,7 +72,7 @@ describe("language addresses", () => {
   it("lists each language's address for search engines", () => {
     expect(languageAlternates("/games", "fr")).toEqual({
       canonical: "/fr/games",
-      languages: { en: "/games", fr: "/fr/games", es: "/es/games", de: "/de/games", it: "/it/games", sv: "/sv/games", nb: "/nb/games", ar: "/ar/games", "x-default": "/games" },
+      languages: { en: "/games", fr: "/fr/games", es: "/es/games", de: "/de/games", it: "/it/games", sv: "/sv/games", nb: "/nb/games", pl: "/pl/games", ru: "/ru/games", ar: "/ar/games", "x-default": "/games" },
     });
   });
 });

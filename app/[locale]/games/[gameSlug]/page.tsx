@@ -27,8 +27,7 @@ import { GameSection, OrderJourney, OrderPreview, PlayStyles, TrustStrip } from 
 import { getRankSystemsByGame } from '@/lib/catalog/rank-systems'
 
 import { DUO_SERVICES } from '@/lib/catalog/duo'
-import { applyIntro, gameCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
-import { formatMoney } from '@/lib/money'
+import { applyIntro, copyPrice, gameCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
 
 interface GamePageProps {
   params: Promise<{ gameSlug: string }>
@@ -62,7 +61,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
           .flatMap((s) => (s.availability === 'available' && s.startingPrice ? [s.startingPrice] : []))
           .sort((a, b) => a.amount - b.amount)
       : []
-    description = withPrice(copy.description, prices[0] ? formatMoney(prices[0].amount, prices[0].currency, locale) : null)
+    description = withPrice(copy.description, prices[0] ? copyPrice(prices[0], locale) : null)
   }
   return pageMetadata({
     title: copy?.title ?? custom?.title ?? seo('gameTitle', { game: game.name }),
@@ -103,7 +102,7 @@ export default async function GamePage({ params }: GamePageProps) {
   const guide = seoGuide
     ? { heading: copy?.heading ?? ct(seoGuide.heading), paragraphs: applyIntro(seoGuide.paragraphs.map((p) => ct(p)), copy) }
     : null
-  const faqs = (gameFaqs[game.slug] ?? []).map((f) => ({ question: ct(f.q), answer: ct(f.a) }))
+  const faqs = copy?.faq ?? (gameFaqs[game.slug] ?? []).map((f) => ({ question: ct(f.q), answer: ct(f.a) }))
   const tPage = await getTranslations('GamePage')
 
   const titleOf = (slug: string) => entries.find((e) => e.offer.serviceSlug === slug)
@@ -215,7 +214,7 @@ export default async function GamePage({ params }: GamePageProps) {
         ) : null}
 
         <FaqAccordion
-          gameFaqs={(gameFaqs[game.slug] ?? []).map((f) => ({ q: ct(f.q), a: ct(f.a) }))}
+          faqs={faqs}
           eyebrow={t('faqEyebrow')}
           title={t('faqTitle')}
         />

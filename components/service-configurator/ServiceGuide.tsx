@@ -8,9 +8,9 @@ import { InlineLinks } from '@/components/seo/InlineLinks'
  * service is, what is included and how ordering works. Texts arrive already
  * translated.
  */
-export function ServiceGuide({ service, content, step3 = null }: { service: string; content: ServiceSeo; step3?: string | null }) {
+export function ServiceGuide({ service, content, step3 = null, steps: ownSteps = null }: { service: string; content: ServiceSeo; step3?: string | null; steps?: string[] | null }) {
   const t = useTranslations('Service')
-  const steps = [t('guideStep1', { service }), t('guideStep2'), step3 ?? t('guideStep3'), t('guideStep4')]
+  const steps = ownSteps ?? [t('guideStep1', { service }), t('guideStep2'), step3 ?? t('guideStep3'), t('guideStep4')]
   return (
     <section aria-labelledby="service-guide" className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <article>

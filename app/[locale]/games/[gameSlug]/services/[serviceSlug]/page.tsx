@@ -21,7 +21,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { faqFor } from '@/lib/content/faqAC'
 import { seoForService } from '@/lib/content/seoContent'
 import { formatMoney } from '@/lib/money'
-import { applyIntro, serviceCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
+import { applyIntro, copyPrice, serviceCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
 
 interface ServicePageProps {
   params: Promise<{ gameSlug: string; serviceSlug: string }>
@@ -49,12 +49,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     : t('serviceDescription', { description })
   // SEO texts from the client PDFs (English 2026-12-22, German 2026-12-25).
   const copy = serviceCopy(locale, gameSlug, serviceSlug)
-  const copyPrice = price ? formatMoney(price.amount, price.currency, locale) : null
+  const shownPrice = price ? copyPrice(price, locale) : null
   return {
     // One indexed address per service: the short one when it exists.
     ...pageMetadata({
       title: copy?.title ?? title,
-      description: copy?.description ? withPrice(copy.description, copyPrice) : desc,
+      description: copy?.description ? withPrice(copy.description, shownPrice) : desc,
       absoluteTitle: !!copy?.title,
       fullDescription: !!copy?.description,
       path: servicePath(gameSlug, serviceSlug),
@@ -130,17 +130,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const path = servicePath(game.slug, offer.serviceSlug)
   // Customer reviews (2026-12-02); a database error only hides the section.
   const reviews = await serviceReviews(game.slug, offer.serviceSlug).catch(() => null)
-  const faqs = faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))
   const seoText = seoForService(game.slug, offer.serviceSlug)
   const copy = serviceCopy(locale, game.slug, offer.serviceSlug)
+  const faqs = copy?.faq ?? faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: ct(f.question), answer: ct(f.answer) }))
   const guide = seoText
     ? {
         heading: copy?.heading ?? ct(seoText.heading),
         paragraphs: applyIntro(seoText.paragraphs.map((p) => ct(p)), copy),
-        included: seoText.included.map((i) => ct(i)),
+        included: copy?.included ?? seoText.included.map((i) => ct(i)),
       }
     : null
-  const pageText = { h1: copy?.h1 ?? null, lead: copy?.lead ?? null, whyExtra: copy?.whyExtra ?? null, shared: sharedCopy(locale, game.slug, offer.serviceSlug) }
+  const pageText = { h1: copy?.h1 ?? null, lead: copy?.lead ?? null, whyExtra: copy?.whyExtra ?? null, shared: sharedCopy(locale, game.slug, offer.serviceSlug), steps: copy?.steps ?? null }
 
   return (
     <>
@@ -178,6 +178,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           reviews={reviews}
           guide={guide}
           pageText={pageText}
+          faqs={faqs}
         />
       </main>
       <SiteFooter />

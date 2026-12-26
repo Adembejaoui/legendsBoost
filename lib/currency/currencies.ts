@@ -27,7 +27,7 @@ const EURO_LOCALES = ["fr", "es", "de", "it", "sv", "nb"];
 /**
  * Before the visitor picks one: euros on the European sites (SEK and NOK are
  * not offered, so Swedish and Norwegian visitors also start in euros),
- * dollars otherwise.
+ * dollars otherwise. Polish and Russian start in dollars: their PDFs quote USD.
  */
 export function defaultCurrencyFor(locale: string): SiteCurrency {
   return EURO_LOCALES.includes(locale) ? "EUR" : "USD";

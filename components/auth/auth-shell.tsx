@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useCatalogText } from "@/lib/i18n/catalog";
 
 export const display = Barlow_Condensed({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600", "700"],
 });
 

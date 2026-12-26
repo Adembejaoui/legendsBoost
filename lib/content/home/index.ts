@@ -5,6 +5,8 @@ import es from "./es.json";
 import ar from "./ar.json";
 import sv from "./sv.json";
 import nb from "./nb.json";
+import pl from "./pl.json";
+import ru from "./ru.json";
 import it from "./it.json";
 
 /**
@@ -20,7 +22,7 @@ export type HomeContent = {
   guide: { title: string; parts: { title: string; paras: string[] }[] };
 };
 
-const CONTENT: Record<string, HomeContent> = { en, fr, de, es, ar, sv, nb, it };
+const CONTENT: Record<string, HomeContent> = { en, fr, de, es, ar, sv, nb, it, pl, ru };
 
 export function getHomeContent(locale: string): HomeContent {
   return CONTENT[locale] ?? CONTENT.en;

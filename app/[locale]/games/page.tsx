@@ -24,7 +24,9 @@ const ACCENT = '#f97316'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Games')
-  return pageMetadata({ title: t('metaTitle'), description: t('metaDescription'), path: '/games', locale: await getLocale() })
+  const locale = await getLocale()
+  // Polish and Russian: the PDF's own description, kept whole.
+  return pageMetadata({ title: t('metaTitle'), description: t('metaDescription'), path: '/games', locale, fullDescription: ['pl', 'ru'].includes(locale) })
 }
 
 // Service counts depend on live prices and the Stripe mode: render per request.

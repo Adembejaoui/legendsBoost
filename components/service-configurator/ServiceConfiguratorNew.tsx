@@ -17,7 +17,6 @@ import { ServiceGuide } from '@/components/service-configurator/ServiceGuide'
 import type { ServiceSeo } from '@/lib/content/seoContent'
 import type { SharedCopy } from '@/lib/seo/english-copy'
 import type { ServiceReviews as ServiceReviewsData } from '@/lib/reviews/service'
-import { faqFor } from '@/lib/content/faqAC'
 import { ChampionPicker } from '@/components/configurator/ChampionPicker'
 import { MultiSelectField } from '@/components/configurator/SelectField'
 import { CheckboxField } from '@/components/configurator/CheckboxField'
@@ -25,8 +24,8 @@ import { getRankSystem } from '@/lib/catalog/catalog-utils'
 import { getOffersWithTemplate } from '@/lib/catalog/catalog-utils'
 import { Image } from 'lucide-react'
 import { isTargetAboveCurrent } from '@/lib/catalog/catalog-utils'
-import { useLocale, useTranslations } from 'next-intl'
-import { gameCatalogText, useCatalogText } from '@/lib/i18n/catalog'
+import { useTranslations } from 'next-intl'
+import { useCatalogText } from '@/lib/i18n/catalog'
 
 /** Fields shown side by side in the current-rank box. */
 const INLINE_FIELD_KEYS = new Set(['currentLp', 'lpGain', 'server', 'queueType', 'gameMode'])
@@ -45,6 +44,8 @@ interface ServiceConfiguratorNewProps {
   guide?: ServiceSeo | null
   /** English SEO texts of this page (lib/seo/english-copy.ts); null fields keep the defaults. */
   pageText?: ServicePageText
+  /** Questions of this page, already translated. */
+  faqs?: { question: string; answer: string }[]
 }
 
 export interface ServicePageText {
@@ -52,12 +53,13 @@ export interface ServicePageText {
   lead: string | null
   whyExtra: string | null
   shared: SharedCopy | null
+  /** The page's own "How it works" steps. */
+  steps: string[] | null
 }
 
-export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null, guide = null, pageText }: ServiceConfiguratorNewProps) {
+export function ServiceConfiguratorNew({ game, offer, template, rankSystems, champions, reviews = null, guide = null, pageText, faqs = [] }: ServiceConfiguratorNewProps) {
   const t = useTranslations('Service')
   const ct = useCatalogText()
-  const gameCt = gameCatalogText(useLocale(), game.slug, offer.serviceSlug)
   const [values, setValues] = useState<Record<string, unknown>>(() => {
     const next: Record<string, unknown> = {}
     for (const field of offer.fields) {
@@ -308,9 +310,9 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
       footer={
         <>
           <ServiceReviews data={reviews} />
-          {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} step3={pageText?.shared?.guideStep3 ?? null} /> : null}
+          {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} step3={pageText?.shared?.guideStep3 ?? null} steps={pageText?.steps ?? null} /> : null}
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <ServiceFaq title={offer.title ?? template.title} items={faqFor(game.slug, offer.serviceSlug).map((f) => ({ question: gameCt(f.question), answer: gameCt(f.answer) }))} />
+            <ServiceFaq title={offer.title ?? template.title} items={faqs} />
             <ServiceAbout game={game.name} about1={pageText?.shared?.about1 ?? null} whyExtra={pageText?.whyExtra ?? null} />
           </div>
         </>

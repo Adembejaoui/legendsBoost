@@ -2,7 +2,8 @@
  * Every English text shown from the catalog data (games, services, order
  * form fields and options, FAQs, availability labels). Used by the test
  * that checks each language translates all of them, so a new catalog text
- * cannot ship untranslated.
+ * cannot ship untranslated. Polish and Russian leave the long page texts and
+ * FAQs out ({ pageTexts: false }): each of their pages has its own copy.
  */
 import { games as catalogGames } from "@/lib/catalog/games";
 import { games as homeGames } from "@/lib/games";
@@ -16,7 +17,7 @@ import { RIOT_PLATFORM_LABELS } from "@/lib/services/games/league-of-legends/rou
 import { rankSystems } from "@/lib/catalog/rank-systems";
 import { checkoutConfigs } from "@/lib/config/checkout-options";
 
-export function catalogStrings(): string[] {
+export function catalogStrings({ pageTexts = true }: { pageTexts?: boolean } = {}): string[] {
   const out = new Set<string>();
   const add = (s: string | undefined | null) => {
     if (s && /[A-Za-z]/.test(s)) out.add(s);
@@ -47,12 +48,14 @@ export function catalogStrings(): string[] {
         add(f.unit);
         add(f.optionLabel);
       }
-      if (f.type === "select" || f.type === "multi-select") for (const opt of f.options) add(opt.label);
+      if (f.type === "select" || f.type === "multi-select") for (const opt of f.options) (add(opt.label), add("description" in opt ? (opt.description as string | undefined) : undefined));
     }
   }
-  for (const list of Object.values(gameFaqs)) for (const f of list) (add(f.q), add(f.a));
-  for (const list of Object.values(faqAC)) for (const f of list) (add(f.question), add(f.answer));
-  for (const text of seoContentStrings()) add(text);
+  if (pageTexts) {
+    for (const list of Object.values(gameFaqs)) for (const f of list) (add(f.q), add(f.a));
+    for (const list of Object.values(faqAC)) for (const f of list) (add(f.question), add(f.answer));
+    for (const text of seoContentStrings()) add(text);
+  }
   for (const l of Object.values(AVAILABILITY_LABEL)) add(l);
   for (const l of Object.values(RIOT_PLATFORM_LABELS)) add(l);
   for (const rs of rankSystems) for (const t of rs.tiers) add(t.name);

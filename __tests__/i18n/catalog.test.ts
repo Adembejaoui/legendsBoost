@@ -19,7 +19,9 @@ describe("catalog translations", () => {
       if (l === "en") continue;
       const dict = CATALOG_DICTIONARIES[l];
       expect(dict, l).toBeDefined();
-      expect(catalogStrings().filter((s) => !(s in dict)), l).toEqual([]);
+      // Polish and Russian pages have their own long texts and FAQs (page-copy.test.ts).
+      const pageTexts = !["pl", "ru"].includes(l);
+      expect(catalogStrings({ pageTexts }).filter((s) => !(s in dict)), l).toEqual([]);
       for (const [en, tr] of Object.entries(dict)) {
         expect(tr.trim(), `${l}: ${en}`).not.toBe("");
         expect(tr.match(/\{\w+\}/g) ?? [], `${l}: ${en}`).toEqual(en.match(/\{\w+\}/g) ?? []);
@@ -32,6 +34,8 @@ describe("catalog translations", () => {
     expect(rankLabel(catalogText("es"), "lol-ranked", gold)).toBe("Oro II");
     expect(rankLabel(catalogText("de"), "lol-ranked", gold)).toBe("Gold II");
     expect(rankLabel(catalogText("ar"), "lol-ranked", gold)).toBe("ذهب II");
+    expect(rankLabel(catalogText("pl"), "lol-ranked", gold)).toBe("Złoto II");
+    expect(rankLabel(catalogText("ru"), "lol-ranked", gold)).toBe("Золото II");
   });
 
   it("no French entry is empty and placeholders are kept", () => {

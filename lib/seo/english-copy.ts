@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/money'
 import { GAME_COPY_DE, SERVICE_COPY_DE, sharedCopyDe } from './german-copy'
 import { GAME_COPY_FR, SERVICE_COPY_FR, sharedCopyFr } from './french-copy'
 import { GAME_COPY_ES, SERVICE_COPY_ES, sharedCopyEs } from './spanish-copy'
@@ -5,13 +6,15 @@ import { GAME_COPY_SV, SERVICE_COPY_SV, sharedCopySv } from './swedish-copy'
 import { GAME_COPY_NB, SERVICE_COPY_NB, sharedCopyNb } from './norwegian-copy'
 import { GAME_COPY_AR, SERVICE_COPY_AR, sharedCopyAr } from './arabic-copy'
 import { GAME_COPY_IT, SERVICE_COPY_IT, sharedCopyIt } from './italian-copy'
+import { GAME_COPY_PL, SERVICE_COPY_PL, sharedCopyPl } from './polish-copy'
+import { GAME_COPY_RU, SERVICE_COPY_RU, sharedCopyRu } from './russian-copy'
 
 /**
  * English page texts from the client's on-page SEO PDFs (2026-12-22):
  * H1, meta title, meta description and the intro under the first H2 of the
  * game and service pages. The other languages have their own PDFs
  * (lib/seo/german-copy.ts, french-copy.ts, spanish-copy.ts, swedish-copy.ts,
- * norwegian-copy.ts, arabic-copy.ts, italian-copy.ts);
+ * norwegian-copy.ts, arabic-copy.ts, italian-copy.ts, polish-copy.ts, russian-copy.ts);
  * the functions below pick the language. Other languages keep their translated texts
  * (lib/content/seoContent.ts + lib/i18n/catalog/<code>.ts), so nothing here
  * needs a translation.
@@ -43,6 +46,12 @@ export interface PageCopy {
   intro?: { mode: 'add' | 'replace' | 'replace-first' | 'replace-sentence' | 'after-sentence'; paragraphs: string[]; last?: string }
   /** Extra paragraph at the end of the "Why choose us?" box (service pages). */
   whyExtra?: string
+  /** "What's included" list in place of the shared one (service pages; Polish and Russian PDFs). */
+  included?: string[]
+  /** The four "How it works" steps in place of the shared ones (service pages). */
+  steps?: string[]
+  /** Questions of this page in place of the catalog ones, on the page and in the FAQ data for search engines. */
+  faq?: { question: string; answer: string }[]
 }
 
 export const GAME_COPY_EN: Record<string, PageCopy> = {
@@ -306,8 +315,8 @@ export function sharedCopyEn(gameSlug: string | null) {
 }
 export type SharedCopy = ReturnType<typeof sharedCopyEn>
 
-const GAME_COPY: Record<string, Record<string, PageCopy>> = { en: GAME_COPY_EN, de: GAME_COPY_DE, fr: GAME_COPY_FR, es: GAME_COPY_ES, sv: GAME_COPY_SV, nb: GAME_COPY_NB, ar: GAME_COPY_AR, it: GAME_COPY_IT }
-const SERVICE_COPY: Record<string, Record<string, PageCopy>> = { en: SERVICE_COPY_EN, de: SERVICE_COPY_DE, fr: SERVICE_COPY_FR, es: SERVICE_COPY_ES, sv: SERVICE_COPY_SV, nb: SERVICE_COPY_NB, ar: SERVICE_COPY_AR, it: SERVICE_COPY_IT }
+const GAME_COPY: Record<string, Record<string, PageCopy>> = { en: GAME_COPY_EN, de: GAME_COPY_DE, fr: GAME_COPY_FR, es: GAME_COPY_ES, sv: GAME_COPY_SV, nb: GAME_COPY_NB, ar: GAME_COPY_AR, it: GAME_COPY_IT, pl: GAME_COPY_PL, ru: GAME_COPY_RU }
+const SERVICE_COPY: Record<string, Record<string, PageCopy>> = { en: SERVICE_COPY_EN, de: SERVICE_COPY_DE, fr: SERVICE_COPY_FR, es: SERVICE_COPY_ES, sv: SERVICE_COPY_SV, nb: SERVICE_COPY_NB, ar: SERVICE_COPY_AR, it: SERVICE_COPY_IT, pl: SERVICE_COPY_PL, ru: SERVICE_COPY_RU }
 
 export function gameCopy(locale: string, gameSlug: string): PageCopy | null {
   return GAME_COPY[locale]?.[gameSlug] ?? null
@@ -325,12 +334,20 @@ export function sharedCopy(locale: string, gameSlug: string | null, serviceSlug:
   if (locale === 'sv') return sharedCopySv(gameSlug)
   if (locale === 'nb') return sharedCopyNb(gameSlug)
   if (locale === 'ar') return sharedCopyAr(gameSlug)
+  if (locale === 'pl') return sharedCopyPl(gameSlug)
+  if (locale === 'ru') return sharedCopyRu(gameSlug)
   return locale === 'it' ? sharedCopyIt(gameSlug) : null
 }
 
 /** Fill "{price}", or drop the price ("From {price}.", "Ab {price}.", "LoL Rank Boost dès {price}.") when there is no live price. */
 export function withPrice(description: string, price: string | null): string {
-  return price ? description.replace('{price}', price) : description.replace(/\s*(?:From|Ab) \{price\}\.?|\s*(?:dès|desde|från|fra|ابتداءً من|da) \{price\}/, '').trim()
+  return price ? description.replace('{price}', price) : description.replace(/\s*(?:From|Ab) \{price\}\.?|\s*(?:dès|desde|från|fra|ابتداءً من|da|od|от) \{price\}/, '').trim()
+}
+
+/** The live price as the PDFs write it: "4,77 USD" in Russian too, where Intl would show "4,77 $". */
+export function copyPrice(price: { amount: number; currency: string }, locale: string): string {
+  const text = formatMoney(price.amount, price.currency, locale)
+  return locale === 'ru' ? text.replace('$', 'USD') : text
 }
 
 /** The paragraphs under the H2 once the copy's intro is applied. */

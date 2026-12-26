@@ -6,6 +6,8 @@ import { catalogAr } from "@/lib/i18n/catalog/ar";
 import { catalogIt } from "@/lib/i18n/catalog/it";
 import { catalogSv } from "@/lib/i18n/catalog/sv";
 import { catalogNb } from "@/lib/i18n/catalog/nb";
+import { catalogPl } from "@/lib/i18n/catalog/pl";
+import { catalogRu } from "@/lib/i18n/catalog/ru";
 import { getDivision, getTier } from "@/lib/catalog/rank-systems";
 import type { RankSelection } from "@/types/catalog";
 
@@ -16,7 +18,7 @@ import type { RankSelection } from "@/types/catalog";
  * translation stays in English. Only what is SHOWN is translated: saved
  * values (option values, slugs, keys) never change.
  */
-export const CATALOG_DICTIONARIES: Record<string, Record<string, string>> = { fr: catalogFr, es: catalogEs, de: catalogDe, it: catalogIt, sv: catalogSv, nb: catalogNb, ar: catalogAr };
+export const CATALOG_DICTIONARIES: Record<string, Record<string, string>> = { fr: catalogFr, es: catalogEs, de: catalogDe, it: catalogIt, sv: catalogSv, nb: catalogNb, pl: catalogPl, ru: catalogRu, ar: catalogAr };
 const DICTIONARIES = CATALOG_DICTIONARIES;
 
 export type CatalogText = (english: string | undefined | null) => string;
@@ -32,12 +34,16 @@ export function catalogText(locale: string): CatalogText {
  * Legends and TFT say "Challenger", and the French VALORANT game page says
  * "coach expérimenté".
  */
-const COACH_WORDS: Record<string, { catalog: string; challenger: string; valorantHub?: string }> = {
+const COACH_WORDS: Record<string, { catalog: string; challenger: string; valorant?: string; valorantHub?: string }> = {
+  // Client list 2026-12-26: no "vetted coach" on the English pages.
+  en: { catalog: "vetted coach", challenger: "Challenger coach", valorant: "high-rank coach" },
   de: { catalog: "Coach mit hohem Rang", challenger: "Challenger-Coach" },
   fr: { catalog: "coach de haut rang", challenger: "coach Challenger", valorantHub: "coach expérimenté" },
   es: { catalog: "coach de rango alto", challenger: "coach Challenger" },
   sv: { catalog: "coach med hög rank", challenger: "Challenger-coach" },
   nb: { catalog: "coach med høy rank", challenger: "Challenger-coach" },
+  pl: { catalog: "z wysoką rangą", challenger: "Challenger" },
+  ru: { catalog: "с высоким рангом", challenger: "Challenger" },
   ar: { catalog: "مدرب برتبة عالية", challenger: "مدرب Challenger" },
   it: { catalog: "coach di alto rango", challenger: "coach Challenger" },
 };
@@ -47,7 +53,7 @@ export function gameCatalogText(locale: string, gameSlug: string, serviceSlug: s
   const ct = catalogText(locale);
   const words = COACH_WORDS[locale];
   if (!words) return ct;
-  const coach = gameSlug !== "valorant" ? words.challenger : (serviceSlug ? undefined : words.valorantHub);
+  const coach = gameSlug !== "valorant" ? words.challenger : ((serviceSlug ? undefined : words.valorantHub) ?? words.valorant);
   return coach ? (s) => ct(s).replaceAll(words.catalog, coach) : ct;
 }
 
