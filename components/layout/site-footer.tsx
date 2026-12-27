@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { CookieSettingsButton } from '@/components/layout/CookieNotice'
 import { games } from '@/lib/games'
 import { getGameServiceOffers } from '@/lib/catalog/game-services'
 import { gamePath, servicePath } from '@/lib/seo/short-paths'
@@ -53,6 +54,7 @@ export function SiteFooter() {
             <Link href="/about" prefetch={false} className={LINK}>{t('about')}</Link>
             <Link href="/become-a-booster" prefetch={false} className={LINK}>{t('becomeBooster')}</Link>
             <Link href="/blog" prefetch={false} className={LINK}>{t('blog')}</Link>
+            <CookieSettingsButton className={`text-start ${LINK}`} />
             <span className="text-zinc-500">{t('support')}</span>
           </div>
           <p className="shrink-0 text-xs text-zinc-500">© 2026 LegendsBoost</p>

@@ -8,6 +8,7 @@ import { Providers } from '@/components/providers'
 import { siteUrl } from '@/lib/site/url'
 import { CookieNotice } from '@/components/layout/CookieNotice'
 import { TawkChat } from '@/components/support/TawkChat'
+import { GoogleTagManager } from '@/components/analytics/GoogleTagManager'
 import { routing, textDirection } from '@/i18n/routing'
 
 export function generateStaticParams() {
@@ -38,6 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     twitter: { card: 'summary_large_image', title: 'LegendsBoost', description },
     formatDetection: { telephone: false, email: false, address: false },
+    // Yandex Webmaster ownership check (public/yandex_3096b5ac6afa29ed.html is the file method).
+    verification: { yandex: '3096b5ac6afa29ed' },
   }
 }
 
@@ -68,6 +71,7 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         {/* Vercel Analytics only exists on Vercel (VERCEL=1); on other hosts its script would 404. */}
         {process.env.NODE_ENV === 'production' && process.env.VERCEL === '1' && <Analytics />}
+        <GoogleTagManager />
       </body>
     </html>
   )

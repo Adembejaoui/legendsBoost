@@ -98,9 +98,11 @@
   },
   "CookieNotice": {
     "region": "Cookie notice",
-    "text": "We only use cookies that the site needs to work (signing in, checkout, your language and currency). Page statistics are anonymous and use no cookies. The live chat (tawk.to) loads on every page and sets its own cookies.",
+    "text": "We use cookies the site needs to work (signing in, checkout, your language and currency). With your consent, we also use Google Analytics and Microsoft Clarity to see how the site is used. The live chat (tawk.to) loads on every page and sets its own cookies.",
     "privacy": "Privacy",
-    "ok": "OK"
+    "accept": "Accept",
+    "reject": "Reject",
+    "settings": "Cookie settings"
   },
   "NotFound": {
     "title": "Page not found",

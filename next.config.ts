@@ -26,7 +26,9 @@ const LONG_TO_SHORT: [string, string][] = [
  *  - Supabase (realtime websocket + API) from NEXT_PUBLIC_SUPABASE_URL;
  *  - Stripe (checkout redirect / frames), Google avatars, Riot Data Dragon
  *    images, Sentry error reports, Vercel analytics;
- *  - tawk.to live chat (see TAWK below).
+ *  - tawk.to live chat (see TAWK below);
+ *  - Google Tag Manager, Google Analytics and Microsoft Clarity (see
+ *    ANALYTICS below), which only track after cookie consent.
  * Inline scripts and styles stay allowed: Next.js injects inline bootstrap
  * scripts and a nonce would force every page to render dynamically. The
  * policy still blocks scripts, frames and connections to any other origin.
@@ -47,15 +49,20 @@ function supabaseOrigins(): string[] {
  * websocket and the widget's frames.
  */
 const TAWK = "https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link";
+/**
+ * Google Tag Manager (components/analytics/GoogleTagManager.tsx) and the tags
+ * it loads: Google Analytics 4 and Microsoft Clarity.
+ */
+const ANALYTICS = "https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com ${TAWK}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com ${TAWK} ${ANALYTICS}`,
   `style-src 'self' 'unsafe-inline' ${TAWK} https://fonts.googleapis.com`,
-  `img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://lh3.googleusercontent.com ${TAWK} https://s3.amazonaws.com`,
+  `img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://lh3.googleusercontent.com ${TAWK} https://s3.amazonaws.com ${ANALYTICS}`,
   "font-src 'self' data: https://*.tawk.to https://fonts.gstatic.com",
   "media-src 'self' https://*.tawk.to",
-  `connect-src 'self' ${[...supabaseOrigins(), "https://*.ingest.sentry.io", "https://*.ingest.de.sentry.io", "https://*.ingest.us.sentry.io", "https://api.stripe.com", "https://ddragon.leagueoflegends.com", "https://vitals.vercel-insights.com", "https://*.tawk.to", "wss://*.tawk.to", ...(isDev ? ["ws://localhost:*", "http://localhost:*"] : [])].join(" ")}`,
-  "frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://*.tawk.to",
+  `connect-src 'self' ${[...supabaseOrigins(), "https://*.ingest.sentry.io", "https://*.ingest.de.sentry.io", "https://*.ingest.us.sentry.io", "https://api.stripe.com", "https://ddragon.leagueoflegends.com", "https://vitals.vercel-insights.com", "https://*.tawk.to", "wss://*.tawk.to", ...ANALYTICS.split(" "), ...(isDev ? ["ws://localhost:*", "http://localhost:*"] : [])].join(" ")}`,
+  "frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://*.tawk.to https://www.googletagmanager.com",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",

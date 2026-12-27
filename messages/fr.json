@@ -98,9 +98,11 @@
   },
   "CookieNotice": {
     "region": "Information sur les cookies",
-    "text": "Nous utilisons uniquement les cookies nécessaires au site (connexion, paiement, votre langue et votre devise). Les statistiques de visite sont anonymes et sans cookies. Le chat en direct (tawk.to) se charge sur chaque page et utilise ses propres cookies.",
+    "text": "Nous utilisons les cookies nécessaires au site (connexion, paiement, votre langue et votre devise). Avec votre accord, nous utilisons aussi Google Analytics et Microsoft Clarity pour comprendre l'utilisation du site. Le chat en direct (tawk.to) se charge sur chaque page et utilise ses propres cookies.",
     "privacy": "Confidentialité",
-    "ok": "OK"
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "settings": "Paramètres des cookies"
   },
   "NotFound": {
     "title": "Page introuvable",

@@ -98,9 +98,11 @@
   },
   "CookieNotice": {
     "region": "Informasjon om informasjonskapsler",
-    "text": "Vi bruker bare informasjonskapsler som nettstedet trenger for å fungere (innlogging, betaling, språk og valuta). Sidestatistikken er anonym og bruker ingen informasjonskapsler. Livechatten (tawk.to) lastes på hver side og bruker egne informasjonskapsler.",
+    "text": "Vi bruker informasjonskapsler som nettstedet trenger for å fungere (innlogging, betaling, språk og valuta). Med ditt samtykke bruker vi også Google Analytics og Microsoft Clarity for å se hvordan nettstedet brukes. Livechatten (tawk.to) lastes på hver side og setter egne informasjonskapsler.",
     "privacy": "Personvern",
-    "ok": "OK"
+    "accept": "Godta",
+    "reject": "Avvis",
+    "settings": "Innstillinger for informasjonskapsler"
   },
   "NotFound": {
     "title": "Fant ikke siden",

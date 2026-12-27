@@ -98,9 +98,11 @@
   },
   "CookieNotice": {
     "region": "Informacja o plikach cookie",
-    "text": "Używamy tylko plików cookie potrzebnych do działania strony (logowanie, płatność, język i waluta). Statystyki stron są anonimowe i nie używają plików cookie. Czat na żywo (tawk.to) ładuje się na każdej stronie i zapisuje własne pliki cookie.",
+    "text": "Używamy plików cookie niezbędnych do działania strony (logowanie, płatność, język i waluta). Za Twoją zgodą używamy też Google Analytics i Microsoft Clarity, aby zobaczyć, jak korzystasz ze strony. Czat na żywo (tawk.to) ładuje się na każdej stronie i ustawia własne pliki cookie.",
     "privacy": "Prywatność",
-    "ok": "OK"
+    "accept": "Akceptuję",
+    "reject": "Odrzucam",
+    "settings": "Ustawienia cookie"
   },
   "NotFound": {
     "title": "Nie znaleziono strony",

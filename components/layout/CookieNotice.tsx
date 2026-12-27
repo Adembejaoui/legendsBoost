@@ -3,36 +3,18 @@
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-
-const KEY = "lb.cookieNotice";
-let listeners: (() => void)[] = [];
-
-function read(): boolean {
-  try {
-    return localStorage.getItem(KEY) === "seen";
-  } catch {
-    return true; // storage blocked: do not nag
-  }
-}
+import { readConsent, resetConsent, setConsent, subscribeConsent } from "@/lib/analytics/consent";
 
 /**
- * Cookie notice (Phase 9). The site only uses necessary cookies (sign-in,
- * checkout) and cookie-free anonymous page statistics, so this is
- * information, not a consent form.
+ * Cookie banner. Necessary cookies (sign-in, checkout, language, currency)
+ * are always on; Google Analytics and Microsoft Clarity (through Google Tag
+ * Manager) only run after "Accept". "Reject" is as easy as "Accept", and the
+ * footer's "Cookie settings" brings the banner back.
  */
 export function CookieNotice() {
   const t = useTranslations("CookieNotice");
-  const seen = useSyncExternalStore(
-    (cb) => {
-      listeners.push(cb);
-      return () => {
-        listeners = listeners.filter((l) => l !== cb);
-      };
-    },
-    read,
-    () => true
-  );
-  if (seen) return null;
+  const choice = useSyncExternalStore(subscribeConsent, readConsent, () => "denied" as const);
+  if (choice) return null;
   // Bottom-start corner and narrow, so it never sits under the live chat
   // (tawk.to's button and window live in the bottom-end corner).
   return (
@@ -43,20 +25,32 @@ export function CookieNotice() {
           {t("privacy")}
         </Link>
       </p>
-      <button
-        type="button"
-        onClick={() => {
-          try {
-            localStorage.setItem(KEY, "seen");
-          } catch {
-            /* ignore */
-          }
-          listeners.forEach((l) => l());
-        }}
-        className="mt-3 rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-black"
-      >
-        {t("ok")}
-      </button>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setConsent("granted")}
+          className="rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-black"
+        >
+          {t("accept")}
+        </button>
+        <button
+          type="button"
+          onClick={() => setConsent("denied")}
+          className="rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10"
+        >
+          {t("reject")}
+        </button>
+      </div>
     </div>
+  );
+}
+
+/** Footer link that brings the banner back so the visitor can change their choice. */
+export function CookieSettingsButton({ className }: { className?: string }) {
+  const t = useTranslations("CookieNotice");
+  return (
+    <button type="button" onClick={resetConsent} className={className}>
+      {t("settings")}
+    </button>
   );
 }

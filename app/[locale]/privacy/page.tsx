@@ -23,6 +23,12 @@ export default function PrivacyPage() {
         in, our team sees your name, email and current order in the chat so they can help you faster, and a copy of the
         conversation is saved to your support history.
       </p>
+      <p>
+        With your consent, we use Google Analytics and Microsoft Clarity (loaded through Google Tag Manager) to see how
+        visitors use the site, for example which pages they open and where they click. They set their own cookies only
+        after you choose Accept in the cookie banner. You can change your choice at any time with Cookie settings at the
+        bottom of every page.
+      </p>
     </PlaceholderPage>
   );
 }

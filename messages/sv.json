@@ -98,9 +98,11 @@
   },
   "CookieNotice": {
     "region": "Information om kakor",
-    "text": "Vi använder bara de kakor som behövs för att webbplatsen ska fungera (inloggning, betalning, språk och valuta). Sidstatistiken är anonym och använder inga kakor. Livechatten (tawk.to) laddas på varje sida och använder egna kakor.",
+    "text": "Vi använder cookies som webbplatsen behöver för att fungera (inloggning, betalning, ditt språk och din valuta). Med ditt samtycke använder vi även Google Analytics och Microsoft Clarity för att se hur webbplatsen används. Livechatten (tawk.to) laddas på varje sida och sätter egna cookies.",
     "privacy": "Integritet",
-    "ok": "OK"
+    "accept": "Godkänn",
+    "reject": "Avvisa",
+    "settings": "Cookie-inställningar"
   },
   "NotFound": {
     "title": "Sidan hittades inte",
