@@ -53,7 +53,7 @@ const TAWK = "https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link";
  * Google Tag Manager (components/analytics/GoogleTagManager.tsx) and the tags
  * it loads: Google Analytics 4 and Microsoft Clarity.
  */
-const ANALYTICS = "https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com";
+const ANALYTICS = "https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://*.clarity.ms https://c.bing.com";
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://js.stripe.com https://va.vercel-scripts.com ${TAWK} ${ANALYTICS}`,
