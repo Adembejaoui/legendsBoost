@@ -234,5 +234,5 @@ export const catalogPl: Record<string, string> = {
   "Grandmaster": "Arcymistrz",
   "Challenger": "Challenger",
   "Every normal game played counts, won or lost.": "Liczy się każda rozegrana gra normalna, wygrana lub przegrana.",
-  "Only games won count. Costs 50% more per game.": "Liczą się tylko wygrane gry. Kosztuje o 50% więcej za grę.",
+  "Only games won count. Costs 20% more per game.": "Liczą się tylko wygrane gry. Kosztuje o 20% więcej za grę.",
 };

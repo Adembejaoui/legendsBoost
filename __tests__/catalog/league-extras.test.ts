@@ -57,7 +57,7 @@ describe("Net Wins and Placements extras", () => {
     ]);
     expect(labels(service, "duo")).toEqual(["Priority Order +25%", "Voice Chat +20%", "Moderate KDA +25%", "Hidden Duo +50%"]);
   });
-  it("Net Wins and Placements go up to 5 games with a slider; Placements needs its rank, has Queue Type and Server, no Current LP", () => {
+  it("Net Wins and Placements go up to 5 games with a slider; Placements rank is optional (Unranked), has Queue Type and Server, no Current LP", () => {
     const field = (service: string, key: string) =>
       getGameServiceOffer("league-of-legends", service)!.fields.find((f) => f.key === key) as { min?: number; max?: number; display?: string };
     expect(field("win-boost", "wins")).toMatchObject({ min: 1, max: 5, display: "slider" });
@@ -65,7 +65,7 @@ describe("Net Wins and Placements extras", () => {
     const keys = getGameServiceOffer("league-of-legends", "placement-boost")!.fields.map((f) => f.key);
     expect(keys).toEqual(expect.arrayContaining(["currentRank", "queueType", "server"]));
     expect(keys).not.toContain("currentLp");
-    expect(getGameServiceOffer("league-of-legends", "placement-boost")!.fields.find((f) => f.key === "currentRank")?.required).toBe(true);
+    expect(getGameServiceOffer("league-of-legends", "placement-boost")!.fields.find((f) => f.key === "currentRank")?.required).toBe(false);
   });
   it("Placements can now be bought in Duo (+50%)", () => {
     expect(lol("placement-boost").modes?.map((m) => m.id)).toEqual(["solo", "duo"]);
@@ -172,19 +172,19 @@ describe("Normal Games, Arena and Mastery pages (client PDF 2026-11-25)", () => 
     expect(MOVED_SERVICE_PATHS["/champion-mastery"]).toBe("/lol-champion-mastery-boost");
   });
 
-  it("Normal Games: games or wins, wins cost 50% more on the per-game amount", async () => {
+  it("Normal Games: games or wins, wins cost 20% more on the per-game amount", async () => {
     const { calculateQuote } = await import("@/lib/pricing/engine");
     const offer = getGameServiceOffer("league-of-legends", "normal-matches")!;
     const checkout = lol("normal-matches");
     const price = {
       id: "p", version: 1, gameSlug: "league-of-legends", serviceSlug: "normal-matches", currency: "USD",
       pricingModel: "PER_UNIT" as const, baseAmount: 0, stepAmounts: null, unitFieldKey: "matches", unitAmount: 300,
-      optionPricing: {}, modePricing: {},
+      optionPricing: {}, modePricing: { solo: { type: "fixed" as const, amount: 0 }, duo: { type: "fixed" as const, amount: 0 } },
     };
     const policy = { id: "pol", platformFeeBps: 2000, boosterShareBps: 8000 };
     const total = (countType?: string) => {
       const v = validateOrderInput(offer, checkout, {
-        gameSlug: "league-of-legends", serviceSlug: "normal-matches", selectedOptions: [],
+        gameSlug: "league-of-legends", serviceSlug: "normal-matches", selectedOptions: [], selectedMode: "solo",
         configuration: { matches: 4, ...(countType ? { countType } : {}) },
       });
       if (!v.ok) throw new Error(v.errors.join("; "));
@@ -194,7 +194,8 @@ describe("Normal Games, Arena and Mastery pages (client PDF 2026-11-25)", () => 
     };
     expect(total()).toBe(1200);
     expect(total("games")).toBe(1200);
-    expect(total("wins")).toBe(1800);
+    // Client price file 2026-12-28: a win costs 20% more than a game (EUR 1.80 vs 1.50).
+    expect(total("wins")).toBe(1440);
     expect(
       validateOrderInput(offer, checkout, {
         gameSlug: "league-of-legends", serviceSlug: "normal-matches", selectedOptions: [],

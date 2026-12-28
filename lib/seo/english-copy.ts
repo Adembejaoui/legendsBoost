@@ -126,7 +126,7 @@ export const SERVICE_COPY_EN: Record<string, PageCopy> = {
     intro: {
       mode: 'add',
       paragraphs: [
-        'A LoL normal games boost lets a Challenger booster play unranked League of Legends games on your account in Blind Pick, Draft Pick or ARAM. It is a simple way to level up, finish event missions or collect rewards without ranked pressure. Pay per game played, or only for games won.',
+        'A LoL normal games boost lets a Challenger booster play unranked League of Legends games on your account in Blind Pick, Draft Pick or ARAM. It is a simple way to level up, finish event missions or collect rewards without ranked pressure. Pay per game played, or only for games won. Choose Duo to play together with our Challenger booster.',
       ],
     },
   },
@@ -215,11 +215,11 @@ export const SERVICE_COPY_EN: Record<string, PageCopy> = {
   'valorant:unrated-matches': {
     h1: 'Valorant Unrated Matches | VALORANT Unrated Boost',
     title: 'Valorant Unrated Matches: Buy Safe Unrated Boost | LegendsBoost',
-    description: 'Buy Valorant unrated matches played by high-rank boosters. 1 to 50 matches, solo or duo, with live order tracking. From {price}.',
+    description: 'Buy Valorant unrated matches played by high-rank boosters. 1 to 10 matches, solo or duo, with live order tracking. From {price}.',
     intro: {
       mode: 'replace',
       paragraphs: [
-        'Valorant unrated matches let a high-rank booster play unrated games on your account, from 1 to 50 matches per order. Choose solo, or play duo alongside the booster, and pause or resume your order anytime.',
+        'Valorant unrated matches let a high-rank booster play unrated games on your account, from 1 to 10 matches per order. Choose solo, or play duo alongside the booster, and pause or resume your order anytime.',
       ],
     },
   },

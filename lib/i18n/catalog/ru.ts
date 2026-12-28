@@ -234,5 +234,5 @@ export const catalogRu: Record<string, string> = {
   "Grandmaster": "Грандмастер",
   "Challenger": "Challenger",
   "Every normal game played counts, won or lost.": "Считается каждая сыгранная обычная игра, победа или поражение.",
-  "Only games won count. Costs 50% more per game.": "Считаются только победы. Цена за игру на 50% выше.",
+  "Only games won count. Costs 20% more per game.": "Считаются только победы. Цена за игру на 20% выше.",
 };

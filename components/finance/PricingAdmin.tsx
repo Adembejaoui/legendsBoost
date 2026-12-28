@@ -132,7 +132,7 @@ export function ServicePriceForm({ service }: { service: PriceFormService }) {
       </div>
       {model === "PER_UNIT" && service.unitSteps[unitField]?.length ? (
         <div>
-          <p className="mb-1 text-xs text-zinc-400">Unit price by current rank / starting level (empty = the unit price above)</p>
+          <p className="mb-1 text-xs text-zinc-400">Unit price by current rank / starting level. A division price (e.g. Diamond IV) wins over its tier price; empty = the unit price above, which is also the Unranked price when the current rank is left empty.</p>
           <div className="grid gap-2 md:grid-cols-4">
             {service.unitSteps[unitField].map((t) => (
               <label key={t.id} className="text-xs text-zinc-400">{t.name}<input className={input} value={steps[t.id] ?? ""} placeholder="default" onChange={(e) => setSteps({ ...steps, [t.id]: e.target.value })} /></label>

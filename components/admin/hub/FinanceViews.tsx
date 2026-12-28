@@ -320,10 +320,23 @@ export async function PricingView() {
       // Optional unit price per current-rank tier or per starting level.
       unitSteps: Object.fromEntries(
         [...o.fields.filter((f) => f.type === "number").map((f) => f.key), "range:currentLevel:targetLevel"].flatMap((key) => {
-          const ids = unitStepKeys(key, o.fields, (id) => (getRankSystem(id)?.tiers ?? []).map((t) => t.id));
+          const ids = unitStepKeys(
+            key,
+            o.fields,
+            (id) => (getRankSystem(id)?.tiers ?? []).map((t) => t.id),
+            (id, tierId) => (getRankSystem(id)?.tiers.find((t) => t.id === tierId)?.divisions ?? []).map((d) => d.id),
+          );
           if (!ids) return [];
+          // "diamond" -> "Diamond (all divisions)", "diamond:iv" -> "Diamond IV" (overrides the tier price).
           const tiers = new Map(
-            o.fields.flatMap((f) => (f.type === "rank-picker" ? (getRankSystem(f.rankSystemId)?.tiers ?? []).map((t) => [t.id, t.name] as const) : []))
+            o.fields.flatMap((f) =>
+              f.type === "rank-picker"
+                ? (getRankSystem(f.rankSystemId)?.tiers ?? []).flatMap((t) => [
+                    [t.id, t.divisions?.length ? `${t.name} (all divisions)` : t.name] as const,
+                    ...(t.divisions ?? []).map((d) => [`${t.id}:${d.id}`, `${t.name} ${d.label}`] as const),
+                  ])
+                : []
+            )
           );
           return [[key, ids.map((id) => ({ id, name: tiers.get(id) ?? `Level ${id} -> ${Number(id) + 1}` }))]];
         })

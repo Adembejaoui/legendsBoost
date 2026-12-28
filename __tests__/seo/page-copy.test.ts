@@ -56,7 +56,8 @@ describe("page copy from the SEO PDFs", () => {
         const copy = serviceCopy(locale, gameSlug, serviceSlug)!;
         expect(copy.description, key).toContain("{price}");
         expect(copy.steps, key).toHaveLength(4);
-        expect(copy.faq, key).toHaveLength(4);
+        // Normal Games has a fifth question since 2026-12-28: playing Duo with the booster.
+        expect(copy.faq, key).toHaveLength(key === "league-of-legends:normal-matches" ? 5 : 4);
         expect(copy.included!.length, key).toBeGreaterThanOrEqual(3);
         expect(copy.intro!.mode, key).toBe("replace");
         const texts = [copy.h1!, copy.lead!, ...copy.intro!.paragraphs, ...copy.included!, ...copy.steps!, ...copy.faq!.flatMap((f) => [f.question, f.answer])];

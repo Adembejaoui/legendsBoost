@@ -134,7 +134,12 @@ export function validateServicePriceAgainstCatalog(input: ServicePriceInput): st
     if (input.unitAmount === undefined || input.unitAmount <= 0) errors.push("PER_UNIT pricing needs a positive unitAmount.");
     // Optional unit price per current-rank tier or per mastery level (lib/pricing/units.ts).
     if (input.stepAmounts !== undefined && input.unitFieldKey) {
-      const allowed = unitStepKeys(input.unitFieldKey, offer.fields, (id) => (getRankSystem(id)?.tiers ?? []).map((t) => t.id));
+      const allowed = unitStepKeys(
+        input.unitFieldKey,
+        offer.fields,
+        (id) => (getRankSystem(id)?.tiers ?? []).map((t) => t.id),
+        (id, tierId) => (getRankSystem(id)?.tiers.find((t) => t.id === tierId)?.divisions ?? []).map((d) => d.id),
+      );
       if (!allowed) errors.push("This service has no per-rank or per-level unit prices.");
       else for (const k of Object.keys(input.stepAmounts)) if (!allowed.includes(k)) errors.push(`Unknown unit step: ${k}`);
     }

@@ -47,11 +47,19 @@ export function unitsFor(unitFieldKey: string, configuration: Record<string, unk
  * order starts.
  *   - "wins" / "placementsRemaining" with a current-rank field: keyed by the
  *     tier of the current rank ("gold" -> price of one win in Gold).
+ *     A division may have its own price, "<tier>:<division>" ("diamond:iv",
+ *     client price files 2026-12-28), which wins over the tier price.
  *   - "range:currentLevel:targetLevel": keyed by the level a step starts at
  *     ("4" -> price of Level 4 -> 5).
- * A key missing from the table falls back to the flat unitAmount.
+ * A key missing from the table falls back to the flat unitAmount, which is
+ * also the price when the (optional) current rank is left empty: Unranked.
  */
-export function unitStepKeys(unitFieldKey: string, fields: ConfigField[], rankTierIds: (systemId: string) => string[]): string[] | null {
+export function unitStepKeys(
+  unitFieldKey: string,
+  fields: ConfigField[],
+  rankTierIds: (systemId: string) => string[],
+  rankDivisionIds: (systemId: string, tierId: string) => string[] = () => [],
+): string[] | null {
   const range = parseRangeKey(unitFieldKey);
   if (range) {
     const from = fields.find((f) => f.key === range.from);
@@ -65,7 +73,8 @@ export function unitStepKeys(unitFieldKey: string, fields: ConfigField[], rankTi
   }
   const current = fields.find((f) => f.key === "currentRank");
   if (current?.type !== "rank-picker") return null;
-  return rankTierIds(current.rankSystemId);
+  const system = current.rankSystemId;
+  return rankTierIds(system).flatMap((t) => [t, ...rankDivisionIds(system, t).map((d) => `${t}:${d}`)]);
 }
 
 /** Amount for the counted units, using per-step prices when present. */
@@ -85,7 +94,10 @@ export function unitsAmount(
     for (let l = from; l < from + units; l++) total += stepAmounts[String(l)] ?? unitAmount;
     return total;
   }
-  const rank = configuration.currentRank;
-  const tierId = rank && typeof rank === "object" && "tierId" in rank ? String((rank as { tierId: unknown }).tierId) : null;
-  return units * (tierId && stepAmounts[tierId] !== undefined ? stepAmounts[tierId] : unitAmount);
+  const rank = configuration.currentRank as { tierId?: unknown; divisionId?: unknown } | null | undefined;
+  const tierId = rank && typeof rank === "object" && rank.tierId != null ? String(rank.tierId) : null;
+  const divisionId = rank && typeof rank === "object" && rank.divisionId != null ? String(rank.divisionId) : null;
+  const perUnit =
+    (tierId && divisionId ? stepAmounts[`${tierId}:${divisionId}`] : undefined) ?? (tierId ? stepAmounts[tierId] : undefined) ?? unitAmount;
+  return units * perUnit;
 }

@@ -192,7 +192,12 @@ export const faqAC: Record<string, FaqItem[]> = {
     {
       question: 'Do I pay per game or per win?',
       answer:
-        'Both are possible. Choose Games to pay for every game played, won or lost, or Wins to pay only for games won (50% more per game).',
+        'Both are possible. Choose Games to pay for every game played, won or lost, or Wins to pay only for games won (20% more per game).',
+    },
+    {
+      // Client price file 2026-12-28: Duo option on Normal Games.
+      question: 'Can I play duo with the booster?',
+      answer: 'Yes. Choose the Duo option and play together with our Challenger booster.',
     },
     {
       question: 'Which game modes are available?',
@@ -366,7 +371,7 @@ export const faqAC: Record<string, FaqItem[]> = {
     },
     {
       question: 'How many matches can I order?',
-      answer: 'From 1 to 50 unrated matches per order. Every match played counts, won or lost.',
+      answer: 'From 1 to 10 unrated matches per order. Every match played counts, won or lost.',
     },
     START,
     RANK_PLAY_DURING,

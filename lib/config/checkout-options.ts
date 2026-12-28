@@ -230,6 +230,8 @@ export const checkoutConfigs: GameCheckoutConfig[] = [
     visibility: 'visible',
     orderCapability: 'live-order',
     complianceStatus: 'approved',
+    // Client price file 2026-12-28: Duo (play together with the booster), same price as Solo.
+    modes: SOLO_DUO_MODES,
     options: [],
     allowOrder: true,
     allowDraft: true,

@@ -155,7 +155,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   'valorant:unrated-matches': {
     heading: 'VALORANT Unrated Matches: progress without the pressure',
     paragraphs: [
-      'A booster plays unrated VALORANT matches for you, from 1 to 50 per order. Every match played counts, won or lost.',
+      'A booster plays unrated VALORANT matches for you, from 1 to 10 per order. Every match played counts, won or lost.',
       'It is a good way to level up your account or finish missions. Choose Solo, or Duo to play the matches together.',
     ],
     included: [DUO, LOGIN, TRACK, PAUSE],

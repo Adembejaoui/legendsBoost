@@ -122,7 +122,7 @@ export const SERVICE_COPY_IT: Record<string, PageCopy> = {
     description:
       "Valorant Unrated Boost da {price}. Partite non competitive su VALORANT giocate da un booster di alto rango. Pagamento sicuro, ordine in tempo reale.",
     lead:
-      "Un Valorant Unrated Boost ti dà partite non competitive di VALORANT giocate da un booster di alto rango, da 1 a 50 per ordine. Ogni partita conta, vinta o persa.",
+      "Un Valorant Unrated Boost ti dà partite non competitive di VALORANT giocate da un booster di alto rango, da 1 a 10 per ordine. Ogni partita conta, vinta o persa.",
   },
   'valorant:coaching': {
     h1: "Valorant Coaching | Coaching VALORANT dal vivo",

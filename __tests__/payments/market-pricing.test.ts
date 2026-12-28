@@ -133,9 +133,9 @@ describe("per-unit services", () => {
   it("champion mastery adds the price of each level (4 -> 6 = 41.20 + 19.69)", () => {
     expect(quote("league-of-legends", "champion-mastery", { champion: champions.find((c) => c.name === "Jinx")!.id, server: "EUW1", currentLevel: 4, targetLevel: 6 }).totalAmount).toBe(4120 + 1969);
   });
-  it("normal games: per game, wins +50%", () => {
+  it("normal games: per game, wins +20% (2026-12-28)", () => {
     expect(quote("league-of-legends", "normal-matches", { matches: 5 }).totalAmount).toBe(5 * 272);
-    expect(quote("league-of-legends", "normal-matches", { matches: 5, countType: "wins" }).totalAmount).toBe(5 * 272 + 680);
+    expect(quote("league-of-legends", "normal-matches", { matches: 5, countType: "wins" }).totalAmount).toBe(5 * 272 + 272);
   });
   it("placements are priced per match", () => {
     expect(quote("league-of-legends", "placement-boost", { placementsRemaining: 5, currentRank: { tierId: "gold", divisionId: "iv" } }).totalAmount).toBe(5 * 269);
@@ -167,6 +167,6 @@ describe("coaching and level boost (2026-12-02)", () => {
     expect(quote("league-of-legends", "coaching", { hours: 3 }).totalAmount).toBe(4500);
     expect(quote("teamfight-tactics", "coaching", { hours: 1, focus: ["economy"] }).totalAmount).toBe(1500);
     expect(quote("league-of-legends", "level-boost", { server: "EUW1", currentAccountLevel: 1, targetAccountLevel: 30 }).totalAmount).toBe(29 * 75);
-    expect(() => quote("league-of-legends", "level-boost", { server: "EUW1", currentAccountLevel: 30, targetAccountLevel: 10 })).toThrow(/above/);
+    expect(() => quote("league-of-legends", "level-boost", { server: "EUW1", currentAccountLevel: 20, targetAccountLevel: 10 })).toThrow(/above/);
   });
 });

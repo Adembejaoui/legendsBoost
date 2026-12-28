@@ -111,8 +111,9 @@ export const gameServices: GameServiceOffer[] = [
     orderCapability: 'live-order',
     complianceStatus: 'approved',
     fields: [
-      // Client PDF 2026-11-24: the rank and division are required, no Current LP.
-      rankField('currentRank', 'Current rank', 'lol-ranked', true, 'Your rank and division before placements.'),
+      // Client PDF 2026-11-24: rank and division, no Current LP. Optional since the
+      // price files of 2026-12-28: left empty = Unranked (its own price).
+      rankField('currentRank', 'Current rank', 'lol-ranked', false, 'Your rank before placements, if known.'),
       queueTypeField(),
       serverField(),
       {
@@ -187,7 +188,7 @@ export const gameServices: GameServiceOffer[] = [
         display: 'toggle',
         options: [
           { label: 'Games', value: 'games', description: 'Every normal game played counts, won or lost.' },
-          { label: 'Wins', value: 'wins', description: 'Only games won count. Costs 50% more per game.' },
+          { label: 'Wins', value: 'wins', description: 'Only games won count. Costs 20% more per game.' },
         ],
       },
       {
@@ -290,7 +291,8 @@ export const gameServices: GameServiceOffer[] = [
         required: true,
         defaultValue: 1,
         min: 1,
-        max: 499,
+        // Client price file 2026-12-28: levels 1 to 30 only.
+        max: 29,
         step: 1,
         group: 'Account Level',
       },
@@ -301,7 +303,7 @@ export const gameServices: GameServiceOffer[] = [
         required: true,
         defaultValue: 30,
         min: 2,
-        max: 500,
+        max: 30,
         step: 1,
         group: 'Account Level',
       },
@@ -459,7 +461,8 @@ export const gameServices: GameServiceOffer[] = [
         required: true,
         defaultValue: 1,
         min: 1,
-        max: 50,
+        // Client price file 2026-12-28: at most 10 games per order.
+        max: 10,
         step: 1,
         unit: 'matches',
       },

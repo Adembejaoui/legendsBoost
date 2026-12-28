@@ -53,7 +53,8 @@ export const rankSystems: RankSystem[] = [
       tier('bronze', 'Bronze', 2, undefined, '/images/ranks/arena/bronze.webp'),
       tier('silver', 'Silver', 3, undefined, '/images/ranks/arena/silver.webp'),
       tier('gold', 'Gold', 4, undefined, '/images/ranks/arena/gold.webp'),
-      tier('gladiator', 'Gladiator', 5, undefined, '/images/ranks/arena/gladiator.webp'),
+      // Shown as Platinum (client price files 2026-12-28); the id stays "gladiator" for stored prices and orders.
+      tier('gladiator', 'Platinum', 5, undefined, '/images/ranks/lol-rank-images/platinum.webp'),
     ],
   },
   {

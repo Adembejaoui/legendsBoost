@@ -28,11 +28,19 @@ import { conversionFactor, convertPriceConfig, getFxRates } from "@/lib/currency
 export type { ServiceAvailability, StorefrontService } from "./storefront-types";
 export { AVAILABILITY_LABEL } from "./storefront-types";
 
-/** Cheapest valid configuration for each enabled mode (no extras). */
+/**
+ * Cheapest valid configuration for each enabled mode (no extras). An optional
+ * rank picker is tried both empty (Unranked) and at the lowest rank, as the
+ * lowest rank can be the cheaper one (placements, client prices 2026-12-28).
+ */
 function cheapestRequests(offer: GameServiceOffer, checkout: GameCheckoutConfig) {
   const configuration: Record<string, unknown> = {};
+  const withLowestRank: Record<string, unknown> = {};
   for (const f of offer.fields) {
-    if (!f.required) continue;
+    if (!f.required) {
+      if (f.type === "rank-picker") withLowestRank[f.key] = rankLadder(f.rankSystemId)[0];
+      continue;
+    }
     if (f.type === "rank-picker") {
       const ladder = rankLadder(f.rankSystemId);
       configuration[f.key] = ladder[f.key === "targetRank" ? 1 : 0];
@@ -43,13 +51,16 @@ function cheapestRequests(offer: GameServiceOffer, checkout: GameCheckoutConfig)
     else if (f.type === "checkbox") configuration[f.key] = false;
   }
   const modes = (checkout.modes ?? []).filter((m) => m.enabled).map((m) => m.id);
-  return (modes.length ? modes : [undefined]).map((selectedMode) => ({
-    gameSlug: offer.gameSlug,
-    serviceSlug: offer.serviceSlug,
-    configuration,
-    selectedMode,
-    selectedOptions: [] as string[],
-  }));
+  const configurations = Object.keys(withLowestRank).length ? [configuration, { ...configuration, ...withLowestRank }] : [configuration];
+  return (modes.length ? modes : [undefined]).flatMap((selectedMode) =>
+    configurations.map((c) => ({
+      gameSlug: offer.gameSlug,
+      serviceSlug: offer.serviceSlug,
+      configuration: c,
+      selectedMode,
+      selectedOptions: [] as string[],
+    }))
+  );
 }
 
 /** Pure: lowest server price over the cheapest configurations, or null. */

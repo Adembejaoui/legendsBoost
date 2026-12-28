@@ -292,6 +292,10 @@ export const SERVICE_COPY_PL: Record<string, PageCopy> = {
       {
         question: "Czy mogę grać na swoim koncie w trakcie?",
         answer: "Tak. Wstrzymaj zamówienie na stronie zamówienia i wznów je później. Nie graj rankingowo, gdy trwa sesja boostera."
+      },
+      {
+        question: "Czy mogę grać w duo z boosterem?",
+        answer: "Tak. Wybierz opcję Duo i graj razem z naszym boosterem Challenger."
       }
     ]
   },
