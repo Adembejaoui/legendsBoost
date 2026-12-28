@@ -171,9 +171,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
       />
       <SiteHeader />
       <main className={`dusk ${duskDisplay.variable} ${duskText.variable} pb-20 pt-24 sm:pt-26`}>
-        <div className="sd-art" data-game={game.slug} aria-hidden>
-          <Image src={game.image} alt="" width={1040} height={1291} sizes="(max-width: 820px) 640px, 1040px" loading="eager" fetchPriority="high" />
-        </div>
+        {/* No game art behind the LoL Rank Boost page (client request 2026-12-28). */}
+        {!(game.slug === 'league-of-legends' && offer.serviceSlug === 'rank-boost') && (
+          <div className="sd-art" data-game={game.slug} aria-hidden>
+            <Image src={game.image} alt="" width={1040} height={1291} sizes="(max-width: 820px) 640px, 1040px" loading="eager" fetchPriority="high" />
+          </div>
+        )}
         <div className="sd-steps">
           <ServiceSteps gameSlug={game.slug} serviceSlug={offer.serviceSlug} />
         </div>
