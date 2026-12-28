@@ -1,0 +1,54 @@
+/* ---- LoL Rank Boost on a big screen (client request 2026-12-28): bigger
+   text than the compact step 1 in dusk.css, still on one screen. Screens
+   below 1400 x 900 keep the compact version, which fits there. ---- */
+@media (min-width: 1400px) and (min-height: 900px) {
+  .dusk[data-service="league-of-legends/rank-boost"] {
+    --lb-w: min(1320px, 100% - 48px);
+  }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-steps,
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-wrap:has(> .sd-side) { width: var(--lb-w); }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-wrap:has(> .sd-side) { grid-template-columns: minmax(0, 1fr) 440px; column-gap: 24px; }
+
+  /* Title, text and service tabs */
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-head nav ol { font-size: 14px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-head h1 { font-size: 36px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-lead { max-width: 80ch; font-size: 16px; line-height: 1.45; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-tabs a { min-height: 32px; padding-inline: 12px; font-size: 14px; }
+
+  /* Rank cards */
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left { gap: 12px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-card { padding: 14px 20px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-card h3,
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-label { font-size: 20px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-hint { font-size: 14.5px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-tiers { gap: 8px; margin-top: 10px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-tiers button { height: 56px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-tiers img { width: 46px; height: 46px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-tiers + div { margin-top: 10px; font-size: 15px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-divs button { min-width: 46px; min-height: 36px; font-size: 15px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-inline { gap: 10px; margin-top: 10px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-flabel { margin-bottom: 4px; font-size: 14px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-left .sd-input { height: 40px; font-size: 15px; }
+
+  /* Order summary */
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side > .sd-panel { gap: 6px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side h2 { font-size: 20px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-route { padding: 6px 10px; font-size: 15px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-route img { width: 32px; height: 32px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-route .sd-cap { font-size: 13px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-mode button { min-height: 34px; font-size: 13.5px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-hand { font-size: 15px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-hand .sd-cap { font-size: 13.5px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-more,
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-line { font-size: 13.5px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-price { font-size: 32px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-price s { font-size: 16px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-total :is(.sd-small, .sd-link, .text-\[14px\]) { font-size: 13.5px; line-height: 1.3; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-buy { min-height: 44px; font-size: 17px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side > .sd-panel > p { font-size: 13px; }
+
+  /* Extras */
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-opt { min-height: 28px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-opt-name { font-size: 14.5px; }
+  .dusk[data-service="league-of-legends/rank-boost"] .sd-side .sd-opt-price { font-size: 14px; }
+}

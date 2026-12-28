@@ -10,6 +10,7 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { ServiceConfiguratorNew } from '@/components/service-configurator/ServiceConfiguratorNew'
 import { duskDisplay, duskText } from '@/lib/fonts'
 import '@/components/service-configurator/dusk.css'
+import '@/components/service-configurator/dusk-large.css'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -170,7 +171,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         ]}
       />
       <SiteHeader />
-      <main className={`dusk ${duskDisplay.variable} ${duskText.variable} pb-20 pt-24 sm:pt-26`}>
+      <main className={`dusk ${duskDisplay.variable} ${duskText.variable} pb-20 pt-24 sm:pt-26`} data-service={`${game.slug}/${offer.serviceSlug}`}>
         {/* No game art behind the LoL Rank Boost page (client request 2026-12-28). */}
         {!(game.slug === 'league-of-legends' && offer.serviceSlug === 'rank-boost') && (
           <div className="sd-art" data-game={game.slug} aria-hidden>
