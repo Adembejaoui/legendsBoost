@@ -123,7 +123,8 @@
     "chooseService": "Velg tjeneste",
     "configure": "Tilpass",
     "payment": "Betaling",
-    "completed": "(ferdig, gå tilbake)"
+    "completed": "(ferdig, gå tilbake)",
+    "checkout": "Kasse"
   },
   "Games": {
     "metaTitle": "LoL-, VALORANT- og TFT-boost: velg spillet ditt | LegendsBoost",
@@ -290,7 +291,23 @@
     "volumeTop": "Høyeste rabatt låst opp: {percent} %",
     "volumeLine": "Mengderabatt ({percent} %)",
     "youSave": "Du sparer {amount}",
-    "priceBefore": "Pris før rabatt"
+    "priceBefore": "Pris før rabatt",
+    "continueCheckout": "Fortsett til kassen",
+    "stepReview": "Se over og bekreft",
+    "stepBilling": "Faktureringsinformasjon",
+    "stepMethod": "Betalingsmåte",
+    "editOrder": "Endre bestilling",
+    "fullName": "Fullt navn",
+    "country": "Land",
+    "nameRequired": "Skriv inn fullt navn.",
+    "countryRequired": "Velg landet ditt.",
+    "payCard": "Debet- / kredittkort",
+    "payCardHint": "Du skriver inn kortet på Stripes sikre side i neste steg.",
+    "payWalletHint": "Velg {method} på Stripes sikre side i neste steg. Det vises der hvis enheten din støtter det.",
+    "summary": "Sammendrag",
+    "subtotal": "Delsum",
+    "extras": "Tillegg",
+    "legal": "Ved å klikke på \"{button}\" godtar du <terms>vilkårene</terms> og <privacy>personvernerklæringen</privacy>."
   },
   "ChampionsModal": {
     "aria": "Champions og roller",

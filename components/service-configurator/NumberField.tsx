@@ -50,15 +50,15 @@ export function NumberField({
   if (display === 'select') {
     const select = (
       <label className="block min-w-0">
-        <span className="mb-1.5 flex items-center gap-1 text-xs font-medium text-zinc-300">
+        <span className="sd-flabel">
           {label}
-          {required ? <span className="text-rose-400">*</span> : null}
+          {required ? <span className="sd-req">*</span> : null}
         </span>
         <select
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
           disabled={disabled}
-          className="h-10 w-full rounded-md border border-white/10 bg-[#0b0c10] px-3 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-violet-400 disabled:opacity-50"
+          className="sd-input"
         >
           {value == null ? <option value="">{t('select')}</option> : null}
           {range(lo, hi).map((n) => (
@@ -69,7 +69,7 @@ export function NumberField({
         </select>
       </label>
     )
-    return bare ? select : <div className="rounded-xl border border-white/10 bg-[#111319] p-4">{select}</div>
+    return bare ? select : <div className="sd-card">{select}</div>
   }
 
   if (display === 'slider' && max !== undefined) {
@@ -77,17 +77,17 @@ export function NumberField({
     const pct = hi > lo ? ((current - lo) / (hi - lo)) * 100 : 100
     const unitLabel = unit ? (current === 1 ? unit.replace(/s$/, '') : unit) : ''
     return (
-      <div className="rounded-xl border border-white/10 bg-[#111319] p-4">
-        <div className="mb-3 flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 bg-[#0b0c10] text-xl font-bold tabular-nums text-white">
+      <div className="sd-card">
+        <div className="mb-5 flex items-center gap-4">
+          <span className="sd-count">
             {current}
           </span>
           <div className="min-w-0">
-            <p className="flex items-center gap-1 text-sm font-semibold text-white">
+            <p className="sd-label flex items-center gap-1">
               {label}
-              {required ? <span className="text-rose-400">*</span> : null}
+              {required ? <span className="sd-req">*</span> : null}
             </p>
-            <p className="text-xs text-zinc-400">{description ?? `${current} ${unitLabel}`}</p>
+            <p className="sd-hint">{description ?? `${current} ${unitLabel}`}</p>
           </div>
         </div>
         <input
@@ -100,10 +100,10 @@ export function NumberField({
           onChange={(e) => onChange(Number(e.target.value))}
           aria-label={label}
           aria-valuetext={`${current} ${unitLabel}`.trim()}
-          style={{ background: `linear-gradient(to right, #8b5cf6 0%, #a78bfa ${pct}%, rgba(255,255,255,0.08) ${pct}%)` }}
+          style={{ background: `linear-gradient(to right, oklch(68% 0.14 293) 0%, oklch(78% 0.11 293) ${pct}%, rgba(255,255,255,0.08) ${pct}%)` }}
           className="h-2 w-full cursor-pointer appearance-none rounded-full outline-none disabled:cursor-not-allowed disabled:opacity-50 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_0_0_4px_rgba(139,92,246,0.35)]"
         />
-        <div className="mt-1.5 flex justify-between px-0.5 text-[11px] tabular-nums text-zinc-500" aria-hidden>
+        <div className="sd-small mt-2 flex justify-between px-0.5 tabular-nums" aria-hidden>
           {range(lo, hi).map((n) => (
             <button
               key={n}
@@ -122,13 +122,13 @@ export function NumberField({
   }
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#111319] p-4">
+    <div className="sd-card">
       <div className="mb-3">
-        <label className="flex items-center gap-1 text-sm font-medium text-white">
+        <label className="sd-label flex items-center gap-1">
           {label}
-          {required ? <span className="text-rose-400">*</span> : null}
+          {required ? <span className="sd-req">*</span> : null}
         </label>
-        {description ? <p className="text-xs text-zinc-400">{description}</p> : null}
+        {description ? <p className="sd-hint">{description}</p> : null}
       </div>
       <div className="relative">
         <input
@@ -145,9 +145,9 @@ export function NumberField({
           max={max}
           step={step}
           disabled={disabled}
-          className="w-full rounded-md border border-white/10 bg-[#0b0c10] px-3 py-2 pe-10 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-violet-400 disabled:opacity-50"
+          className="sd-input"
         />
-        {unit ? <span className="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-zinc-500">{unit}</span> : null}
+        {unit ? <span className="absolute end-3 top-1/2 -translate-y-1/2 sd-small">{unit}</span> : null}
       </div>
     </div>
   )

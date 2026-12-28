@@ -1,3 +1,6 @@
+import { duskDisplay, duskText } from '@/lib/fonts'
+import '@/components/service-configurator/dusk.css'
+import Image from 'next/image'
 import type { Game } from '@/types/game'
 import { getGames } from '@/lib/games'
 import { getAvailableServiceCounts } from '@/lib/catalog/storefront'
@@ -19,8 +22,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { faqLd } from '@/lib/seo/structured-data'
 import { GameSection, OrderJourney, PlayStyles, TrustStrip } from '@/components/game/GameSections'
 
-// Orange, like the game cards' buttons on this page.
-const ACCENT = '#f97316'
+/** Accent of the Dusk look, for the blocks that take their accent as a color value. */
+const ACCENT = '#b9a5fa'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Games')
@@ -47,21 +50,28 @@ export default async function GamesPage() {
     <>
       <JsonLd data={[faqLd(faqs)]} />
       <SiteHeader />
-      <main className="pt-24 sm:pt-28">
-        <CheckoutSteps current={1} />
-        <section className="mx-auto mt-8 max-w-7xl px-5 sm:px-8 lg:px-10">
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t('title')}</h1>
-          <p className="mt-3 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base">
-            {t('text')}
-          </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <main className={`dusk ${duskDisplay.variable} ${duskText.variable} pt-24 sm:pt-26`}>
+        <div className="sd-art" data-game="all" aria-hidden>
+          <Image src="/images/hero-esports.webp" alt="" width={1376} height={768} sizes="(max-width: 820px) 900px, 1376px" loading="eager" fetchPriority="high" />
+        </div>
+        <div className="sd-steps">
+          <CheckoutSteps current={1} />
+        </div>
+        <section className="gs-in gs-top">
+          <div className="gs-hero">
+            <div>
+              <h1>{t('title')}</h1>
+              <p className="sd-lead">{t('text')}</p>
+            </div>
+          </div>
+          <div className="gd-grid gd-games">
             {games.map((game) => (
               <GameChoiceCard key={game.slug} game={{ ...game, description: ct(game.description) }} count={counts[game.slug]} />
             ))}
           </div>
         </section>
 
-        <div className="mt-20">
+        <div>
           <GameSection id="about-games" title={tPage('seoTitle')}>
             <GamesSeoContent />
           </GameSection>
@@ -86,22 +96,20 @@ function GameChoiceCard({ game, count }: { game: Game; count: number | null | un
   return (
     <Link
       href={gamePath(game.slug)}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111319] transition-all hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400"
+      className="gd-card"
       aria-label={t('chooseAria', { name: game.name, count: countLabel })}
     >
-      <div className="relative h-40 overflow-hidden sm:h-44">
-        {/* eslint-disable-next-line @next/next/no-img-element -- same artwork as before, no optimization needed */}
-        <img src={game.image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111319] via-[#111319]/30 to-transparent" />
+      <div className="gd-pic">
+        <Image src={game.image} alt="" width={928} height={1152} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" loading="eager" />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h2 className="text-2xl font-semibold tracking-tight text-white">{game.name}</h2>
-        <p className="mt-2 text-sm leading-5 text-zinc-400">{game.description}</p>
-        <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
-          <span className="text-xs font-medium text-zinc-300">{countLabel}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-orange-400">
+      <div className="gd-body">
+        <h2>{game.name}</h2>
+        <p>{game.description}</p>
+        <div className="gd-buy">
+          <span className="sd-small">{countLabel}</span>
+          <span className="gd-go">
             {t('choose')}
-            <ArrowRight className="size-3.5" aria-hidden />
+            <ArrowRight className="size-4" aria-hidden />
           </span>
         </div>
       </div>

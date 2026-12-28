@@ -5,12 +5,13 @@ import { orderRequestSchema } from '@/lib/pricing/order-input'
 import { createOrderForCustomer, IDEMPOTENCY_KEY_PATTERN, OrderCreationError } from '@/lib/orders/order-creation.service'
 import { toPublicOrder } from '@/lib/orders/public-order'
 import { closeStaleCheckoutHolds, CheckoutError, createCheckoutForOrder } from '@/lib/payments/checkout.service'
+import { billingSchema } from '@/lib/checkout/billing'
 import { EXISTING_ACCOUNT_EVENT, GuestCheckoutError, guestEmailSchema, resolveGuestCustomer } from '@/lib/checkout/guest'
 import prisma from '@/lib/prisma'
 import { clientIp, LIMITS, sharedRateLimit } from '@/lib/security/shared-rate-limit'
 import { logger } from '@/lib/logger'
 
-const bodySchema = z.object({ email: z.string().max(320), order: z.unknown(), attachToExisting: z.boolean().optional() }).strict()
+const bodySchema = z.object({ email: z.string().max(320), order: z.unknown(), attachToExisting: z.boolean().optional(), billing: billingSchema.optional() }).strict()
 
 /**
  * Guest checkout: buy without an account, with just an email
@@ -62,7 +63,7 @@ export async function POST(req: NextRequest) {
         })
       }
     }
-    const pay = await createCheckoutForOrder(customerId, created.id)
+    const pay = await createCheckoutForOrder(customerId, created.id, body.data.billing)
 
     return NextResponse.json({ order: toPublicOrder(created), url: pay.url }, { status: 201, headers: { 'Cache-Control': 'no-store' } })
   } catch (err) {

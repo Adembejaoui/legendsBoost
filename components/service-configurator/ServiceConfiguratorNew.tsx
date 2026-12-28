@@ -3,6 +3,8 @@
 import type { Champion, GameServiceOffer, RankSystem } from '@/types/catalog'
 import { useEffect, useRef, useState } from 'react'
 import { patchCheckout, readCheckout } from '@/lib/checkout/session-state'
+import { CHECKOUT_HASH, closeCheckout } from '@/lib/checkout/checkout-step'
+import { randomRankPair } from '@/lib/catalog/rank-systems'
 import { ServiceConfiguratorLayout } from '@/components/service-configurator/ServiceConfiguratorLayout'
 import { ServicePageHeader } from '@/components/service-configurator/ServicePageHeader'
 import { ServiceNavigationTabs } from '@/components/service-configurator/ServiceNavigationTabs'
@@ -22,15 +24,12 @@ import { MultiSelectField } from '@/components/configurator/SelectField'
 import { CheckboxField } from '@/components/configurator/CheckboxField'
 import { getRankSystem } from '@/lib/catalog/catalog-utils'
 import { getOffersWithTemplate } from '@/lib/catalog/catalog-utils'
-import { Image } from 'lucide-react'
 import { isTargetAboveCurrent } from '@/lib/catalog/catalog-utils'
 import { useTranslations } from 'next-intl'
 import { useCatalogText } from '@/lib/i18n/catalog'
 
 /** Fields shown side by side in the current-rank box. */
 const INLINE_FIELD_KEYS = new Set(['currentLp', 'lpGain', 'server', 'queueType', 'gameMode'])
-/** Static class names (Tailwind) for 2, 3 or 4 columns from the small breakpoint. */
-const INLINE_COLS: Record<number, string> = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' }
 
 interface ServiceConfiguratorNewProps {
   game: any
@@ -72,20 +71,32 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
   // browser back, Stripe's back link, sign-in round trip). Restored after
   // hydration because the server cannot read sessionStorage; only keys that
   // are fields of this service are accepted (the server re-validates anyway).
-  const restored = useRef(false)
+  // Once per service: a second run would read back the not yet restored values.
+  const restored = useRef('')
+  const serviceKey = `${game.slug}:${offer.serviceSlug}`
   useEffect(() => {
+    if (restored.current === serviceKey) return
     const saved = readCheckout(game.slug, offer.serviceSlug).values
-    if (saved && typeof saved === 'object') {
-      const keys = new Set(offer.fields.map((f) => f.key))
-      const clean = Object.fromEntries(Object.entries(saved).filter(([k]) => keys.has(k)))
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from sessionStorage after hydration
-      if (Object.keys(clean).length) setValues((v) => ({ ...v, ...clean }))
+    const keys = new Set(offer.fields.map((f) => f.key))
+    const clean = Object.fromEntries(Object.entries(saved && typeof saved === 'object' ? saved : {}).filter(([k]) => keys.has(k)))
+    // First visit of a rank boost: start from a random current and target rank.
+    // Never over the customer's own choice, and never straight into checkout.
+    const target = offer.fields.find((f) => f.key === 'targetRank')
+    if (target?.type === 'rank-picker' && keys.has('currentRank') && !('currentRank' in clean) && !('targetRank' in clean)) {
+      const pair = randomRankPair(target.rankSystemId)
+      if (pair) {
+        clean.currentRank = pair.current
+        clean.targetRank = pair.target
+        if (window.location.hash === CHECKOUT_HASH) closeCheckout()
+      }
     }
-    restored.current = true
-  }, [game.slug, offer.serviceSlug, offer.fields])
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from sessionStorage after hydration
+    if (Object.keys(clean).length) setValues((v) => ({ ...v, ...clean }))
+    restored.current = serviceKey
+  }, [game.slug, offer.serviceSlug, offer.fields, serviceKey])
   useEffect(() => {
-    if (restored.current) patchCheckout(game.slug, offer.serviceSlug, { values })
-  }, [game.slug, offer.serviceSlug, values])
+    if (restored.current === serviceKey) patchCheckout(game.slug, offer.serviceSlug, { values })
+  }, [game.slug, offer.serviceSlug, serviceKey, values])
 
   const allOffers = getOffersWithTemplate(game.slug).map((e) => ({
     ...e,
@@ -105,7 +116,7 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
   const inlineKeys = new Set(inlineFields.map((f) => f.key))
   const inlineRow =
     inlineFields.length > 0 ? (
-      <div className={`grid grid-cols-2 gap-3 ${INLINE_COLS[Math.min(inlineFields.length, 4)]}`}>
+      <div className="sd-inline">
         {inlineFields.map((field) => (
           <InlineSelectField
             key={field.key}
@@ -224,9 +235,9 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
         renderedGroups.add(field.group)
         const members = offer.fields.filter((x): x is typeof field => x.type === 'number' && x.group === field.group)
         leftContent.push(
-          <div key={`group-${field.group}`} className="rounded-xl border border-white/10 bg-[#111319] p-4">
-            <h3 className="mb-3 text-base font-semibold text-white">{field.group}</h3>
-            <div className="grid grid-cols-2 gap-3">{members.map((m) => numberField(true, m))}</div>
+          <div key={`group-${field.group}`} className="sd-card">
+            <h3>{field.group}</h3>
+            <div className="sd-pair">{members.map((m) => numberField(true, m))}</div>
           </div>,
         )
       } else {
@@ -302,22 +313,22 @@ export function ServiceConfiguratorNew({ game, offer, template, rankSystems, cha
       header={<ServicePageHeader game={game} offer={offer} template={template} heading={pageText?.h1 ?? null} lead={pageText?.lead ?? null} />}
       tabs={<ServiceNavigationTabs gameSlug={game.slug} activeServiceSlug={offer.serviceSlug} offers={allOffers} />}
       left={
-        <div className="space-y-3">
+        <>
           {leftContent}
-          {rankError ? <p className="text-xs text-rose-400">{rankError}</p> : null}
-        </div>
+          {rankError ? <p className="sd-error">{rankError}</p> : null}
+        </>
       }
       footer={
         <>
           <ServiceReviews data={reviews} />
           {guide ? <ServiceGuide service={offer.title ?? template.title} content={guide} step3={pageText?.shared?.guideStep3 ?? null} steps={pageText?.steps ?? null} /> : null}
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="sd-two">
             <ServiceFaq title={offer.title ?? template.title} items={faqs} />
             <ServiceAbout game={game.name} about1={pageText?.shared?.about1 ?? null} whyExtra={pageText?.whyExtra ?? null} />
           </div>
         </>
       }
-      right={
+      order={
         <CheckoutPanel
           game={{ slug: game.slug, name: game.name, accent: game.accent }}
           offer={offer}

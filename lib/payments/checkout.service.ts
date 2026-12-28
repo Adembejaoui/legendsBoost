@@ -12,6 +12,7 @@
  *     so the customer can safely retry.
  * Nothing here marks an order paid: only a verified webhook does.
  */
+import type { Billing } from "@/lib/checkout/billing";
 import prisma from "@/lib/prisma";
 import { releaseCashbackForOrder } from "@/lib/cashback/service";
 import type Stripe from "stripe";
@@ -123,7 +124,7 @@ export async function closeStaleCheckoutHolds(customerId: string | null, now = n
   return closed;
 }
 
-export async function createCheckoutForOrder(customerId: string, orderId: string) {
+export async function createCheckoutForOrder(customerId: string, orderId: string, billing?: Billing) {
   const user = await prisma.user.findUnique({ where: { id: customerId }, select: { role: true } });
   if (!user || (user.role ?? "CUSTOMER") !== "CUSTOMER") throw new CheckoutError("Only the customer can pay for an order.", 403);
 
@@ -203,7 +204,13 @@ export async function createCheckoutForOrder(customerId: string, orderId: string
   }
   const payment = attempt.create!;
   const offer = getGameServiceOffer(order.gameSlug, order.serviceSlug);
-  const metadata = { orderId, paymentId: payment.id, customerId };
+  const metadata = {
+    orderId,
+    paymentId: payment.id,
+    customerId,
+    // Typed at checkout step 2; shown with the payment in Stripe.
+    ...(billing ? { billingName: billing.name, billingCountry: billing.country } : {}),
+  };
 
   let session: Stripe.Checkout.Session;
   try {

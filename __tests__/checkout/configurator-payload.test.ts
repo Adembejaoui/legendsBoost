@@ -43,6 +43,8 @@ import { evaluateOrderEligibility } from "@/lib/orders/order-eligibility";
 let container: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+  window.scrollTo = vi.fn() as never; // not in jsdom
+  window.history.replaceState(null, "", window.location.pathname);
   sessionStorage.clear();
   container = document.createElement("div");
   document.body.appendChild(container);
@@ -73,9 +75,27 @@ const click = async (el: Element | null | undefined, what: string) => {
   });
 };
 const buttonByText = (scope: ParentNode, text: string) => [...scope.querySelectorAll("button")].find((b) => b.textContent?.trim() === text);
-/** The pay button ("Buy now"; no risk checkbox since the client PDFs 2026-11-19). */
-const cta = () => buttonByText(container, "Buy now") as HTMLButtonElement | undefined;
-const rankCard = (heading: string) => [...container.querySelectorAll("h3")].find((x) => x.textContent === heading)?.closest(".rounded-xl");
+/** The pay button of checkout step 2 ("Pay now · $10.00"; no risk checkbox since the client PDFs 2026-11-19). */
+const cta = () => [...container.querySelectorAll("button")].find((b) => b.textContent?.trim().startsWith("Pay now")) as HTMLButtonElement | undefined;
+/** Step 1's button (two-step checkout, client request 2026-12-28). */
+const next = () => buttonByText(container, "Continue to checkout") as HTMLButtonElement | undefined;
+const setField = async (id: string, value: string) => {
+  const el = container.querySelector(`#${id}`) as HTMLInputElement | HTMLSelectElement;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value")!.set!.call(el, value);
+    el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+  });
+};
+const BILLING = { name: "Test Customer", country: "AE" };
+const fillBilling = async () => {
+  await setField("billing-name", BILLING.name);
+  await setField("billing-country", BILLING.country);
+};
+const toCheckout = async () => {
+  await click(next(), "Continue to checkout");
+  await fillBilling();
+};
+const rankCard = (heading: string) => [...container.querySelectorAll("h3")].find((x) => x.textContent === heading)?.closest(".sd-card");
 
 type Call = { url: string; method: string; body: any; headers: Record<string, string> };
 type Responder = (call: Call, n: number) => Response | undefined | Promise<Response | undefined>;
@@ -137,13 +157,16 @@ const orderCalls = (calls: Call[]) => calls.filter((c) => c.url === "/api/orders
 const checkoutCalls = (calls: Call[]) => calls.filter((c) => c.url.endsWith("/checkout"));
 
 describe.each(gameServices.map((o) => [`${o.gameSlug}:${o.serviceSlug}`, o] as const))("%s", (_key, offer) => {
-  it("configure -> live quote -> Continue to Payment -> order -> Stripe Checkout redirect (no review page)", async () => {
+  it("configure -> live quote -> checkout step (billing) -> order -> Stripe Checkout redirect", async () => {
     const checkout = getCheckoutConfig(offer.gameSlug, offer.serviceSlug)!;
     const calls = stubBackend();
     await renderService(offer);
     // Disabled until every required field without a default is filled.
-    const needsInput = offer.fields.some((f: any) => f.required && f.defaultValue === undefined);
-    expect(cta()?.disabled).toBe(needsInput);
+    // Rank boosts start from a random current and target rank (client request 2026-12-28).
+    const randomRanks = offer.fields.some((f: any) => f.key === "targetRank");
+    const needsInput = offer.fields.some((f: any) => f.required && f.defaultValue === undefined && !(randomRanks && f.type === "rank-picker"));
+    expect(cta()).toBeUndefined(); // payment is only on step 2
+    expect(next()?.disabled).toBe(needsInput);
     await fillRequired(offer);
 
     // Live total from the server quote API (no breakdown since the client PDFs 2026-11-19).
@@ -160,6 +183,8 @@ describe.each(gameServices.map((o) => [`${o.gameSlug}:${o.serviceSlug}`, o] as c
 
     // One click: order (idempotent) -> Stripe session -> redirect. Nothing in between.
     const quotesBefore = quoteCalls(calls).length;
+    await toCheckout();
+    expect(orderCalls(calls)).toHaveLength(0); // opening step 2 creates nothing
     await click(cta(), "Continue to Payment");
     await waitFor(() => h.redirect.mock.calls.length === 1, "Stripe redirect");
     expect(quoteCalls(calls).length).toBe(quotesBefore); // the fresh live quote was reused
@@ -171,7 +196,7 @@ describe.each(gameServices.map((o) => [`${o.gameSlug}:${o.serviceSlug}`, o] as c
     expect(riskAccepted).toBeUndefined(); // no risk checkbox at checkout any more
     expect(orderRequest).toEqual(quoteBody); // exactly the quoted configuration
     expect(orderRequestSchema.safeParse(order.body).success).toBe(true);
-    expect(checkoutCalls(calls).map((c) => [c.url, c.method])).toEqual([["/api/orders/order_1/checkout", "POST"]]);
+    expect(checkoutCalls(calls).map((c) => [c.url, c.method, c.body])).toEqual([["/api/orders/order_1/checkout", "POST", { billing: BILLING }]]);
     expect(h.redirect).toHaveBeenCalledWith("https://checkout.stripe.test/c/pay/cs_test_1");
     expect(h.push).not.toHaveBeenCalled(); // no /checkout/review or /checkout/payment page
     expect(container.textContent).toContain("Redirecting to Stripe");
@@ -184,7 +209,56 @@ describe("checkout safety and recovery (LoL rank boost)", () => {
     await renderService(offer);
     await fillRequired(offer);
     await waitFor(() => container.textContent!.includes("$10.00"), "live quote");
+    await toCheckout();
   };
+
+  it("without a name and country nothing is ordered", async () => {
+    const calls = stubBackend();
+    await ready();
+    await setField("billing-name", " ");
+    await click(cta(), "Pay now");
+    expect(container.querySelector('[role="alert"]')!.textContent).toContain("full name");
+    await setField("billing-name", "Test Customer");
+    await setField("billing-country", "");
+    await click(cta(), "Pay now");
+    expect(container.querySelector('[role="alert"]')!.textContent).toContain("country");
+    expect(orderCalls(calls)).toHaveLength(0);
+    expect(h.redirect).not.toHaveBeenCalled();
+  });
+
+  it("Edit order goes back to step 1 and keeps the configuration and billing details", async () => {
+    stubBackend();
+    await ready();
+    expect(window.location.hash).toBe("#checkout");
+    await click(buttonByText(container, "Edit order"), "Edit order");
+    expect(window.location.hash).toBe("");
+    expect(cta()).toBeUndefined();
+    await click(next(), "Continue to checkout");
+    expect((container.querySelector("#billing-name") as HTMLInputElement).value).toBe(BILLING.name);
+    expect((container.querySelector("#billing-country") as HTMLSelectElement).value).toBe(BILLING.country);
+    expect(cta()!.textContent).toContain("$10.00");
+  });
+
+  it("the random ranks of a first visit stay the same after a reload", async () => {
+    stubBackend();
+    await renderService(offer);
+    const route = () => container.querySelector(".sd-route")!.textContent;
+    const first = route();
+    expect(container.querySelectorAll('.sd-divs [aria-pressed="true"]')).toHaveLength(2);
+    act(() => root.unmount());
+    root = createRoot(container);
+    await renderService(offer);
+    expect(route()).toBe(first);
+  });
+
+  it("opening the #checkout address without a configuration shows step 1, not a checkout for the random ranks", async () => {
+    stubBackend();
+    window.history.replaceState(null, "", "#checkout");
+    await renderService(offer);
+    expect(cta()).toBeUndefined();
+    expect(window.location.hash).toBe("");
+    expect(next()?.disabled).toBe(false);
+  });
 
   it("a double click creates one order and one Stripe session", async () => {
     let release!: () => void;

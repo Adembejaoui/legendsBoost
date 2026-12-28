@@ -123,7 +123,8 @@
     "chooseService": "Välj tjänst",
     "configure": "Anpassa",
     "payment": "Betalning",
-    "completed": "(klart, gå tillbaka)"
+    "completed": "(klart, gå tillbaka)",
+    "checkout": "Kassa"
   },
   "Games": {
     "metaTitle": "LoL-, VALORANT- och TFT-boost: välj ditt spel | LegendsBoost",
@@ -290,7 +291,23 @@
     "volumeTop": "Högsta rabatten upplåst: {percent} %",
     "volumeLine": "Mängdrabatt ({percent} %)",
     "youSave": "Du sparar {amount}",
-    "priceBefore": "Pris före rabatt"
+    "priceBefore": "Pris före rabatt",
+    "continueCheckout": "Fortsätt till kassan",
+    "stepReview": "Granska och bekräfta",
+    "stepBilling": "Faktureringsuppgifter",
+    "stepMethod": "Betalningsmetod",
+    "editOrder": "Ändra beställning",
+    "fullName": "Fullständigt namn",
+    "country": "Land",
+    "nameRequired": "Ange ditt fullständiga namn.",
+    "countryRequired": "Välj ditt land.",
+    "payCard": "Bank- / kreditkort",
+    "payCardHint": "Du anger ditt kort på Stripes säkra sida i nästa steg.",
+    "payWalletHint": "Välj {method} på Stripes säkra sida i nästa steg. Det visas där om din enhet stöder det.",
+    "summary": "Sammanfattning",
+    "subtotal": "Delsumma",
+    "extras": "Tillval",
+    "legal": "Genom att klicka på \"{button}\" godkänner du <terms>villkoren</terms> och <privacy>integritetspolicyn</privacy>."
   },
   "ChampionsModal": {
     "aria": "Champions och roller",

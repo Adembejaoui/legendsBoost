@@ -24,6 +24,8 @@ export interface StoredCheckout {
   preferredBoosterId?: string
   /** Discount code entered (null = none). */
   couponCode?: string | null
+  /** Billing details typed at checkout step 2. */
+  billing?: { name: string; country: string }
 }
 
 const PREFIX = 'lb:checkout:'

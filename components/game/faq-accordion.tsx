@@ -34,10 +34,10 @@ export function FaqAccordion({
   if (items.length === 0) return null
 
   return (
-    <section className="border-t border-white/[0.06] py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:px-10">
+    <section className="gs border-t border-white/[0.06] py-24 sm:py-32">
+      <div className="gs-in gs-faq mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:px-10">
         <div>
-          <div className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-cyan-300">
+          <div className="gs-eyebrow mb-4 text-xs font-medium uppercase tracking-[0.2em] text-cyan-300">
             {eyebrow}
           </div>
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
@@ -65,7 +65,7 @@ export function FaqAccordion({
                 />
               </button>
               {/* Always in the page (hidden when closed) so search engines read the answers. */}
-              <p hidden={active !== index} className="max-w-2xl pb-5 pe-10 text-sm leading-6 text-zinc-500">
+              <p hidden={active !== index} className="gs-text max-w-2xl pb-5 pe-10 text-sm leading-6 text-zinc-500">
                 {faq.answer}
               </p>
             </div>

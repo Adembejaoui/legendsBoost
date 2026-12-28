@@ -18,7 +18,6 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import type { CheckoutMode, CheckoutOption, ChampionsRolesConfig } from '@/lib/config/checkout-options'
 import { champions } from '@/lib/catalog/champions'
 import { useLocale, useTranslations } from 'next-intl'
@@ -79,10 +78,8 @@ export function CheckoutOptionRow({ option, mode, checked, onToggle, priceLabel,
   }
 
   return (
-    <div className="flex items-center gap-2.5 py-1.5">
-      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-white/[0.05] text-zinc-400">
-        <Icon className="size-3.5" aria-hidden />
-      </span>
+    <div className="sd-opt">
+      <Icon className="sd-small size-4 shrink-0" aria-hidden />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1">
           {configurable ? (
@@ -90,13 +87,13 @@ export function CheckoutOptionRow({ option, mode, checked, onToggle, priceLabel,
               type="button"
               onClick={onConfigure}
               disabled={disabled}
-              className="inline-flex min-w-0 items-center gap-0.5 truncate text-start text-sm font-medium text-white hover:text-zinc-200"
+              className="sd-opt-name inline-flex min-w-0 items-center gap-0.5 hover:text-violet-200"
             >
               {option.label}
               <ChevronRight className="size-3.5 shrink-0 text-zinc-500" aria-hidden />
             </button>
           ) : (
-            <span className="truncate text-sm font-medium text-white">{option.label}</span>
+            <span className="sd-opt-name min-w-0">{option.label}</span>
           )}
           {hover ? (
             <span className="relative inline-flex">
@@ -109,7 +106,7 @@ export function CheckoutOptionRow({ option, mode, checked, onToggle, priceLabel,
                 onFocus={() => setTip(true)}
                 onBlur={() => setTip(false)}
                 onClick={() => setTip((v) => !v)}
-                className="rounded-full p-0.5 text-zinc-500 hover:text-zinc-200"
+                className="sd-small rounded-full p-1 hover:text-white"
               >
                 <Info className="size-3.5" />
               </button>
@@ -117,7 +114,7 @@ export function CheckoutOptionRow({ option, mode, checked, onToggle, priceLabel,
                 <span
                   id={tipId}
                   role="tooltip"
-                  className="absolute bottom-full left-1/2 z-30 mb-1.5 w-56 -translate-x-1/2 rounded-md border border-white/10 bg-[#1a1d26] px-2.5 py-1.5 text-[11px] leading-snug text-zinc-200 shadow-xl"
+                  className="absolute bottom-full left-1/2 z-30 mb-1.5 w-56 -translate-x-1/2 rounded-md border border-white/10 bg-[#1a1d26] px-2.5 py-1.5 text-[13px] leading-snug text-zinc-200 shadow-xl"
                 >
                   {hover}
                 </span>
@@ -125,15 +122,10 @@ export function CheckoutOptionRow({ option, mode, checked, onToggle, priceLabel,
             </span>
           ) : null}
         </div>
-        {detail ? <p className="truncate text-[11px] text-zinc-500">{detail}</p> : null}
+        {detail ? <p className="sd-cap truncate">{detail}</p> : null}
       </div>
       {priceLabel ? (
-        <span
-          className={cn(
-            'shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium tabular-nums',
-            free ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300' : 'border-white/10 bg-white/[0.04] text-zinc-300',
-          )}
-        >
+        <span className="sd-opt-price" data-free={free || undefined}>
           {free ? t('free') : priceLabel}
         </span>
       ) : null}
@@ -146,13 +138,9 @@ export function CheckoutOptionRow({ option, mode, checked, onToggle, priceLabel,
         onClick={() => {
           if (!disabled) onToggle(!checked)
         }}
-        className={cn(
-          'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
-          checked ? 'bg-orange-500' : 'bg-white/15',
-          disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer',
-        )}
+        className="sd-switch"
       >
-        <span className={cn('inline-block size-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-[18px]' : 'translate-x-0.5')} />
+        <span />
       </button>
     </div>
   )

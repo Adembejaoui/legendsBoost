@@ -4,10 +4,13 @@ import { getChampions } from '@/lib/catalog/champions'
 import { getPurchaseStatus } from '@/lib/orders/order-eligibility'
 import { getStorefrontService } from '@/lib/catalog/storefront'
 import { getPriceTags } from '@/lib/pricing/price-tags'
-import { CheckoutSteps } from '@/components/checkout/CheckoutSteps'
+import { ServiceSteps } from '@/components/checkout/ServiceSteps'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { ServiceConfiguratorNew } from '@/components/service-configurator/ServiceConfiguratorNew'
+import { duskDisplay, duskText } from '@/lib/fonts'
+import '@/components/service-configurator/dusk.css'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -167,8 +170,13 @@ export default async function ServicePage({ params }: ServicePageProps) {
         ]}
       />
       <SiteHeader />
-      <main className="pb-10 pt-24 sm:pt-28">
-        <CheckoutSteps current={3} gameSlug={game.slug} serviceSlug={offer.serviceSlug} />
+      <main className={`dusk ${duskDisplay.variable} ${duskText.variable} pb-20 pt-24 sm:pt-26`}>
+        <div className="sd-art" data-game={game.slug} aria-hidden>
+          <Image src={game.image} alt="" width={1040} height={1291} sizes="(max-width: 820px) 640px, 1040px" loading="eager" fetchPriority="high" />
+        </div>
+        <div className="sd-steps">
+          <ServiceSteps gameSlug={game.slug} serviceSlug={offer.serviceSlug} />
+        </div>
         <ServiceConfiguratorNew
           game={gameSerializable}
           offer={offerSerializable as any}

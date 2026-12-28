@@ -163,6 +163,24 @@ export function isTargetAboveCurrent(
   return currentScore !== null && targetScore !== null && targetScore > currentScore
 }
 
+/** How many divisions above the current rank a random target can be. */
+const RANDOM_TARGET_MAX_STEPS = 8
+
+/**
+ * A random current rank and a higher target, both with a division, to start
+ * the rank forms from an example instead of an empty one (client request
+ * 2026-12-28). Null when the system has no two ranks with divisions.
+ */
+export function randomRankPair(rankSystemId: string, random: () => number = Math.random): { current: RankSelection; target: RankSelection } | null {
+  const ladder: RankSelection[] = [...(getRankSystem(rankSystemId)?.tiers ?? [])]
+    .sort((a, b) => a.order - b.order)
+    .flatMap((t) => (t.divisions ?? []).map((d) => ({ tierId: t.id, divisionId: d.id })))
+  if (ladder.length < 2) return null
+  const from = Math.floor(random() * (ladder.length - 1))
+  const steps = 1 + Math.floor(random() * Math.min(RANDOM_TARGET_MAX_STEPS, ladder.length - 1 - from))
+  return { current: ladder[from], target: ladder[from + steps] }
+}
+
 export function formatRankLabel(
   rankSystemId: string,
   selection: RankSelection | null,

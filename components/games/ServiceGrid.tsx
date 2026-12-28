@@ -25,14 +25,13 @@ export function ServiceGrid({ game, entries, storefront }: ServiceGridProps) {
 
   const bySlug = new Map((storefront ?? []).map((s) => [s.serviceSlug, s]))
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="gd-grid">
       {entries.map(({ offer, template }) => (
         <ServiceCard
           key={offer.serviceSlug}
           offer={offer}
           template={template}
           game={game}
-          accent={game.accent}
           storefront={bySlug.get(offer.serviceSlug)}
         />
       ))}

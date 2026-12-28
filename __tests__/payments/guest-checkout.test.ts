@@ -222,6 +222,26 @@ describe("guest checkout", () => {
     expect((await prisma.user.findUniqueOrThrow({ where: { email } })).passwordHash).toBeTruthy();
   });
 
+  it("attaches the billing name and country to the Stripe payment, and the payment still verifies", async () => {
+    const res = await guestRequest(`${uid("billing")}@t.test`, undefined, { billing: { name: "  Test Customer ", country: "AE" } });
+    expect(res.status).toBe(201);
+    const { params } = h.stripe.state.sessionCreateCalls[0];
+    expect(params.metadata).toMatchObject({ billingName: "Test Customer", billingCountry: "AE" });
+    expect(params.payment_intent_data.metadata).toEqual(params.metadata);
+    const orderId = (await res.json()).order.id;
+    await payGuestOrder(orderId);
+    expect((await prisma.order.findUniqueOrThrow({ where: { id: orderId } })).paymentVerifiedAt).toBeTruthy();
+  });
+
+  it("rejects invalid billing details before creating anything", async () => {
+    const email = `${uid("badbilling")}@t.test`;
+    for (const billing of [{ name: "", country: "AE" }, { name: "Test Customer", country: "ZZ" }, { name: "x".repeat(121), country: "AE" }]) {
+      expect((await guestRequest(email, undefined, { billing })).status).toBe(400);
+    }
+    expect(await prisma.user.findUnique({ where: { email } })).toBeNull();
+    expect(h.stripe.state.sessionCreateCalls).toHaveLength(0);
+  });
+
   it("rejects bad input and signed-in callers", async () => {
     expect((await guestRequest("not-an-email")).status).toBe(400);
     h.getSessionUser.mockResolvedValue({ id: "someone", email: "x@t.test", role: "CUSTOMER" });

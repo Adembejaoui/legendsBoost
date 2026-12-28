@@ -24,7 +24,7 @@ export async function GamesSeoContent() {
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-      <div className="space-y-4 text-base leading-7 text-zinc-400">
+      <div className="sd-prose content-start">
         {locale === 'en' ? <p>{GAMES_PAGE_INTRO_EN}</p> : null}
         <p>{t('intro1')}</p>
         <p>{t('intro2')}</p>
@@ -32,19 +32,18 @@ export async function GamesSeoContent() {
       <div className="space-y-10">
         {games.map((game) => (
           <article key={game.slug} aria-labelledby={`seo-${game.slug}`}>
-            <h3 id={`seo-${game.slug}`} className="flex items-center gap-3 text-xl font-semibold text-white">
-              <span aria-hidden className="size-2.5 rounded-full" style={{ background: game.accent }} />
+            <h3 id={`seo-${game.slug}`} className="sd-label">
               <Link href={gamePath(game.slug)} className="hover:underline">
                 {t('gameHeading', { game: game.name })}
               </Link>
             </h3>
-            <p className="mt-3 text-sm leading-6 text-zinc-400">{t(GAME_TEXT_KEY[game.slug])}</p>
+            <p className="gs-text mt-3">{t(GAME_TEXT_KEY[game.slug])}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {getOffersWithTemplate(game.slug).map(({ offer, template }) => (
                 <li key={offer.serviceSlug}>
                   <Link
                     href={servicePath(game.slug, offer.serviceSlug)}
-                    className="inline-flex rounded-full border border-white/15 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+                    className="gs-pill inline-flex rounded-full hover:text-violet-200"
                   >
                     {ct(template.title)}
                   </Link>

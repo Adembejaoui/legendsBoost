@@ -10,6 +10,9 @@ import { FaqAccordion } from '@/components/game/faq-accordion'
 import { RelatedGames } from '@/components/game/related-games'
 import { gameFaqs } from '@/lib/game-faqs'
 import { gameSeo } from '@/lib/content/seoContent'
+import { duskDisplay, duskText } from '@/lib/fonts'
+import '@/components/service-configurator/dusk.css'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -28,6 +31,9 @@ import { getRankSystemsByGame } from '@/lib/catalog/rank-systems'
 
 import { DUO_SERVICES } from '@/lib/catalog/duo'
 import { applyIntro, copyPrice, gameCopy, sharedCopy, withPrice } from '@/lib/seo/english-copy'
+
+/** Accent of the Dusk look, for the blocks that take their accent as a color value. */
+const ACCENT = '#b9a5fa'
 
 interface GamePageProps {
   params: Promise<{ gameSlug: string }>
@@ -144,20 +150,25 @@ export default async function GamePage({ params }: GamePageProps) {
         ]}
       />
       <SiteHeader />
-      <main className="pt-24 sm:pt-28">
-        <CheckoutSteps current={2} gameSlug={game.slug} />
-        <section id="services" className="mx-auto mt-8 max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:px-10">
-          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <main className={`dusk ${duskDisplay.variable} ${duskText.variable} pt-24 sm:pt-26`}>
+        <div className="sd-art" data-game={game.slug} aria-hidden>
+          <Image src={game.image} alt="" width={1040} height={1291} sizes="(max-width: 820px) 640px, 1040px" loading="eager" fetchPriority="high" />
+        </div>
+        <div className="sd-steps">
+          <CheckoutSteps current={2} gameSlug={game.slug} />
+        </div>
+        <section id="services" className="gs-in gs-top">
+          <div className="gs-hero">
             <div>
-              <div className="mb-2 text-xs font-medium uppercase tracking-[0.2em]" style={{ color: game.accent }}>
+              <div className="gs-eyebrow">
                 {game.name}
               </div>
-              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{copy?.h1 ?? t('h1', { game: game.name })}</h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
+              <h1>{copy?.h1 ?? t('h1', { game: game.name })}</h1>
+              <p className="sd-lead">
                 {copy?.lead ?? `${ct(game.shortDescription)} ${tPage('servicesText')}`}
               </p>
             </div>
-            <span className="text-sm text-zinc-500">
+            <span className="sd-small">
               {t('availableCount', { available, total: entries.length })}
             </span>
           </div>
@@ -166,13 +177,13 @@ export default async function GamePage({ params }: GamePageProps) {
 
         {ladder.length > 1 && (
           <GameSection id="ladder" title={tPage('ladderTitle')} intro={tPage('ladderText', { game: game.name })}>
-            <RankLadder tiers={ladder} accent={game.accent} rankBoostHref={hasRankBoost ? servicePath(game.slug, 'rank-boost') : null} />
+            <RankLadder tiers={ladder} accent={ACCENT} rankBoostHref={hasRankBoost ? servicePath(game.slug, 'rank-boost') : null} />
           </GameSection>
         )}
 
         <GameSection id="play-styles" title={tPage('waysTitle')} intro={tPage('waysText')}>
           <PlayStyles
-            accent={game.accent}
+            accent={ACCENT}
             hasVpn={game.slug === 'league-of-legends'}
             duoServices={duoServices}
             coachingHref={titleOf('coaching') ? servicePath(game.slug, 'coaching') : null}
@@ -181,13 +192,13 @@ export default async function GamePage({ params }: GamePageProps) {
         </GameSection>
 
         <GameSection id="journey" title={tPage('journeyTitle')} intro={tPage('journeyText')}>
-          <OrderJourney accent={game.accent} />
+          <OrderJourney accent={ACCENT} />
         </GameSection>
 
         {ladder.length > 4 && hasRankBoost && (
           <GameSection id="order-page" title={tPage('previewTitle')} intro={tPage('previewText')}>
             <OrderPreview
-              accent={game.accent}
+              accent={ACCENT}
               gameName={game.name}
               serviceTitle={serviceTitle('rank-boost')!}
               from={ladder[3]}
@@ -196,15 +207,15 @@ export default async function GamePage({ params }: GamePageProps) {
           </GameSection>
         )}
 
-        <TrustStrip accent={game.accent} />
+        <TrustStrip accent={ACCENT} />
 
         {guide ? (
-          <section aria-labelledby="game-guide" className="border-t border-white/[0.06]">
-            <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:px-10">
-              <h2 id="game-guide" className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <section aria-labelledby="game-guide" className="gs">
+            <div className="gs-in gs-faq">
+              <h2 id="game-guide">
                 {guide.heading}
               </h2>
-              <div className="max-w-[70ch] space-y-4 text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">
+              <div className="sd-prose">
                 {guide.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

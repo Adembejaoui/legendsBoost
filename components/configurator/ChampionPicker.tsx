@@ -49,7 +49,7 @@ export function ChampionPicker({ label, description, champions, value, onChange,
   }, [sorted, query])
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#111319] p-4">
+    <div className="sd-card">
       <div className="mb-3 flex items-center gap-3">
         {selected ? (
           <Portrait champion={selected} className="size-11 ring-2 ring-violet-400/60" />
@@ -57,11 +57,11 @@ export function ChampionPicker({ label, description, champions, value, onChange,
           <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-dashed border-white/15 text-zinc-500">?</span>
         )}
         <div className="min-w-0 flex-1">
-          <h3 className="flex items-center gap-1 text-base font-semibold text-white">
+          <h3 className="flex items-center gap-1">
             {label}
             {required ? <span className="text-rose-400">*</span> : null}
           </h3>
-          <p className="truncate text-xs text-zinc-400">{selected ? `${selected.name}${selected.title ? `, ${selected.title}` : ''}` : description}</p>
+          <p className="sd-hint truncate">{selected ? `${selected.name}${selected.title ? `, ${selected.title}` : ''}` : description}</p>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ export function ChampionPicker({ label, description, champions, value, onChange,
           placeholder={t('searchChampion')}
           aria-label={t('searchChampionAria')}
           disabled={disabled}
-          className="h-9 w-full rounded-md border border-white/10 bg-[#0b0c10] ps-8 pe-8 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-violet-400/60"
+          className="sd-input sd-search"
         />
         {query ? (
           <button type="button" aria-label={t('clearSearch')} onClick={() => setQuery('')} className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-zinc-500 hover:text-white">
@@ -86,7 +86,7 @@ export function ChampionPicker({ label, description, champions, value, onChange,
       <div
         role="listbox"
         aria-label={label}
-        className="grid max-h-64 grid-cols-4 gap-1.5 overflow-y-auto rounded-lg border border-white/[0.06] bg-black/20 p-1.5 sm:grid-cols-6 lg:grid-cols-7"
+        className="grid max-h-64 grid-cols-4 gap-1.5 overflow-y-auto rounded-[10px] bg-white/5 p-1.5 sm:grid-cols-6 lg:grid-cols-7"
       >
         {shown.length === 0 ? (
           <p className="col-span-full py-6 text-center text-sm text-zinc-500">{t('noChampion', { query })}</p>
@@ -112,7 +112,7 @@ export function ChampionPicker({ label, description, champions, value, onChange,
                 <Portrait champion={champion} className="size-10" />
                 <span className="w-full truncate text-center">{champion.name}</span>
                 {isSelected ? (
-                  <span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-violet-500 text-white">
+                  <span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-violet-300 text-zinc-950">
                     <Check className="size-3" />
                   </span>
                 ) : null}
@@ -122,7 +122,7 @@ export function ChampionPicker({ label, description, champions, value, onChange,
         )}
       </div>
 
-      {children ? <div className="mt-3 border-t border-white/10 pt-3">{children}</div> : null}
+      {children}
     </div>
   )
 }

@@ -123,7 +123,8 @@
     "chooseService": "Выбор услуги",
     "configure": "Настройка",
     "payment": "Оплата",
-    "completed": "(готово, вернуться)"
+    "completed": "(готово, вернуться)",
+    "checkout": "Оформление"
   },
   "Games": {
     "metaTitle": "Бустинг LoL, VALORANT и TFT | LegendsBoost",
@@ -290,7 +291,23 @@
     "volumeTop": "Лучшая скидка открыта: {percent}%",
     "volumeLine": "Скидка за сумму заказа ({percent}%)",
     "youSave": "Вы экономите {amount}",
-    "priceBefore": "Цена до скидки"
+    "priceBefore": "Цена до скидки",
+    "continueCheckout": "Перейти к оформлению",
+    "stepReview": "Проверка и подтверждение",
+    "stepBilling": "Платёжные данные",
+    "stepMethod": "Способ оплаты",
+    "editOrder": "Изменить заказ",
+    "fullName": "Полное имя",
+    "country": "Страна",
+    "nameRequired": "Введите полное имя.",
+    "countryRequired": "Выберите страну.",
+    "payCard": "Дебетовая / кредитная карта",
+    "payCardHint": "Данные карты вы введёте на следующем шаге, на защищённой странице Stripe.",
+    "payWalletHint": "Выберите {method} на следующем шаге, на защищённой странице Stripe. Способ появится там, если ваше устройство его поддерживает.",
+    "summary": "Итог",
+    "subtotal": "Промежуточный итог",
+    "extras": "Дополнения",
+    "legal": "Нажимая «{button}», вы принимаете <terms>условия использования</terms> и <privacy>политику конфиденциальности</privacy>."
   },
   "ChampionsModal": {
     "aria": "Чемпионы и роли",

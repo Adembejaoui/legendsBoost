@@ -58,12 +58,12 @@ export function RankLadder({ tiers, accent, rankBoostHref }: RankLadderProps) {
                   <Image src={tier.icon} alt="" fill sizes="4rem" className={active || passed ? 'object-contain' : 'object-contain opacity-60 grayscale-[40%]'} />
                 </span>
                 <span
-                  className="flex w-full items-start justify-center rounded-t-xl border border-b-0 pt-2 text-[11px] font-medium transition-colors group-focus-visible:ring-2 group-focus-visible:ring-white/60 sm:text-xs"
+                  className="flex w-full items-start justify-center rounded-t-xl border border-b-0 pt-2 text-[13px] font-medium transition-colors group-focus-visible:ring-2 group-focus-visible:ring-white/60"
                   style={{
                     height: `${2.5 + i * 1.1}rem`,
                     borderColor: active ? accent : 'rgba(255,255,255,0.08)',
                     background: active ? `${accent}26` : passed ? `${accent}12` : 'rgba(255,255,255,0.03)',
-                    color: active ? '#fff' : 'rgb(161 161 170)',
+                    color: active ? '#fff' : 'oklch(78% 0.016 285)',
                   }}
                 >
                   {tier.name}
@@ -75,10 +75,10 @@ export function RankLadder({ tiers, accent, rankBoostHref }: RankLadderProps) {
         <div className="min-w-[40rem] border-t border-white/10" />
       </div>
 
-      <div className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
+      <div className="sd-card mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div aria-live="polite">
-          <p className="text-lg font-semibold text-white">{t('ladderYouAre', { tier: current.name })}</p>
-          <p className="mt-1 text-sm leading-6 text-zinc-400">
+          <p className="sd-label">{t('ladderYouAre', { tier: current.name })}</p>
+          <p className="sd-hint">
             {next ? t('ladderNext', { tier: next.name }) : t('ladderTop', { tier: current.name })}
             {current.divisions > 0 && <> {t('ladderDivisions', { count: current.divisions })}</>}
           </p>
@@ -86,8 +86,7 @@ export function RankLadder({ tiers, accent, rankBoostHref }: RankLadderProps) {
         {rankBoostHref && next && (
           <Link
             href={rankBoostHref}
-            className="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
-            style={{ background: accent }}
+            className="sd-buy sm:px-7"
           >
             {t('ladderCta', { tier: current.name })}
           </Link>

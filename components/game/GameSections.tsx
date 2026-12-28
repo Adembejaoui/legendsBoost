@@ -17,13 +17,13 @@ export function GameSection({
   children: React.ReactNode
 }) {
   return (
-    <section aria-labelledby={id} className="border-t border-white/[0.06]">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <section aria-labelledby={id} className="gs border-t border-white/[0.06]">
+      <div className="gs-in mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mb-10 max-w-2xl">
           <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight text-white sm:text-4xl">
             {title}
           </h2>
-          {intro && <p className="mt-3 text-base leading-7 text-zinc-400">{intro}</p>}
+          {intro && <p className="gs-intro mt-3 text-base leading-7 text-zinc-400">{intro}</p>}
         </div>
         {children}
       </div>
@@ -80,7 +80,7 @@ export async function PlayStyles({
   return (
     <div className="grid gap-5 lg:grid-cols-3">
       {cards.map((c) => (
-        <article key={c.key} className="flex flex-col rounded-2xl border border-white/10 bg-[#111319]/70 p-6">
+        <article key={c.key} className="gs-card flex flex-col rounded-2xl border border-white/10 bg-[#111319]/70 p-6">
           <span className="grid size-11 place-items-center rounded-xl" style={{ background: `${accent}1f`, color: accent }}>
             <c.icon className="size-5" aria-hidden />
           </span>
@@ -88,15 +88,15 @@ export async function PlayStyles({
           <p className="mt-1 text-sm font-medium" style={{ color: accent }}>
             {c.best}
           </p>
-          <p className="mt-4 text-sm leading-6 text-zinc-400">{c.text}</p>
-          {c.extra && <p className="mt-3 text-sm leading-6 text-zinc-300">{c.extra}</p>}
+          <p className="gs-text mt-4 text-sm leading-6 text-zinc-400">{c.text}</p>
+          {c.extra && <p className="gs-text mt-3 text-sm leading-6 text-zinc-300">{c.extra}</p>}
           {c.links.length > 0 && (
             <ul className="mt-auto flex flex-wrap gap-2 pt-5">
               {c.links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-flex rounded-full border border-white/15 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+                    className="gs-pill inline-flex rounded-full border border-white/15 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
                   >
                     {l.title}
                   </Link>
@@ -124,14 +124,14 @@ export async function OrderJourney({ accent }: { accent: string }) {
       {steps.map((s) => (
         <li key={s.n} className="relative flex gap-4 md:flex-col">
           <span
-            className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border text-sm font-semibold"
+            className="gs-num relative z-10 grid size-10 shrink-0 place-items-center rounded-full border text-sm font-semibold"
             style={{ borderColor: accent, color: accent, background: '#0b0c10' }}
           >
             {s.n}
           </span>
           <div>
             <h3 className="text-base font-semibold text-white">{s.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-zinc-400">{s.text}</p>
+            <p className="gs-text mt-2 text-sm leading-6 text-zinc-400">{s.text}</p>
           </div>
         </li>
       ))}
@@ -158,7 +158,7 @@ export async function OrderPreview({
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <ul className="space-y-5">
         {(['previewPoint1', 'previewPoint2', 'previewPoint3'] as const).map((k) => (
-          <li key={k} className="flex gap-3 text-sm leading-6 text-zinc-300">
+          <li key={k} className="gs-text flex gap-3 text-sm leading-6 text-zinc-300">
             <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: accent }} />
             {t(k)}
           </li>
@@ -167,7 +167,7 @@ export async function OrderPreview({
 
       <figure className="relative" aria-label={t('previewAria')}>
         <div aria-hidden className="absolute -inset-4 rounded-[2rem] opacity-40 blur-2xl" style={{ background: `${accent}33` }} />
-        <div className="relative rounded-2xl border border-white/10 bg-[#0f1016] p-5 shadow-2xl shadow-black/50 sm:p-6">
+        <div className="gs-card relative rounded-2xl border border-white/10 bg-[#0f1016] p-5 shadow-2xl shadow-black/50 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-white">{serviceTitle}</p>
@@ -243,14 +243,14 @@ export async function TrustStrip({ accent }: { accent: string }) {
     { icon: RotateCcw, title: t('trustRefundTitle'), text: t('trustRefundText') },
   ]
   return (
-    <section className="border-t border-white/[0.06] bg-white/[0.015]">
-      <ul className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-10">
+    <section className="gs border-t border-white/[0.06] bg-white/[0.015]">
+      <ul className="gs-in mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-10">
         {items.map((i) => (
           <li key={i.title} className="flex gap-4">
             <i.icon className="mt-0.5 size-5 shrink-0" style={{ color: accent }} aria-hidden />
             <div>
               <p className="text-sm font-semibold text-white">{i.title}</p>
-              <p className="mt-1 text-sm leading-6 text-zinc-400">{i.text}</p>
+              <p className="gs-text mt-1 text-sm leading-6 text-zinc-400">{i.text}</p>
             </div>
           </li>
         ))}

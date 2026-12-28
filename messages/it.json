@@ -123,7 +123,8 @@
     "chooseService": "Scegli il servizio",
     "configure": "Configura",
     "payment": "Pagamento",
-    "completed": "(completato, torna indietro)"
+    "completed": "(completato, torna indietro)",
+    "checkout": "Checkout"
   },
   "Games": {
     "metaTitle": "Boost LoL, VALORANT e TFT: scegli il gioco | LegendsBoost",
@@ -290,7 +291,23 @@
     "volumeTop": "Sconto massimo sbloccato: {percent}%",
     "volumeLine": "Sconto sull’importo ({percent}%)",
     "youSave": "Risparmi {amount}",
-    "priceBefore": "Prezzo prima dello sconto"
+    "priceBefore": "Prezzo prima dello sconto",
+    "continueCheckout": "Continua al checkout",
+    "stepReview": "Controlla e conferma",
+    "stepBilling": "Dati di fatturazione",
+    "stepMethod": "Metodo di pagamento",
+    "editOrder": "Modifica ordine",
+    "fullName": "Nome completo",
+    "country": "Paese",
+    "nameRequired": "Inserisci il tuo nome completo.",
+    "countryRequired": "Scegli il tuo paese.",
+    "payCard": "Carta di debito / credito",
+    "payCardHint": "Inserisci la carta sulla pagina sicura di Stripe, nel passaggio successivo.",
+    "payWalletHint": "Scegli {method} sulla pagina sicura di Stripe, nel passaggio successivo. Appare lì se il tuo dispositivo lo supporta.",
+    "summary": "Riepilogo",
+    "subtotal": "Subtotale",
+    "extras": "Extra",
+    "legal": "Cliccando su \"{button}\" accetti i <terms>termini e condizioni</terms> e l'<privacy>informativa sulla privacy</privacy>."
   },
   "ChampionsModal": {
     "aria": "Campioni e ruoli",

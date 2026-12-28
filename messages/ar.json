@@ -123,7 +123,8 @@
     "chooseService": "اختيار الخدمة",
     "configure": "الإعداد",
     "payment": "الدفع",
-    "completed": "(مكتمل، رجوع)"
+    "completed": "(مكتمل، رجوع)",
+    "checkout": "إتمام الطلب"
   },
   "Games": {
     "metaTitle": "بوست LoL وVALORANT وTFT: اختر لعبتك | LegendsBoost",
@@ -290,7 +291,23 @@
     "volumeTop": "تم فتح أفضل خصم: {percent}%",
     "volumeLine": "خصم حسب قيمة الطلب ({percent}%)",
     "youSave": "توفر {amount}",
-    "priceBefore": "السعر قبل الخصم"
+    "priceBefore": "السعر قبل الخصم",
+    "continueCheckout": "المتابعة إلى إتمام الطلب",
+    "stepReview": "المراجعة والتأكيد",
+    "stepBilling": "معلومات الفوترة",
+    "stepMethod": "طريقة الدفع",
+    "editOrder": "تعديل الطلب",
+    "fullName": "الاسم الكامل",
+    "country": "البلد",
+    "nameRequired": "يرجى إدخال اسمك الكامل.",
+    "countryRequired": "يرجى اختيار بلدك.",
+    "payCard": "بطاقة خصم / ائتمان",
+    "payCardHint": "تُدخل بطاقتك في الخطوة التالية على صفحة Stripe الآمنة.",
+    "payWalletHint": "اختر {method} في الخطوة التالية على صفحة Stripe الآمنة. يظهر هناك إذا كان جهازك يدعمه.",
+    "summary": "الملخص",
+    "subtotal": "المجموع الفرعي",
+    "extras": "الإضافات",
+    "legal": "بالنقر على «{button}» فإنك توافق على <terms>الشروط والأحكام</terms> و<privacy>سياسة الخصوصية</privacy>."
   },
   "ChampionsModal": {
     "aria": "الأبطال والأدوار",

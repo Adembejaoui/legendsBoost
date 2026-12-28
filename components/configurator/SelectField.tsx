@@ -76,8 +76,8 @@ export function MultiSelectField({
   const isSelected = (val: string) => value.includes(val)
 
   return (
-    <div className="space-y-2">
-      <label className="flex items-center gap-1 text-sm font-medium text-white">
+    <div className="sd-card space-y-2">
+      <label className="sd-label flex items-center gap-1">
         {label}
         {required && <span className="text-rose-400">*</span>}
       </label>
