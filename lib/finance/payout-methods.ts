@@ -1,8 +1,9 @@
 // Server-only module.
 /**
- * Booster payout methods (Phase 7, decisions 2026-11-16).
+ * Payout methods of boosters (Phase 7, decisions 2026-11-16) and affiliates
+ * (2026-12-29; same table, `boosterId` is then the affiliate's user id).
  *
- *  - One method per booster: PayPal email, IBAN (+ account holder) or a crypto
+ *  - One method per person: PayPal email, IBAN (+ account holder) or a crypto
  *    address (USDT TRC20 / ERC20, BTC). Stored encrypted (AES-256-GCM, context
  *    "payout-method:<boosterId>"); only a masked hint is kept in clear.
  *  - Replacing the method locks payouts for payout_method_cooldown_hours (48)
@@ -95,8 +96,9 @@ export async function getPayoutMethodStatus(boosterId: string, now = new Date())
 
 export async function setPayoutMethod(boosterId: string, raw: unknown) {
   const user = await prisma.user.findUnique({ where: { id: boosterId }, include: { boosterProfile: { select: { verificationStatus: true } } } });
-  if (!user || user.role !== "BOOSTER" || !hasBoosterAccess(user.boosterProfile?.verificationStatus)) {
-    throw new PayoutMethodError("Only active boosters can set a payout method.", 403);
+  const allowed = user && !user.deletedAt && (user.role === "AFFILIATE" || (user.role === "BOOSTER" && hasBoosterAccess(user.boosterProfile?.verificationStatus)));
+  if (!allowed) {
+    throw new PayoutMethodError("Only active boosters and affiliates can set a payout method.", 403);
   }
   const parsed = payoutMethodSchema.safeParse(raw);
   if (!parsed.success) throw new PayoutMethodError(parsed.error.issues[0]?.message ?? "Invalid payout method", 400);
@@ -144,5 +146,19 @@ export async function revealPayoutMethod(adminId: string, payoutId: string): Pro
     await tx.boosterPayout.update({ where: { id: payout.id }, data: { methodRevealCount: { increment: 1 } } });
     await writeAudit(tx, { actorId: adminId, action: "PAYOUT_METHOD_REVEALED", entityType: "boosterPayout", entityId: payout.id, details: { status: payout.status } });
   });
+  return details;
+}
+
+/** Admin: an affiliate's saved details, to pay them by hand. Refused during the lock after a change. Audited. */
+export async function revealAffiliatePayoutMethod(adminId: string, affiliateId: string, now = new Date()): Promise<PayoutMethodInput> {
+  const admin = await prisma.user.findUnique({ where: { id: adminId }, select: { role: true } });
+  if (!admin || admin.role !== "ADMIN") throw new PayoutMethodError("Only administrators can view payout details.", 403);
+  const affiliate = await prisma.affiliate.findUnique({ where: { id: affiliateId }, select: { userId: true } });
+  const method = affiliate && (await prisma.boosterPayoutMethod.findUnique({ where: { boosterId: affiliate.userId } }));
+  if (!method) throw new PayoutMethodError("This affiliate has not added payment details yet.", 404);
+  const lockedUntil = (await getPayoutMethodStatus(method.boosterId, now))?.lockedUntil;
+  if (lockedUntil) throw new PayoutMethodError("These details were changed recently. Wait for the lock to end, or check with the affiliate.", 409);
+  const details = JSON.parse(decryptSecret(methodContext(method.boosterId), method.ciphertext)) as PayoutMethodInput;
+  await prisma.$transaction((tx) => writeAudit(tx, { actorId: adminId, action: "PAYOUT_METHOD_REVEALED", entityType: "affiliate", entityId: affiliateId, details: { hint: method.hint } }));
   return details;
 }

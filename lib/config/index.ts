@@ -81,6 +81,15 @@ export const CONFIG_SCHEMA = {
   cashback_rate_bps: z.number().int().min(0).max(2000),
   cashback_max_order_bps: z.number().int().min(0).max(10_000),
   cashback_expiry_days: posInt.max(3650),
+  // Affiliates (2026-12-29): default commission for a new affiliate (a new
+  // customer's first order, then their later orders for affiliate_repeat_days),
+  // how long commission stays locked, and the smallest payout (EUR cents).
+  affiliate_enabled: z.boolean(),
+  affiliate_first_rate_bps: z.number().int().min(0).max(5000),
+  affiliate_repeat_rate_bps: z.number().int().min(0).max(5000),
+  affiliate_repeat_days: z.number().int().min(0).max(3650),
+  affiliate_hold_days: z.number().int().min(0).max(365),
+  affiliate_min_payout_minor: z.number().int().min(0),
   // Phase 7: payouts are locked this long after a payout method change.
   payout_method_cooldown_hours: z.number().int().min(0).max(24 * 30),
   // Phase 6: published fine schedule (admins issue fines; amounts are the
@@ -148,6 +157,12 @@ export const CONFIG_DEFAULTS: { [K in ConfigKey]: ConfigValue<K> } = {
   cashback_rate_bps: 500,
   cashback_max_order_bps: 5000,
   cashback_expiry_days: 180,
+  affiliate_enabled: true,
+  affiliate_first_rate_bps: 1000,
+  affiliate_repeat_rate_bps: 500,
+  affiliate_repeat_days: 365,
+  affiliate_hold_days: 14,
+  affiliate_min_payout_minor: 5000,
   payout_method_cooldown_hours: 48,
   fine_schedule: [
     { code: "SLA_START", label: "Order not started in time", amount: 300 },

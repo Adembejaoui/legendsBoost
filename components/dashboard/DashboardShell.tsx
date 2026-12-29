@@ -34,7 +34,7 @@ function isActive(pathname: string, href: string, tab: string | null) {
     const current = pathname === path ? (tab ?? "todo") : (ADMIN_DETAIL_TAB.find(([p]) => pathname.startsWith(p + "/"))?.[1] ?? null);
     return current === (new URLSearchParams(query ?? "").get("tab") ?? "todo");
   }
-  if (path === "/dashboard/customer" || path === "/dashboard/booster" || path === "/dashboard/admin") {
+  if (path === "/dashboard/customer" || path === "/dashboard/booster" || path === "/dashboard/affiliate") {
     return pathname === path;
   }
   return pathname === path || pathname.startsWith(path + "/");

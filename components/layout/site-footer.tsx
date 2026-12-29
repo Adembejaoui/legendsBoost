@@ -53,6 +53,7 @@ export function SiteFooter() {
             <Link href="/#faq" prefetch={false} className={LINK}>{t('faq')}</Link>
             <Link href="/about" prefetch={false} className={LINK}>{t('about')}</Link>
             <Link href="/become-a-booster" prefetch={false} className={LINK}>{t('becomeBooster')}</Link>
+            <Link href="/become-an-affiliate" prefetch={false} className={LINK}>{t('becomeAffiliate')}</Link>
             <Link href="/blog" prefetch={false} className={LINK}>{t('blog')}</Link>
             <CookieSettingsButton className={`text-start ${LINK}`} />
             <span className="text-zinc-500">{t('support')}</span>

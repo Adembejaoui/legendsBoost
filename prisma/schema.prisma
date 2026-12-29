@@ -14,6 +14,7 @@ enum UserRole {
   ADMIN
   BOOSTER
   CUSTOMER
+  AFFILIATE
 }
 
 /// Booster lifecycle (lib/boosters/transitions.ts is the only writer).
@@ -70,6 +71,7 @@ model User {
   sessions              Session[]
   customerProfile       CustomerProfile?
   boosterProfile        BoosterProfile?
+  affiliate             Affiliate?
   reviewedBoosterProfiles BoosterProfile[] @relation("ReviewerBoosterProfiles")
   orders                Order[]
   preferredOrders       Order[]                  @relation("orderPreferredBooster")
@@ -265,6 +267,9 @@ model Order {
   supportTickets SupportTicket[]
   notifications  Notification[]
   cashbackEntries CashbackEntry[]
+  affiliateReferral AffiliateReferral?
+  affiliateWarnings AffiliateWarning[]
+  affiliateEntries  AffiliateEntry[]
   riotAccount    OrderRiotAccount?
   accountCredential OrderAccountCredential?
   cancellationRequests OrderCancellationRequest[]
@@ -847,6 +852,8 @@ model Payment {
   stripeCheckoutSessionId String?       @unique @map("stripeCheckoutSessionId")
   stripePaymentIntentId   String?       @unique @map("stripePaymentIntentId")
   stripeChargeId          String?       @unique @map("stripeChargeId")
+  /// Stripe's anonymous code for the card; same card = same code.
+  cardFingerprint         String?       @map("cardFingerprint")
   checkoutUrl             String?       @map("checkoutUrl")
   checkoutExpiresAt       DateTime?     @map("checkoutExpiresAt")
   amountReceived          Int?          @map("amountReceived")
@@ -875,6 +882,7 @@ model Payment {
   @@unique([orderId, attemptNumber])
   @@index([orderId])
   @@index([status])
+  @@index([cardFingerprint])
   @@map("payment")
 }
 
@@ -929,6 +937,10 @@ enum LedgerAccount {
   STRIPE_FEES
   /// Funds lost to disputes.
   DISPUTE_LOSSES
+  /// Commission owed to affiliates (+ earned, - reversed / paid).
+  AFFILIATE_PAYABLE
+  /// Money paid out to affiliates manually.
+  AFFILIATE_PAYOUTS
 }
 
 enum FinancialTransactionType {
@@ -959,6 +971,11 @@ enum FinancialTransactionType {
   CASHBACK_REVERSED
   CASHBACK_RETURNED
   CASHBACK_ADJUSTED
+  /// Affiliates (2026-12-29): PLATFORM_REVENUE <-> AFFILIATE_PAYABLE, then -> AFFILIATE_PAYOUTS.
+  AFFILIATE_COMMISSION
+  AFFILIATE_COMMISSION_REVERSED
+  AFFILIATE_PAYOUT
+  AFFILIATE_PAYOUT_VOIDED
 }
 
 /// Immutable ledger entry. Never updated or deleted (enforced by trigger);
@@ -1284,6 +1301,7 @@ model Coupon {
   updatedAt        DateTime   @updatedAt @map("updatedAt")
 
   snapshots        OrderPricingSnapshot[]
+  affiliate        Affiliate?
 
   @@map("coupon")
 }
@@ -1885,4 +1903,199 @@ model MarketingSuppression {
   createdAt DateTime @default(now()) @map("createdAt")
 
   @@map("marketingSuppression")
+}
+
+enum AffiliateStatus {
+  ACTIVE
+  PAUSED
+}
+
+enum AffiliateReferralSource {
+  LINK
+  CODE
+}
+
+/// Sign: EARN, PAYOUT_VOID > 0; REVERSE, PAYOUT < 0.
+enum AffiliateEntryKind {
+  EARN
+  REVERSE
+  PAYOUT
+  PAYOUT_VOID
+}
+
+/// A partner who sends customers (2026-12-29). Created by an admin; rules in
+/// lib/affiliates/service.ts.
+model Affiliate {
+  id            String              @id @default(cuid())
+  /// Their sign-in account (role AFFILIATE).
+  userId        String              @unique @map("userId")
+  name          String
+  /// Link name: legendsboost.com/?ref=<slug>.
+  slug          String              @unique
+  status        AffiliateStatus     @default(ACTIVE)
+  /// Discount code that also identifies the affiliate.
+  couponId      String?             @unique @map("couponId")
+  /// Commission on a new customer's first order, and on their later ones.
+  firstRateBps  Int                 @map("firstRateBps")
+  repeatRateBps Int                 @map("repeatRateBps")
+  note          String?
+  /// Affiliate rules they accepted (lib/affiliates/rules.ts).
+  rulesVersion  String?             @map("rulesVersion")
+  rulesAcceptedAt DateTime?         @map("rulesAcceptedAt")
+  /// Email for each new commission (payout emails are always sent).
+  commissionEmails Boolean          @default(true) @map("commissionEmails")
+  createdById   String              @map("createdById")
+  createdAt     DateTime            @default(now()) @map("createdAt")
+  updatedAt     DateTime            @updatedAt @map("updatedAt")
+
+  user          User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  coupon        Coupon?             @relation(fields: [couponId], references: [id], onDelete: Restrict)
+  clickDays     AffiliateClickDay[]
+  referrals     AffiliateReferral[]
+  entries       AffiliateEntry[]
+  payouts       AffiliatePayout[]
+  warnings      AffiliateWarning[]
+  applications  AffiliateApplication[]
+
+  @@map("affiliate")
+}
+
+enum AffiliateWarningKind {
+  SAME_CARD
+  SAME_GAME_ACCOUNT
+  SAME_INBOX
+}
+
+enum AffiliateWarningStatus {
+  OPEN
+  OK
+  REJECTED
+}
+
+/// Sign that a referred customer may be a second account (once per customer and kind).
+model AffiliateWarning {
+  id           String                 @id @default(cuid())
+  affiliateId  String                 @map("affiliateId")
+  customerId   String                 @map("customerId")
+  orderId      String                 @map("orderId")
+  /// Order of another customer that matched.
+  matchOrderId String                 @map("matchOrderId")
+  kind         AffiliateWarningKind
+  status       AffiliateWarningStatus @default(OPEN)
+  createdAt    DateTime               @default(now()) @map("createdAt")
+  decidedAt    DateTime?              @map("decidedAt")
+  decidedById  String?                @map("decidedById")
+
+  affiliate    Affiliate              @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+  order        Order                  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([affiliateId, customerId, kind])
+  @@index([status, createdAt])
+  @@map("affiliateWarning")
+}
+
+enum AffiliateApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// "Become an affiliate" form. One PENDING row per email (partial unique index).
+model AffiliateApplication {
+  id          String                     @id @default(cuid())
+  name        String
+  email       String
+  channel     String
+  message     String
+  status      AffiliateApplicationStatus @default(PENDING)
+  affiliateId String?                    @map("affiliateId")
+  createdAt   DateTime                   @default(now()) @map("createdAt")
+  decidedAt   DateTime?                  @map("decidedAt")
+  decidedById String?                    @map("decidedById")
+
+  affiliate   Affiliate?                 @relation(fields: [affiliateId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("affiliateApplication")
+}
+
+/// Link visits per day (no visitor data).
+model AffiliateClickDay {
+  affiliateId String    @map("affiliateId")
+  day         DateTime  @db.Date
+  clicks      Int       @default(0)
+
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+
+  @@id([affiliateId, day])
+  @@map("affiliateClickDay")
+}
+
+/// Who sent the customer who placed this order.
+model AffiliateReferral {
+  orderId     String                  @id @map("orderId")
+  affiliateId String                  @map("affiliateId")
+  source      AffiliateReferralSource
+  /// An admin decided this customer does not count (see AffiliateWarning).
+  voidedAt    DateTime?               @map("voidedAt")
+  createdAt   DateTime                @default(now()) @map("createdAt")
+
+  order       Order                   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  affiliate   Affiliate               @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+
+  @@index([affiliateId, createdAt])
+  @@map("affiliateReferral")
+}
+
+/// Money sent to an affiliate by hand and recorded by an admin.
+model AffiliatePayout {
+  id                String           @id @default(cuid())
+  affiliateId       String           @map("affiliateId")
+  amount            Int
+  currency          String
+  method            String
+  externalReference String           @map("externalReference")
+  /// Masked payment details the affiliate had saved then.
+  methodHint        String?          @map("methodHint")
+  paidById          String           @map("paidById")
+  paidAt            DateTime         @default(now()) @map("paidAt")
+  /// The money did not arrive (or was recorded by mistake): the balance comes back.
+  voidedAt          DateTime?        @map("voidedAt")
+  voidedById        String?          @map("voidedById")
+  voidReason        String?          @map("voidReason")
+
+  affiliate         Affiliate        @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+  entries           AffiliateEntry[]
+
+  @@unique([method, externalReference])
+  @@index([affiliateId, paidAt])
+  @@map("affiliatePayout")
+}
+
+/// Affiliate money history. Append-only (database trigger): the balance is
+/// the sum of amounts per affiliate and currency, never stored.
+model AffiliateEntry {
+  id             String             @id @default(cuid())
+  affiliateId    String             @map("affiliateId")
+  currency       String
+  kind           AffiliateEntryKind
+  /// Signed minor units.
+  amount         Int
+  orderId        String?            @map("orderId")
+  payoutId       String?            @map("payoutId")
+  refundId       String?            @map("refundId")
+  /// EARN: the rate used, the money it was computed on, and when it unlocks.
+  rateBps        Int?               @map("rateBps")
+  baseAmount     Int?               @map("baseAmount")
+  availableAt    DateTime?          @map("availableAt")
+  idempotencyKey String             @unique @map("idempotencyKey")
+  createdAt      DateTime           @default(now()) @map("createdAt")
+
+  affiliate      Affiliate          @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+  order          Order?             @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  payout         AffiliatePayout?   @relation(fields: [payoutId], references: [id], onDelete: Restrict)
+
+  @@index([affiliateId, currency, createdAt])
+  @@index([orderId])
+  @@map("affiliateEntry")
 }

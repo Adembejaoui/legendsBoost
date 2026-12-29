@@ -45,6 +45,7 @@ vi.mock("@/lib/cashback/service", () => ({
   releaseCashbackForOrder: vi.fn(async () => {}),
   earnCashbackOnCompletion: vi.fn(async () => null),
 }));
+vi.mock("@/lib/affiliates/service", () => ({ attributeOrder: vi.fn(async () => {}), earnAffiliateOnCompletion: vi.fn(async () => null) }));
 vi.mock("@/lib/payments/outbox", () => ({ dispatchOutbox: vi.fn(async () => ({ done: 0, failed: 0 })), enqueueOutbox: vi.fn(async () => {}) }));
 import { fake, TEST_GAME_PERMISSIONS } from "./support/fake-order-db";
 import { POST as createOrder } from "@/app/api/orders/route";

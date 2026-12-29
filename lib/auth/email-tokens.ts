@@ -6,7 +6,7 @@
  *  - Tokens are 32 random bytes; only their SHA-256 hash is stored (table
  *    verificationToken, identifier "<purpose>:<userId>"), so a database leak
  *    does not give working links. Single use, consumed atomically.
- *  - Reset links live 1 hour, verification links 48 hours.
+ *  - Reset links live 1 hour, verification links 48 hours, invitations 7 days.
  *  - A password reset or change bumps user.sessionVersion: every session
  *    signed in before stops working.
  *  - Requesting a reset always answers the same way (no account enumeration).
@@ -17,8 +17,9 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { appUrl, sendEmail } from "@/lib/email/send";
 import { audit } from "@/lib/audit";
 
-export type TokenPurpose = "reset" | "verify";
-const TTL_MS: Record<TokenPurpose, number> = { reset: 60 * 60_000, verify: 48 * 60 * 60_000 };
+/** invite: set the first password of an account an admin created. */
+export type TokenPurpose = "reset" | "verify" | "invite";
+const TTL_MS: Record<TokenPurpose, number> = { reset: 60 * 60_000, verify: 48 * 60 * 60_000, invite: 7 * 24 * 60 * 60_000 };
 
 export class AccountAuthError extends Error {
   constructor(message: string, public readonly status: number) {
@@ -69,7 +70,7 @@ export async function requestPasswordReset(email: string): Promise<void> {
 
 /** Step 2 of a reset: set the new password, end all sessions, confirm the email. */
 export async function resetPassword(rawToken: string, newPassword: string): Promise<void> {
-  const userId = await consumeToken("reset", rawToken);
+  const userId = (await consumeToken("reset", rawToken)) ?? (await consumeToken("invite", rawToken));
   if (!userId) throw new AccountAuthError("This link is no longer valid. Ask for a new one.", 400);
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, deletedAt: true, emailVerified: true } });
   if (!user || user.deletedAt) throw new AccountAuthError("This link is no longer valid. Ask for a new one.", 400);

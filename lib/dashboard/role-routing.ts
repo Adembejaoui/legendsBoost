@@ -12,6 +12,8 @@ export function getRoleHomePath(role: UserRole): string {
       return "/dashboard/admin";
     case "BOOSTER":
       return "/dashboard/booster";
+    case "AFFILIATE":
+      return "/dashboard/affiliate";
     case "CUSTOMER":
     default:
       return "/dashboard/customer";

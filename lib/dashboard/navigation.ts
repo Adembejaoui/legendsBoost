@@ -15,8 +15,9 @@ import {
   LifeBuoy,
   Newspaper,
 } from "lucide-react";
+import type { UserRole } from "@/lib/auth/permissions";
 
-export type UserRole = "ADMIN" | "BOOSTER" | "CUSTOMER";
+export type { UserRole };
 
 export interface DashboardNavItem {
   id: string;
@@ -99,6 +100,15 @@ export const navigationByRole: Record<UserRole, DashboardNavItem[]> = {
       href: "/dashboard/booster/rules",
       icon: "Shield",
     },
+  ],
+  // Affiliates (2026-12-29): own link, results, commission and payouts only.
+  AFFILIATE: [
+    { id: "affiliate-overview", label: "Overview", href: "/dashboard/affiliate", icon: "LayoutDashboard" },
+    { id: "affiliate-commissions", label: "Commissions", href: "/dashboard/affiliate/commissions", icon: "History" },
+    { id: "affiliate-payouts", label: "Payouts", href: "/dashboard/affiliate/payouts", icon: "Wallet" },
+    { id: "affiliate-notifications", label: "Notifications", href: "/dashboard/notifications", icon: "Bell" },
+    { id: "affiliate-rules", label: "Rules", href: "/dashboard/affiliate/rules", icon: "Shield" },
+    { id: "affiliate-profile", label: "Profile", href: "/dashboard/affiliate/profile", icon: "User" },
   ],
   // One admin page with tabs (2026-12-04): each item opens a tab of /dashboard/admin.
   // Notifications: the bell in the header.

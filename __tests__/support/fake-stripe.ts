@@ -25,6 +25,8 @@ export function createFakeStripe() {
     expired: [] as string[],
     refundsByCharge: new Map<string, any[]>(),
     fee: 320,
+    /** Card of the next payments; null = not a card payment. */
+    card: null as string | null,
   };
   const client = {
     checkout: {
@@ -81,7 +83,7 @@ export function createFakeStripe() {
     paymentIntents: {
       retrieve: async (id: string) => ({
         id,
-        latest_charge: { id: `ch_for_${id}`, balance_transaction: { fee: state.fee, currency: "eur" } },
+        latest_charge: { id: `ch_for_${id}`, payment_method_details: state.card ? { type: "card", card: { fingerprint: state.card } } : { type: "paypal" }, balance_transaction: { fee: state.fee, currency: "eur" } },
       }),
     },
   };

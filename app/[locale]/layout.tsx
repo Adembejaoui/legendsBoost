@@ -7,6 +7,7 @@ import '../globals.css'
 import { Providers } from '@/components/providers'
 import { siteUrl } from '@/lib/site/url'
 import { CookieNotice } from '@/components/layout/CookieNotice'
+import { ReferralCapture } from '@/components/affiliates/ReferralCapture'
 import { TawkChat } from '@/components/support/TawkChat'
 import { GoogleTagManager } from '@/components/analytics/GoogleTagManager'
 import { routing, textDirection } from '@/i18n/routing'
@@ -68,6 +69,7 @@ export default async function LocaleLayout({
             <TawkChat />
           </Providers>
           <CookieNotice />
+          <ReferralCapture />
         </NextIntlClientProvider>
         {/* Vercel Analytics only exists on Vercel (VERCEL=1); on other hosts its script would 404. */}
         {process.env.NODE_ENV === 'production' && process.env.VERCEL === '1' && <Analytics />}

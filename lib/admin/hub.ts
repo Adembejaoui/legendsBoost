@@ -50,6 +50,8 @@ export type AdminQueueCounts = {
   paymentsToReview: number;
   tickets: number;
   chatFlags: number;
+  affiliateWarnings: number;
+  affiliateApplications: number;
 };
 
 /** Support tickets whose last message is not an admin reply (open or in progress). */
@@ -82,7 +84,7 @@ export async function paymentsNeedingReview() {
 export const adminQueueCounts = cache(async function adminQueueCounts(): Promise<AdminQueueCounts> {
   const [
     drafts, cancellations, boosterChanges, completions, applications, fineAppeals, deletions,
-    payouts, earningsToSplit, earningsToRelease, payments, tickets, chatFlags,
+    payouts, earningsToSplit, earningsToRelease, payments, tickets, chatFlags, affiliateWarnings, affiliateApplications,
   ] = await Promise.all([
     prisma.order.count({ where: { status: "DRAFT" } }),
     prisma.orderCancellationRequest.count({ where: { status: "REQUESTED" } }),
@@ -98,10 +100,12 @@ export const adminQueueCounts = cache(async function adminQueueCounts(): Promise
     paymentsNeedingReview(),
     ticketsWaitingForAdmin(),
     prisma.chatModerationFlag.count({ where: { reviewedAt: null } }),
+    prisma.affiliateWarning.count({ where: { status: "OPEN" } }),
+    prisma.affiliateApplication.count({ where: { status: "PENDING" } }),
   ]);
   return {
     drafts, cancellations, boosterChanges, completions, applications, fineAppeals, deletions,
-    payouts, earningsToSplit, earningsToRelease, paymentsToReview: payments.length, tickets: tickets.length, chatFlags,
+    payouts, earningsToSplit, earningsToRelease, paymentsToReview: payments.length, tickets: tickets.length, chatFlags, affiliateWarnings, affiliateApplications,
   };
 });
 
@@ -109,7 +113,7 @@ export const adminQueueCounts = cache(async function adminQueueCounts(): Promise
 export function tabCounts(c: AdminQueueCounts): Record<AdminTab, number> {
   const orders = c.drafts + c.cancellations + c.boosterChanges + c.completions;
   const boosters = c.applications + c.fineAppeals + c.deletions;
-  const finance = c.payouts + c.earningsToSplit + c.earningsToRelease + c.paymentsToReview;
+  const finance = c.payouts + c.earningsToSplit + c.earningsToRelease + c.paymentsToReview + c.affiliateWarnings + c.affiliateApplications;
   const support = c.tickets + c.chatFlags;
   return { todo: orders + boosters + finance + support, orders, boosters, finance, support, more: 0 };
 }

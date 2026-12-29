@@ -19,6 +19,7 @@ import { Prisma } from "@/app/generated/prisma/client";
 import { audit } from "@/lib/audit";
 import { createNotification } from "@/lib/notifications/service";
 import { ACTIVE_ASSIGNMENT_STATUSES } from "@/lib/assignments/types";
+import { affiliateHasMoneyToPay, anonymizeAffiliate } from "@/lib/affiliates/service";
 
 export class AccountDeletionError extends Error {
   constructor(message: string, public readonly status: number) {
@@ -31,17 +32,19 @@ type Db = Prisma.TransactionClient | typeof prisma;
 
 /** What still prevents deleting this account (empty = nothing). */
 export async function deletionBlockers(userId: string, db: Db = prisma): Promise<string[]> {
-  const [activeOrders, activeWork, openPayouts, unpaid] = await Promise.all([
+  const [activeOrders, activeWork, openPayouts, unpaid, commission] = await Promise.all([
     db.order.count({ where: { userId, status: { in: ["PENDING", "CLAIMED", "IN_PROGRESS", "PAUSED", "AWAITING_CONFIRMATION", "DRAFT"] } } }),
     db.orderBoosterAssignment.count({ where: { boosterId: userId, status: { in: [...ACTIVE_ASSIGNMENT_STATUSES] } } }),
     db.boosterPayout.count({ where: { boosterId: userId, status: { in: ["REQUESTED", "APPROVED", "PROCESSING"] } } }),
     db.boosterEarning.count({ where: { boosterId: userId, status: { in: ["PENDING", "AVAILABLE", "ON_HOLD", "IN_PAYOUT"] } } }),
+    affiliateHasMoneyToPay(userId, db === prisma ? undefined : (db as Prisma.TransactionClient)),
   ]);
   const out: string[] = [];
   if (activeOrders) out.push("You have an order that is not finished yet.");
   if (activeWork) out.push("You are still working on an order.");
   if (openPayouts) out.push("You have a payout in progress.");
   if (unpaid) out.push("You have earnings that are not paid out yet: request a payout first.");
+  if (commission) out.push("You have affiliate commission that is not paid out yet.");
   return out;
 }
 
@@ -88,6 +91,8 @@ export async function anonymizeUser(tx: Prisma.TransactionClient, userId: string
     data: { displayName: null, biography: null, applicationData: Prisma.DbNull, specializations: Prisma.DbNull, kycReference: null, reviewNote: null },
   });
   await tx.boosterPayoutMethod.deleteMany({ where: { boosterId: userId } });
+  await anonymizeAffiliate(tx, userId);
+  await tx.payment.updateMany({ where: { customerId: userId, cardFingerprint: { not: null } }, data: { cardFingerprint: null } });
   await tx.orderAccountCredential.deleteMany({ where: { order: { userId } } });
   await tx.orderRiotAccount.updateMany({
     where: { order: { userId } },

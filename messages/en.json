@@ -34,7 +34,8 @@
     "support": "Support coming soon",
     "riot": "LegendsBoost is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
     "blog": "Blog",
-    "about": "About"
+    "about": "About",
+    "becomeAffiliate": "Become an affiliate"
   },
   "Home": {
     "hero": {
@@ -98,7 +99,7 @@
   },
   "CookieNotice": {
     "region": "Cookie notice",
-    "text": "We use cookies the site needs to work (signing in, checkout, your language and currency). With your consent, we also use Google Analytics and Microsoft Clarity to see how the site is used. The live chat (tawk.to) loads on every page and sets its own cookies.",
+    "text": "We use cookies the site needs to work (signing in, checkout, your language and currency). With your consent, we also use Google Analytics and Microsoft Clarity to see how the site is used. It also lets us remember which partner sent you. The live chat (tawk.to) loads on every page and sets its own cookies.",
     "privacy": "Privacy",
     "accept": "Accept",
     "reject": "Reject",
@@ -1260,5 +1261,34 @@
     "errPick": "Select at least one option",
     "errConduct": "You must agree to the code of conduct",
     "errAccurate": "You must confirm your information is accurate"
+  },
+  "BecomeAffiliate": {
+    "metaTitle": "Become an Affiliate: Earn With LegendsBoost",
+    "metaDescription": "Share your link or code and earn commission from the new customers you bring to LegendsBoost. Send your application in a few minutes.",
+    "eyebrow": "Become an affiliate",
+    "title": "Earn by sharing LegendsBoost",
+    "intro": "Do you stream, make videos or run a gaming community? Share your link or code, and earn a part of what the new customers you bring pay.",
+    "howTitle": "How you earn",
+    "how1": "You earn {first}% of a new customer's first order.",
+    "how2": "You also earn {repeat}% of their other orders for {days} days.",
+    "how3": "Commission unlocks {hold} days after an order is completed. If the customer is refunded, it is taken back.",
+    "how4": "We pay you by PayPal, bank transfer (IBAN) or crypto, from {min}.",
+    "nextTitle": "What happens next",
+    "nextText": "Our team reads every application. If we accept you, you get an email to open your own dashboard, with your link, clicks, commission and payouts.",
+    "formTitle": "Send your application",
+    "name": "Your name or channel name",
+    "email": "Email",
+    "emailNote": "Use an email without LegendsBoost orders: affiliate accounts cannot place orders.",
+    "channel": "Link to your channel or community",
+    "message": "Tell us about your audience",
+    "messageHint": "At least 20 characters: what you make, how many people follow you and which games they play.",
+    "rules": "By applying, you agree to follow the <rules>affiliate rules</rules>.",
+    "submit": "Send application",
+    "sending": "Sending…",
+    "done": "Thank you, we got your application. We will answer by email.",
+    "error": "Your application could not be sent. Please try again.",
+    "tooMany": "Too many applications from this network. Please try again later.",
+    "invalid": "Please check the fields: the email, the link and at least 20 characters about your audience.",
+    "closed": "Applications are closed right now."
   }
 }

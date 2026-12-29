@@ -56,7 +56,15 @@ export type NotificationEventType =
   | "STALL_FINAL_WARNING"
   | "ORDER_AUTO_RELEASED"
   // Admin "new purchase" alert with its own sound (2026-12-10), stored as PAYMENT_SUCCEEDED.
-  | "ORDER_PAID_ADMIN";
+  | "ORDER_PAID_ADMIN"
+  // Affiliates (2026-12-29), stored under existing types.
+  | "AFFILIATE_COMMISSION"
+  | "AFFILIATE_PAYOUT"
+  | "AFFILIATE_RATES"
+  | "AFFILIATE_REFUSED"
+  // To admins.
+  | "AFFILIATE_WARNING"
+  | "AFFILIATE_APPLICATION";
 
 export interface NotificationEventMetadata {
   orderId?: string;
@@ -110,6 +118,12 @@ const NOTIFICATION_STORED_AS = {
   STALL_FINAL_WARNING: "INACTIVITY_WARNING",
   ORDER_AUTO_RELEASED: "BOOSTER_REMOVED",
   ORDER_PAID_ADMIN: "PAYMENT_SUCCEEDED",
+  AFFILIATE_COMMISSION: "EARNING_AVAILABLE",
+  AFFILIATE_PAYOUT: "PAYOUT_UPDATED",
+  AFFILIATE_RATES: "EARNING_AVAILABLE",
+  AFFILIATE_REFUSED: "PAYOUT_UPDATED",
+  AFFILIATE_WARNING: "FINANCE_ALERT",
+  AFFILIATE_APPLICATION: "FINANCE_ALERT",
 } as const;
 
 /** Event types that exist as database NotificationType values. */
@@ -177,6 +191,12 @@ export const NOTIFICATION_TITLES: Record<NotificationEventType, string> = {
   STALL_FINAL_WARNING: "Order Taken Back In 1 Hour",
   ORDER_AUTO_RELEASED: "Order Taken Back",
   ORDER_PAID_ADMIN: "New Purchase",
+  AFFILIATE_COMMISSION: "New Commission",
+  AFFILIATE_PAYOUT: "Affiliate Payout",
+  AFFILIATE_RATES: "Commission Rates Changed",
+  AFFILIATE_REFUSED: "Commission Cancelled",
+  AFFILIATE_WARNING: "Suspicious Affiliate Order",
+  AFFILIATE_APPLICATION: "New Affiliate Application",
 };
 
 export const NOTIFICATION_MESSAGES: Record<NotificationEventType, (metadata?: NotificationEventMetadata) => string> = {
@@ -274,6 +294,15 @@ export const NOTIFICATION_MESSAGES: Record<NotificationEventType, (metadata?: No
           ? `Your booster was inactive, so order #${ref(meta)} is back on the marketplace and a new booster will take it shortly.`
           : `Your booster was inactive, so we took order #${ref(meta)} back. Our team will assign a new booster and keep your progress.`
         : `Order #${ref(meta)} was taken back from its booster after ${String(meta?.hours ?? 24)} hours without activity (${meta?.toPool ? "back in the pool" : "moved to draft for review"}). Fine: ${String(meta?.fine ?? "none")}.${meta?.blocked ? " The booster can no longer take new orders: lift it on their admin page." : ""}`,
+  AFFILIATE_COMMISSION: (meta) => `You earned ${String(meta?.amount ?? "commission")} from a completed order. It can be paid from ${String(meta?.availableOn ?? "")}.`,
+  AFFILIATE_RATES: (meta) => `Your commission is now ${String(meta?.first ?? "")}% on first orders and ${String(meta?.repeat ?? "")}% on later orders, for orders completed from now on.`,
+  AFFILIATE_REFUSED: (meta) => `${String(meta?.amount ?? "Commission")} was cancelled because it does not follow the affiliate rules. Contact support if you disagree.`,
+  AFFILIATE_WARNING: (meta) => `A customer brought by ${String(meta?.affiliate ?? "an affiliate")} looks like a second account. Check it in Admin, Finance, Affiliates.`,
+  AFFILIATE_APPLICATION: (meta) => `${String(meta?.name ?? "Someone")} applied to become an affiliate. Decide in Admin, Finance, Affiliates.`,
+  AFFILIATE_PAYOUT: (meta) =>
+    meta?.cancelled
+      ? `Your payout of ${String(meta?.amount ?? "")} was cancelled and is back in your balance.`
+      : `We sent you ${String(meta?.amount ?? "a payout")}. Reference: ${String(meta?.reference ?? "")}.`,
   ORDER_PAID_ADMIN: (meta) =>
     `Order #${ref(meta)} was just paid${meta?.amountLabel ? `: ${String(meta.amountLabel)}` : ""}${meta?.service ? ` (${String(meta.service)})` : ""}.`,
 };

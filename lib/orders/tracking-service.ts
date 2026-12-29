@@ -117,5 +117,6 @@ export async function getOrderTrackingDetails(orderId: string, userId: string, r
     const assigned = order.assignments.some((a) => a.boosterId === userId);
     if (!assigned) return null;
   }
+  if (role !== "ADMIN" && role !== "CUSTOMER" && role !== "BOOSTER") return null;
   return order;
 }

@@ -48,6 +48,10 @@ export type OutboxMessage =
   | { type: "EMAIL_BOOSTER_STALL"; payload: import("@/lib/email/booster-stall").StallEmailPayload }
   /** Customer: booster started, progress posted, order completed (lib/email/order-update.ts). */
   | { type: "EMAIL_ORDER_UPDATE"; payload: { orderId: string; kind: import("@/lib/email/order-update").OrderUpdateKind } }
+  /** Affiliate: commission earned, payout sent or cancelled (lib/email/affiliate.ts). */
+  | { type: "EMAIL_AFFILIATE"; payload: import("@/lib/email/affiliate").AffiliateEmailPayload }
+  /** Look for signs of a second account on a referred order (lib/affiliates/warnings.ts). */
+  | { type: "AFFILIATE_CHECK"; payload: { orderId: string } }
   /** One email of an admin marketing campaign (lib/email/marketing.ts). Sent in its own, slower batch. */
   | { type: "EMAIL_MARKETING"; payload: { campaignId: string; userId: string } | { campaignId: string; email: string } };
 
@@ -107,6 +111,14 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
     const { sendOrderUpdateEmail } = await import("@/lib/email/order-update");
     await sendOrderUpdateEmail(p);
   }) as Handler,
+  EMAIL_AFFILIATE: (async (p: import("@/lib/email/affiliate").AffiliateEmailPayload) => {
+    const { sendAffiliateEmail } = await import("@/lib/email/affiliate");
+    await sendAffiliateEmail(p);
+  }) as Handler,
+  AFFILIATE_CHECK: (async (p: { orderId: string }) => {
+    const { checkAffiliateOrder } = await import("@/lib/affiliates/warnings");
+    await checkAffiliateOrder(p.orderId);
+  }) as Handler,
   EMAIL_MARKETING: (async (p: import("@/lib/email/marketing").MarketingEmailPayload) => {
     const { sendMarketingEmail } = await import("@/lib/email/marketing");
     await sendMarketingEmail(p);
@@ -162,8 +174,9 @@ const handlers: Record<OutboxMessage["type"], Handler> = {
     await prisma.$transaction(async (tx) => {
       await tx.payment.update({
         where: { id: payment.id },
-        data: { stripeFeeAmount: fee, stripeChargeId: payment.stripeChargeId ?? charge.id },
+        data: { stripeFeeAmount: fee, stripeChargeId: payment.stripeChargeId ?? charge.id, cardFingerprint: charge.payment_method_details?.card?.fingerprint ?? null },
       });
+      await enqueueOutbox(tx, [{ type: "AFFILIATE_CHECK", dedupeKey: `affiliate-check:${payment.id}`, payload: { orderId: payment.orderId } }]);
       // Processing fees are a platform cost; they never reduce booster earnings.
       await postLedger(tx, [
         {

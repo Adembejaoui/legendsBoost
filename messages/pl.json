@@ -34,7 +34,8 @@
     "support": "Wsparcie już wkrótce",
     "riot": "LegendsBoost nie jest wspierany przez Riot Games i nie odzwierciedla poglądów ani opinii Riot Games ani żadnej osoby oficjalnie zaangażowanej w tworzenie lub zarządzanie własnością Riot Games. Riot Games i wszystkie powiązane własności są znakami towarowymi lub zastrzeżonymi znakami towarowymi Riot Games, Inc.",
     "blog": "Blog",
-    "about": "O nas"
+    "about": "O nas",
+    "becomeAffiliate": "Zostań partnerem"
   },
   "Home": {
     "hero": {
@@ -98,7 +99,7 @@
   },
   "CookieNotice": {
     "region": "Informacja o plikach cookie",
-    "text": "Używamy plików cookie niezbędnych do działania strony (logowanie, płatność, język i waluta). Za Twoją zgodą używamy też Google Analytics i Microsoft Clarity, aby zobaczyć, jak korzystasz ze strony. Czat na żywo (tawk.to) ładuje się na każdej stronie i ustawia własne pliki cookie.",
+    "text": "Używamy plików cookie niezbędnych do działania strony (logowanie, płatność, język i waluta). Za Twoją zgodą używamy też Google Analytics i Microsoft Clarity, aby zobaczyć, jak korzystasz ze strony. Pozwala nam to też zapamiętać, który partner Cię do nas skierował. Czat na żywo (tawk.to) ładuje się na każdej stronie i ustawia własne pliki cookie.",
     "privacy": "Prywatność",
     "accept": "Akceptuję",
     "reject": "Odrzucam",
@@ -1260,5 +1261,34 @@
     "errPick": "Wybierz co najmniej jedną opcję",
     "errConduct": "Musisz zaakceptować kodeks postępowania",
     "errAccurate": "Musisz potwierdzić, że Twoje informacje są prawdziwe"
+  },
+  "BecomeAffiliate": {
+    "metaTitle": "Zostań partnerem: zarabiaj z LegendsBoost",
+    "metaDescription": "Udostępniaj swój link lub kod i otrzymuj prowizję od nowych klientów, których przyprowadzisz do LegendsBoost. Wyślij zgłoszenie w kilka minut.",
+    "eyebrow": "Zostań partnerem",
+    "title": "Zarabiaj, polecając LegendsBoost",
+    "intro": "Streamujesz, tworzysz filmy lub prowadzisz społeczność graczy? Udostępniaj swój link lub kod i otrzymuj część tego, co płacą nowi klienci, których przyprowadzisz.",
+    "howTitle": "Jak zarabiasz",
+    "how1": "Otrzymujesz {first}% wartości pierwszego zamówienia nowego klienta.",
+    "how2": "Otrzymujesz też {repeat}% jego kolejnych zamówień przez {days} dni.",
+    "how3": "Prowizja odblokowuje się {hold} dni po ukończeniu zamówienia. Jeśli klient otrzyma zwrot pieniędzy, prowizja jest cofana.",
+    "how4": "Płacimy przez PayPal, przelewem bankowym (IBAN) lub w kryptowalutach, od {min}.",
+    "nextTitle": "Co dalej",
+    "nextText": "Nasz zespół czyta każde zgłoszenie. Jeśli cię przyjmiemy, dostaniesz e-mail, aby otworzyć własny panel z linkiem, kliknięciami, prowizją i wypłatami.",
+    "formTitle": "Wyślij zgłoszenie",
+    "name": "Twoje imię lub nazwa kanału",
+    "email": "E-mail",
+    "emailNote": "Użyj adresu e-mail bez zamówień w LegendsBoost: konta partnerskie nie mogą składać zamówień.",
+    "channel": "Link do twojego kanału lub społeczności",
+    "message": "Opowiedz nam o swoich odbiorcach",
+    "messageHint": "Co najmniej 20 znaków: co tworzysz, ile osób cię obserwuje i w jakie gry grają.",
+    "rules": "Wysyłając zgłoszenie, zgadzasz się przestrzegać <rules>zasad dla partnerów</rules>.",
+    "submit": "Wyślij zgłoszenie",
+    "sending": "Wysyłanie…",
+    "done": "Dziękujemy, otrzymaliśmy twoje zgłoszenie. Odpowiemy e-mailem.",
+    "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+    "tooMany": "Zbyt wiele zgłoszeń z tej sieci. Spróbuj ponownie później.",
+    "invalid": "Sprawdź pola: e-mail, link i co najmniej 20 znaków o twoich odbiorcach.",
+    "closed": "Zgłoszenia są obecnie zamknięte."
   }
 }

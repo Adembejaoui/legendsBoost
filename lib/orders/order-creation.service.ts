@@ -12,6 +12,7 @@
  */
 import { createHash } from "node:crypto";
 import { CashbackError, reserveCashback } from "@/lib/cashback/service";
+import { attributeOrder } from "@/lib/affiliates/service";
 import { RISK_DISCLOSURE_VERSION } from "./risk-disclosure";
 import prisma from "@/lib/prisma";
 import { Prisma } from "@/app/generated/prisma/client";
@@ -150,6 +151,9 @@ export async function createOrderForCustomer(customerId: string, request: OrderR
       // Cashback (2026-11-24): reserved under the customer lock; refused if
       // the balance dropped since the quote (the price would differ).
       await reserveCashback(tx, { userId: customerId, orderId: created.id, currency: quote.currency, amount: quote.cashbackAmount });
+      // Affiliate (2026-12-29): a typed code counts even when the automatic
+      // discount was bigger and replaced it (coupon.superseded).
+      await attributeOrder(tx, { orderId: created.id, customerId, ref: request.ref, couponId: server.coupon?.couponId });
       await tx.orderEvent.create({
         data: {
           orderId: created.id,

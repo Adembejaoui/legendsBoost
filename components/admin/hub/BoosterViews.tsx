@@ -232,6 +232,7 @@ export async function UsersView({ q, role }: { q?: string; role?: string }) {
           <option value="">All roles</option>
           <option value="CUSTOMER">Customers</option>
           <option value="BOOSTER">Boosters</option>
+          <option value="AFFILIATE">Affiliates</option>
           <option value="ADMIN">Admins</option>
         </select>
         <button type="submit" className="rounded-md bg-white/10 px-3 py-1.5 text-sm">

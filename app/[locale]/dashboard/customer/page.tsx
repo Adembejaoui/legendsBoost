@@ -70,12 +70,12 @@ export default async function CustomerDashboardPage({
   if (user.role !== "CUSTOMER") {
     devLogRedirect({
       from: "/dashboard/customer",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for customer dashboard",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
 
   const sp = await searchParams;

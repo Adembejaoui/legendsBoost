@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
-import { devLogRedirect } from "@/lib/dashboard/role-routing";
+import { devLogRedirect, getRoleHomePath } from "@/lib/dashboard/role-routing";
 import ProfileClient from "./ProfileClient";
 import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { ChangePasswordCard } from "@/components/account/ChangePasswordCard";
@@ -55,12 +55,12 @@ export default async function ProfilePage() {
   if (user.role !== "BOOSTER") {
     devLogRedirect({
       from: "/dashboard/booster/profile",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for booster profile",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
 
   const rows = ctx.boosterProfile

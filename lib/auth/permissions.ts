@@ -1,9 +1,10 @@
-export type UserRole = "ADMIN" | "BOOSTER" | "CUSTOMER";
+export type UserRole = "ADMIN" | "BOOSTER" | "CUSTOMER" | "AFFILIATE";
 
 export const ROLES = {
   ADMIN: "ADMIN",
   BOOSTER: "BOOSTER",
   CUSTOMER: "CUSTOMER",
+  AFFILIATE: "AFFILIATE",
 } as const;
 
 export function isAdmin(role: string | null | undefined): boolean {

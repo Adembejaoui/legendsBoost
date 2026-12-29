@@ -47,12 +47,12 @@ export default async function BecomeBoosterPage() {
   if (user.role !== "CUSTOMER") {
     devLogRedirect({
       from: "/dashboard/customer/become-booster",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for booster application page",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
 
   if (hasBoosterAccess(ctx.boosterProfile?.verificationStatus)) {

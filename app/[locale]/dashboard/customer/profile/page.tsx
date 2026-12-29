@@ -47,12 +47,12 @@ export default async function CustomerProfilePage() {
   if (user.role !== "CUSTOMER") {
     devLogRedirect({
       from: "/dashboard/customer/profile",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for customer profile",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
 
   const accounts = await prisma.account.findMany({

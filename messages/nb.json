@@ -34,7 +34,8 @@
     "support": "Kundestøtte kommer snart",
     "riot": "LegendsBoost er ikke godkjent av Riot Games og gjenspeiler ikke synspunktene til Riot Games eller noen som offisielt er involvert i å produsere eller forvalte Riot Games' eiendeler. Riot Games og alle tilknyttede eiendeler er varemerker eller registrerte varemerker som tilhører Riot Games, Inc.",
     "blog": "Blogg",
-    "about": "Om oss"
+    "about": "Om oss",
+    "becomeAffiliate": "Bli affiliate"
   },
   "Home": {
     "hero": {
@@ -98,7 +99,7 @@
   },
   "CookieNotice": {
     "region": "Informasjon om informasjonskapsler",
-    "text": "Vi bruker informasjonskapsler som nettstedet trenger for å fungere (innlogging, betaling, språk og valuta). Med ditt samtykke bruker vi også Google Analytics og Microsoft Clarity for å se hvordan nettstedet brukes. Livechatten (tawk.to) lastes på hver side og setter egne informasjonskapsler.",
+    "text": "Vi bruker informasjonskapsler som nettstedet trenger for å fungere (innlogging, betaling, språk og valuta). Med ditt samtykke bruker vi også Google Analytics og Microsoft Clarity for å se hvordan nettstedet brukes. Det lar oss også huske hvilken partner som sendte deg hit. Livechatten (tawk.to) lastes på hver side og setter egne informasjonskapsler.",
     "privacy": "Personvern",
     "accept": "Godta",
     "reject": "Avvis",
@@ -1260,5 +1261,34 @@
     "errPick": "Velg minst ett alternativ",
     "errConduct": "Du må godta retningslinjene for oppførsel",
     "errAccurate": "Du må bekrefte at opplysningene er riktige"
+  },
+  "BecomeAffiliate": {
+    "metaTitle": "Bli affiliate: tjen penger med LegendsBoost",
+    "metaDescription": "Del lenken eller koden din og få provisjon på nye kunder du tar med til LegendsBoost. Send søknaden på noen minutter.",
+    "eyebrow": "Bli affiliate",
+    "title": "Tjen penger på å dele LegendsBoost",
+    "intro": "Strømmer du, lager du videoer eller driver du et spillfellesskap? Del lenken eller koden din og få en del av det de nye kundene dine betaler.",
+    "howTitle": "Slik tjener du",
+    "how1": "Du får {first} % av den første bestillingen til en ny kunde.",
+    "how2": "Du får også {repeat} % av kundens andre bestillinger i {days} dager.",
+    "how3": "Provisjonen låses opp {hold} dager etter at bestillingen er fullført. Hvis kunden får pengene tilbake, trekkes den tilbake.",
+    "how4": "Vi betaler med PayPal, bankoverføring (IBAN) eller krypto, fra {min}.",
+    "nextTitle": "Hva skjer videre",
+    "nextText": "Teamet vårt leser alle søknader. Hvis vi godtar deg, får du en e-post for å åpne ditt eget dashbord med lenke, klikk, provisjon og utbetalinger.",
+    "formTitle": "Send søknaden din",
+    "name": "Navnet ditt eller kanalnavnet",
+    "email": "E-post",
+    "emailNote": "Bruk en e-post uten LegendsBoost-bestillinger: affiliatekontoer kan ikke bestille.",
+    "channel": "Lenke til kanalen eller fellesskapet ditt",
+    "message": "Fortell oss om publikummet ditt",
+    "messageHint": "Minst 20 tegn: hva du lager, hvor mange som følger deg og hvilke spill de spiller.",
+    "rules": "Ved å søke godtar du å følge <rules>affiliatereglene</rules>.",
+    "submit": "Send søknad",
+    "sending": "Sender…",
+    "done": "Takk, vi har mottatt søknaden din. Vi svarer på e-post.",
+    "error": "Søknaden kunne ikke sendes. Prøv igjen.",
+    "tooMany": "For mange søknader fra dette nettverket. Prøv igjen senere.",
+    "invalid": "Sjekk feltene: e-post, lenke og minst 20 tegn om publikummet ditt.",
+    "closed": "Søknader er stengt akkurat nå."
   }
 }

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
-import { devLogRedirect } from "@/lib/dashboard/role-routing";
+import { devLogRedirect, getRoleHomePath } from "@/lib/dashboard/role-routing";
 import { boosterFinance } from "@/lib/finance/queries";
 import { BoosterEarnings } from "@/components/finance/BoosterEarnings";
 import { PayoutMethodCard } from "@/components/finance/PayoutMethodCard";
@@ -47,12 +47,12 @@ export default async function CashoutPage() {
   if (user.role !== "BOOSTER") {
     devLogRedirect({
       from: "/dashboard/booster/cashout",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for cashout",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
   if (!ctx.boosterProfile || !hasBoosterAccess(ctx.boosterProfile.verificationStatus)) {
     devLogRedirect({

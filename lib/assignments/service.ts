@@ -23,6 +23,7 @@
  */
 import prisma from "@/lib/prisma";
 import { earnCashbackOnCompletion } from "@/lib/cashback/service";
+import { earnAffiliateOnCompletion } from "@/lib/affiliates/service";
 import { logger } from "@/lib/logger";
 import { getConfigIn } from "@/lib/config";
 import {
@@ -589,6 +590,8 @@ export async function completeOrderInTx(
   await allocateOnCompletion(tx, p.orderId, p.assignmentId);
   // Customer cashback (2026-11-24), once per order.
   await earnCashbackOnCompletion(tx, p.orderId, completedAt);
+  // Affiliate commission (2026-12-29); after cashback, which lowers what the platform keeps.
+  await earnAffiliateOnCompletion(tx, p.orderId, completedAt);
   return { updated, completedAt };
 }
 

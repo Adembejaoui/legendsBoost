@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
-import { devLogRedirect } from "@/lib/dashboard/role-routing";
+import { devLogRedirect, getRoleHomePath } from "@/lib/dashboard/role-routing";
 import AvailableOrdersClient from "./AvailableOrdersClient";
 import { hasBoosterAccess } from "@/lib/boosters/status";
 
@@ -42,12 +42,12 @@ export default async function AvailableOrdersPage() {
   if (user.role !== "BOOSTER") {
     devLogRedirect({
       from: "/dashboard/booster/available-orders",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for available orders",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
   if (!ctx.boosterProfile || !hasBoosterAccess(ctx.boosterProfile.verificationStatus)) {
     devLogRedirect({

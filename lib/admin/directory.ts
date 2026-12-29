@@ -4,6 +4,7 @@
  * board. Read-only; actions stay on the existing pages and routes.
  */
 import prisma from "@/lib/prisma";
+import { ROLES, type UserRole } from "@/lib/auth/permissions";
 import type { Prisma } from "@/app/generated/prisma/client";
 import { ACTIVE_ASSIGNMENT_STATUSES } from "@/lib/assignments/types";
 import { STRIKE_WINDOW_DAYS } from "@/lib/boosters/discipline";
@@ -12,7 +13,7 @@ export async function listUsers(opts: { q?: string; role?: string; take?: number
   const q = opts.q?.trim();
   const where: Prisma.UserWhereInput = {
     ...(q ? { OR: [{ email: { contains: q, mode: "insensitive" } }, { name: { contains: q, mode: "insensitive" } }, { id: q }] } : {}),
-    ...(opts.role && ["ADMIN", "BOOSTER", "CUSTOMER"].includes(opts.role) ? { role: opts.role as "ADMIN" | "BOOSTER" | "CUSTOMER" } : {}),
+    ...(opts.role && opts.role in ROLES ? { role: opts.role as UserRole } : {}),
   };
   return prisma.user.findMany({
     where,

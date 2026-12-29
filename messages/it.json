@@ -34,7 +34,8 @@
     "support": "Assistenza in arrivo",
     "riot": "LegendsBoost non è approvato da Riot Games e non riflette le opinioni di Riot Games o di chiunque sia ufficialmente coinvolto nella produzione o gestione delle proprietà di Riot Games. Riot Games e tutte le proprietà associate sono marchi o marchi registrati di Riot Games, Inc.",
     "blog": "Blog",
-    "about": "Chi siamo"
+    "about": "Chi siamo",
+    "becomeAffiliate": "Diventa affiliato"
   },
   "Home": {
     "hero": {
@@ -98,7 +99,7 @@
   },
   "CookieNotice": {
     "region": "Avviso sui cookie",
-    "text": "Usiamo i cookie necessari al funzionamento del sito (accesso, pagamento, lingua e valuta). Con il tuo consenso usiamo anche Google Analytics e Microsoft Clarity per capire come viene usato il sito. La chat dal vivo (tawk.to) si carica su ogni pagina e usa i propri cookie.",
+    "text": "Usiamo i cookie necessari al funzionamento del sito (accesso, pagamento, lingua e valuta). Con il tuo consenso usiamo anche Google Analytics e Microsoft Clarity per capire come viene usato il sito. Ci permette anche di ricordare quale partner ti ha inviato. La chat dal vivo (tawk.to) si carica su ogni pagina e usa i propri cookie.",
     "privacy": "Privacy",
     "accept": "Accetta",
     "reject": "Rifiuta",
@@ -1260,5 +1261,34 @@
     "errPick": "Seleziona almeno un’opzione",
     "errConduct": "Devi accettare il codice di condotta",
     "errAccurate": "Devi confermare che le informazioni sono corrette"
+  },
+  "BecomeAffiliate": {
+    "metaTitle": "Diventa affiliato: guadagna con LegendsBoost",
+    "metaDescription": "Condividi il tuo link o codice e guadagna una commissione sui nuovi clienti che porti a LegendsBoost. Invia la candidatura in pochi minuti.",
+    "eyebrow": "Diventa affiliato",
+    "title": "Guadagna condividendo LegendsBoost",
+    "intro": "Fai streaming, video o gestisci una community di gioco? Condividi il tuo link o codice e ricevi una parte di quanto pagano i nuovi clienti che porti.",
+    "howTitle": "Come guadagni",
+    "how1": "Ricevi il {first}% del primo ordine di un nuovo cliente.",
+    "how2": "Ricevi anche il {repeat}% dei suoi altri ordini per {days} giorni.",
+    "how3": "La commissione si sblocca {hold} giorni dopo il completamento dell'ordine. Se il cliente viene rimborsato, viene ritirata.",
+    "how4": "Ti paghiamo con PayPal, bonifico bancario (IBAN) o cripto, a partire da {min}.",
+    "nextTitle": "Cosa succede dopo",
+    "nextText": "Il nostro team legge ogni candidatura. Se ti accettiamo, ricevi un'e-mail per aprire la tua dashboard, con link, clic, commissioni e pagamenti.",
+    "formTitle": "Invia la tua candidatura",
+    "name": "Il tuo nome o quello del canale",
+    "email": "E-mail",
+    "emailNote": "Usa un'e-mail senza ordini LegendsBoost: gli account affiliati non possono ordinare.",
+    "channel": "Link al tuo canale o alla tua community",
+    "message": "Parlaci del tuo pubblico",
+    "messageHint": "Almeno 20 caratteri: cosa fai, quante persone ti seguono e a quali giochi giocano.",
+    "rules": "Inviando la candidatura accetti di rispettare le <rules>regole di affiliazione</rules>.",
+    "submit": "Invia candidatura",
+    "sending": "Invio…",
+    "done": "Grazie, abbiamo ricevuto la tua candidatura. Ti risponderemo via e-mail.",
+    "error": "Non è stato possibile inviare la candidatura. Riprova.",
+    "tooMany": "Troppe candidature da questa rete. Riprova più tardi.",
+    "invalid": "Controlla i campi: e-mail, link e almeno 20 caratteri sul tuo pubblico.",
+    "closed": "Le candidature sono chiuse al momento."
   }
 }

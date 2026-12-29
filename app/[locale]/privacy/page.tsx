@@ -26,8 +26,15 @@ export default function PrivacyPage() {
       <p>
         With your consent, we use Google Analytics and Microsoft Clarity (loaded through Google Tag Manager) to see how
         visitors use the site, for example which pages they open and where they click. They set their own cookies only
-        after you choose Accept in the cookie banner. You can change your choice at any time with Cookie settings at the
+        after you choose Accept in the cookie banner. If you came through a partner&apos;s link, Accept also lets us remember
+        that partner in your browser for 30 days, so we can pay them if you order. You can change your choice at any time with Cookie settings at the
         bottom of every page.
+      </p>
+      <p>
+        To stop fake orders in our affiliate program, we compare orders that came through an affiliate: the game account, the
+        email address and an anonymous code from Stripe that shows if the same card was used. We never see or store your card
+        number. If you apply to become an affiliate, we use what you send us to answer you, and delete refused applications
+        after about six months.
       </p>
     </PlaceholderPage>
   );

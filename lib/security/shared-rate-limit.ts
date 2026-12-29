@@ -129,6 +129,8 @@ export const LIMITS = {
   cancellationRequestPerUser: { max: 5, windowSec: 60 * 60 },
   sessionPerUser: { max: 30, windowSec: 60 * 60 },
   accountDeletionPerUser: { max: 3, windowSec: 60 * 60 },
+  affiliateApplyPerIp: { max: 3, windowSec: 60 * 60 },
+  affiliateClickPerIp: { max: 20, windowSec: 60 * 60 },
   // Production audit: limits that must hold across server instances
   // (they protect the Riot API budget and public endpoints).
   quotePerClient: { max: 60, windowSec: 60 },

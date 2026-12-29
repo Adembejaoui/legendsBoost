@@ -9,13 +9,14 @@ const btn = "rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-50";
 type MethodType = "PAYPAL" | "IBAN" | "CRYPTO";
 
 export interface PayoutReadiness {
-  kycStatus: string;
+  /** Boosters only: affiliates need no identity check. */
+  kycStatus?: string;
   method: { type: string; hint: string; setAt: string; lockedUntil: string | null } | null;
 }
 
 /**
- * Booster: payout requirements (verified identity, saved payout method) and
- * the payout method form. Details are sent once and stored encrypted; only a
+ * Boosters and affiliates: what is still needed before a payout, and the
+ * payout method form. Details are sent once and stored encrypted; only a
  * masked hint is ever shown again.
  */
 export function PayoutMethodCard({ readiness }: { readiness: PayoutReadiness }) {
@@ -64,11 +65,13 @@ export function PayoutMethodCard({ readiness }: { readiness: PayoutReadiness }) 
 
   return (
     <section className="mb-6 space-y-3 rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-white">
-      <h2 className="font-semibold">Before you can request a payout</h2>
+      <h2 className="font-semibold">{kycStatus === undefined ? "Where we pay you" : "Before you can request a payout"}</h2>
       <ul className="space-y-1">
-        <li className={kycStatus === "VERIFIED" ? "text-emerald-300" : "text-amber-300"}>
-          {kycStatus === "VERIFIED" ? "✓ Identity verified" : "• Verify your identity (Profile → Identity verification)"}
-        </li>
+        {kycStatus === undefined ? null : (
+          <li className={kycStatus === "VERIFIED" ? "text-emerald-300" : "text-amber-300"}>
+            {kycStatus === "VERIFIED" ? "✓ Identity verified" : "• Verify your identity (Profile → Identity verification)"}
+          </li>
+        )}
         <li className={method && !method.lockedUntil ? "text-emerald-300" : "text-amber-300"}>{methodLine}</li>
       </ul>
 
@@ -128,8 +131,8 @@ export function PayoutMethodCard({ readiness }: { readiness: PayoutReadiness }) 
   );
 }
 
-/** Admin: show the payout details copied on a payout (audited reveal). */
-export function RevealPayoutMethod({ payoutId, hint }: { payoutId: string; hint: string | null }) {
+/** Admin: show payout details (audited reveal): `url` answers { details }. */
+export function RevealPayoutMethod({ url, hint }: { url: string; hint: string | null }) {
   const [details, setDetails] = useState<Record<string, string> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -139,7 +142,7 @@ export function RevealPayoutMethod({ payoutId, hint }: { payoutId: string; hint:
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/admin/finance/payouts/${payoutId}/method`, { method: "POST", cache: "no-store" });
+      const res = await fetch(url, { method: "POST", cache: "no-store" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data as { error?: string }).error ?? "Could not load");
       setDetails((data as { details: Record<string, string> }).details);

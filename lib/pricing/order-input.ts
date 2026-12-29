@@ -38,6 +38,8 @@ export const orderRequestSchema = z
       .max(32)
       .regex(/^[A-Za-z0-9_-]+$/, "Invalid discount code")
       .optional(),
+    /** Affiliate link the visitor came through (lib/affiliates). A bad value never blocks an order. */
+    ref: z.string().max(64).optional().catch(undefined),
     championsRoles: z
       .object({
         /** [main role, secondary role] (client 2026-11-24): at most two, never the same. */

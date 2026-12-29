@@ -5,22 +5,24 @@
  */
 import { NextResponse } from "next/server";
 import { getSessionUser, type SessionUser } from "@/lib/auth/guards";
+import type { UserRole } from "@/lib/auth/permissions";
 import { PayoutError } from "./payouts";
 import { EarningError } from "./earnings";
 import { RefundError } from "./refunds";
 import { PricingAdminError } from "@/lib/pricing/admin.service";
 import { CheckoutError } from "@/lib/payments/checkout.service";
+import { AffiliateError } from "@/lib/affiliates/service";
 
 type Guard = { ok: true; user: SessionUser } | { ok: false; response: NextResponse };
 
-export async function requireRole(role: "ADMIN" | "BOOSTER" | "CUSTOMER"): Promise<Guard> {
+export async function requireRole(role: UserRole): Promise<Guard> {
   const user = await getSessionUser();
   if (!user) return { ok: false, response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
   if (user.role !== role) return { ok: false, response: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
   return { ok: true, user };
 }
 
-const DOMAIN_ERRORS = [PayoutError, EarningError, RefundError, PricingAdminError, CheckoutError];
+const DOMAIN_ERRORS = [PayoutError, EarningError, RefundError, PricingAdminError, CheckoutError, AffiliateError];
 
 export function financeErrorResponse(e: unknown, fallback = "An unexpected error occurred.") {
   for (const E of DOMAIN_ERRORS) {

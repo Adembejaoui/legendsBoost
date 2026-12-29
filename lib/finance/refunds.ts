@@ -10,6 +10,7 @@
  */
 import prisma from "@/lib/prisma";
 import { cashbackOnReversal } from "@/lib/cashback/service";
+import { affiliateOnReversal } from "@/lib/affiliates/service";
 import type { Prisma } from "@/app/generated/prisma/client";
 import { cumulativeShare } from "@/lib/money";
 import { getStripe, safeErrorMessage, StripeConfigError } from "@/lib/stripe/server";
@@ -117,6 +118,15 @@ export async function postReversal(
   // Cashback (2026-11-24): earned cashback taken back, used cashback given back (refunds).
   await cashbackOnReversal(tx, {
     kind: input.kind,
+    orderId: payment.orderId,
+    amount: input.amount,
+    before,
+    paidTotal: snapshot.totalAmount,
+    keyPrefix: input.keyPrefix,
+    refundId: input.refundId ?? null,
+  });
+  // Affiliate commission (2026-12-29) taken back in proportion.
+  await affiliateOnReversal(tx, {
     orderId: payment.orderId,
     amount: input.amount,
     before,

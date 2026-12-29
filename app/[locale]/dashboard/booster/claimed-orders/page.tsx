@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
-import { devLogRedirect } from "@/lib/dashboard/role-routing";
+import { devLogRedirect, getRoleHomePath } from "@/lib/dashboard/role-routing";
 import { display } from "@/lib/fonts";
 import ClaimedOrdersClient from "./ClaimedOrdersClient";
 import { hasBoosterAccess } from "@/lib/boosters/status";
@@ -43,12 +43,12 @@ export default async function ClaimedOrdersPage() {
   if (user.role !== "BOOSTER") {
     devLogRedirect({
       from: "/dashboard/booster/claimed-orders",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for claimed orders",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
   if (!ctx.boosterProfile || !hasBoosterAccess(ctx.boosterProfile.verificationStatus)) {
     devLogRedirect({

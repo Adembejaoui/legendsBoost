@@ -21,7 +21,9 @@ export type LedgerAccountName =
   | "BOOSTER_PAYOUTS"
   | "STRIPE_FEES"
   | "DISPUTE_LOSSES"
-  | "CUSTOMER_CREDIT";
+  | "CUSTOMER_CREDIT"
+  | "AFFILIATE_PAYABLE"
+  | "AFFILIATE_PAYOUTS";
 
 export type LedgerTransactionType =
   | "CUSTOMER_PAYMENT"
@@ -45,7 +47,11 @@ export type LedgerTransactionType =
   | "CASHBACK_EXPIRED"
   | "CASHBACK_REVERSED"
   | "CASHBACK_RETURNED"
-  | "CASHBACK_ADJUSTED";
+  | "CASHBACK_ADJUSTED"
+  | "AFFILIATE_COMMISSION"
+  | "AFFILIATE_COMMISSION_REVERSED"
+  | "AFFILIATE_PAYOUT"
+  | "AFFILIATE_PAYOUT_VOIDED";
 
 export interface Posting {
   type: LedgerTransactionType;

@@ -4,7 +4,7 @@ import { getDashboardContext } from "@/lib/dashboard/get-dashboard-context";
 import { getBoosterAssignments } from "@/lib/assignments/service";
 import { LiveRefresh } from "@/components/realtime/LiveRefresh";
 import { poolChannel } from "@/lib/realtime/channel-names";
-import { devLogRedirect } from "@/lib/dashboard/role-routing";
+import { devLogRedirect, getRoleHomePath } from "@/lib/dashboard/role-routing";
 import { hasBoosterAccess } from "@/lib/boosters/status";
 import { boosterBalances } from "@/lib/finance/queries";
 import { formatMoney } from "@/lib/money";
@@ -105,12 +105,12 @@ export default async function BoosterDashboardPage() {
   if (user.role !== "BOOSTER") {
     devLogRedirect({
       from: "/dashboard/booster",
-      to: "/login",
+      to: getRoleHomePath(user.role),
       databaseRole: user.role,
       boosterStatus,
       reason: "Unauthorized role for booster dashboard",
     });
-    redirect("/login");
+    redirect(getRoleHomePath(user.role));
   }
 
   if (!boosterProfile || !hasBoosterAccess(boosterProfile.verificationStatus)) {

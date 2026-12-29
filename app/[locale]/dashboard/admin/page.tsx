@@ -16,6 +16,8 @@ import {
   DisputesSection, EarningsToReleaseSection, EarningsToSplitSection, FinanceTiles, PaymentsToReviewSection, PayoutRequestsSection,
   ProcessingProblemsSection, RecentPaymentsSection,
 } from "@/components/admin/hub/FinanceQueues";
+import { AffiliateApplicationsSection, AffiliateWarningsSection } from "@/components/admin/hub/AffiliateQueues";
+import { AffiliatesView } from "@/components/admin/hub/AffiliatesView";
 import { CashbackView, CouponsView, LedgerView, PricingView } from "@/components/admin/hub/FinanceViews";
 import { ChatFlagsSection, TicketsWaitingSection } from "@/components/admin/hub/SupportViews";
 import { BlogListView, SettingsView } from "@/components/admin/hub/ContentViews";
@@ -64,6 +66,7 @@ function views(tab: AdminTab, c: AdminQueueCounts): [string, string, number?][] 
         ["ledger", "Ledger"],
         ["coupons", "Discount codes"],
         ["cashback", "Cashback"],
+        ["affiliates", "Affiliates"],
         ["pricing", "Pricing & commission"],
       ];
     case "support":
@@ -118,6 +121,8 @@ function TodoTab({ c }: { c: AdminQueueCounts }) {
         <EarningsToSplitSection hideEmpty />
         <EarningsToReleaseSection hideEmpty readyOnly />
         <PaymentsToReviewSection hideEmpty />
+        <AffiliateWarningsSection hideEmpty />
+        <AffiliateApplicationsSection hideEmpty />
       </Group>
       <Group title="Support" count={t.support}>
         <TicketsWaitingSection hideEmpty />
@@ -185,6 +190,8 @@ async function TabContent({ tab, view, sp, c, topBoosters }: { tab: AdminTab; vi
       return <CouponsView />;
     case "finance:cashback":
       return <CashbackView />;
+    case "finance:affiliates":
+      return <AffiliatesView />;
     case "finance:pricing":
       return <PricingView />;
     case "support:tickets":
@@ -214,7 +221,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
     redirect("/login");
   }
   if (ctx.user.role !== "ADMIN") {
-    const to = ctx.user.role === "CUSTOMER" || ctx.user.role === "BOOSTER" ? getRoleHomePath(ctx.user.role) : "/login";
+    const to = getRoleHomePath(ctx.user.role);
     devLogRedirect({
       from: "/dashboard/admin",
       to,

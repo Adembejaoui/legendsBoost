@@ -220,7 +220,7 @@ export async function PayoutRequestsSection({ hideEmpty }: { hideEmpty?: boolean
                 {p.finesDeducted > 0 ? <div className="text-xs text-zinc-500">after {formatMoney(p.finesDeducted, p.currency)} fines</div> : null}
               </td>
               <td className={td}>
-                <RevealPayoutMethod payoutId={p.id} hint={p.methodHint} />
+                <RevealPayoutMethod url={`/api/admin/finance/payouts/${p.id}/method`} hint={p.methodHint} />
               </td>
               <td className={td}>{p.status}</td>
               <td className={td}>

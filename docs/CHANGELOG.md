@@ -2,6 +2,24 @@
 
 Build-plan work log (see `docs/BUILD_PLAN_PHASES.md`). Newest first.
 
+## 2026-12-29 · Affiliates, first version
+
+- **Before deploying:** apply migration `20261229120000_affiliates` first (`npx prisma migrate deploy`). Order creation, completion and refunds read the new tables, so the new code fails without them. The migration only adds things; the current site keeps working with it.
+- **Admin → Finance → Affiliates** (`components/admin/hub/AffiliatesView.tsx`): add an affiliate (link name, optional discount code, own rates), see clicks, paid orders, locked and payable commission, pause, record a payout already sent by hand, cancel a payout that bounced.
+- **Tracking** (`lib/affiliates`): `?ref=name` on any page, or the affiliate's code. The code wins over the link, and counts even when the automatic size discount replaced it. The link is stored in the browser (30 days) only after cookies are accepted; before that it lives in the page's memory. Cookie banner (10 languages) and privacy page say so.
+- **Commission:** on order completion, on the money actually paid: 10% of a new customer's first order, 5% of their later orders for 365 days, locked 14 days. Never more than the platform keeps on the order. Customers who already bought before, and the affiliate's own email, earn nothing.
+- **Refunds and lost disputes** take commission back in proportion; after a payout it becomes a debt taken from the next commission.
+- **Settings:** `affiliate_*` (on/off, default rates, repeat days, lock, minimum payout 50 EUR, converted for other currencies). New default rates apply to affiliates added afterwards.
+- Ledger accounts `AFFILIATE_PAYABLE` and `AFFILIATE_PAYOUTS`. "Platform margin" is now after affiliate commission.
+- **Accounts:** new role `AFFILIATE`. Only admins create affiliates (and their codes): adding one makes the sign-in account and emails an invitation to choose a password (7 days, "Send invite" sends a new one). An existing customer account is converted only if it never ordered; booster and admin emails are refused.
+- **Affiliate dashboard** (`/dashboard/affiliate`, `lib/affiliates/dashboard.ts`): link and code, clicks per day, orders, commission history, payouts, own payment details (encrypted, 48 h lock after a change), notifications, password, account deletion. No customer name, email or order number. In English, like the booster dashboard.
+- **Admin:** add or replace a code, see payment details (audited) before paying.
+- **Change commission:** Admin → Finance → Affiliates → "Change rates", for orders completed from then on. Logged, and the affiliate is told.
+- **Affiliate rules** (`components/affiliates/AffiliateRules.tsx`, public at `/affiliate-rules`): accepted at first sign-in, before the dashboard opens. No payout until they are accepted. After a real change, update `AFFILIATE_RULES_VERSION` (`lib/affiliates/rules.ts`): everyone is asked again.
+- **Suspicious orders** (`lib/affiliates/warnings.ts`): a referred customer with the same card, game account or email inbox as another customer. Only a warning: an admin chooses "Looks fine" or "Cancel commission" (takes back everything earned from that customer, and they never count again). Uses Stripe's anonymous card code, stored on `payment` from now on (`cardFingerprint`), so older payments cannot match. The privacy page says so.
+- **Emails** (`lib/email/affiliate.ts`): commission earned (can be turned off in the profile), payout sent, payout cancelled.
+- **Become an affiliate** (`/become-an-affiliate`, 10 languages, footer and sitemap): the form only sends an application. An admin accepts (same form as "New affiliate") or refuses it. Applications and warnings are listed in To do.
+
 ## 2026-12-17 · Blog editor: links
 
 - **Link button** in the blog editor: select words, then pick a page, game, service or live article (same language) from a searchable list, or type any address. With the cursor inside a link, the same button changes or removes it.

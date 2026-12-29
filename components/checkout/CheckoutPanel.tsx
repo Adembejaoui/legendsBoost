@@ -24,6 +24,7 @@
  *
  * Prices are never computed here: every amount shown comes from the server.
  */
+import { currentReferral } from '@/lib/affiliates/client'
 import type { CheckoutMode, CheckoutOption, ChampionsRolesConfig } from '@/lib/config/checkout-options'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { signIn, useSession } from 'next-auth/react'
@@ -87,6 +88,12 @@ type Phase = 'idle' | 'quoting' | 'creating' | 'paying' | 'redirecting'
 const QUOTE_DEBOUNCE_MS = 350
 // Light check only; the server validates the address properly.
 const GUEST_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/** Affiliate link the visitor came through, if any. */
+function referralField() {
+  const ref = currentReferral()
+  return ref ? { ref } : {}
+}
 
 async function requestQuote(payloadJson: string, fallbackError: string, signal?: AbortSignal): Promise<QuoteOutcome> {
   const res = await fetch('/api/orders/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payloadJson, signal })
@@ -421,6 +428,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
       body: JSON.stringify({
         ...payload,
         ...(chosenBooster ? { preferredBoosterId: chosenBooster } : {}),
+        ...referralField(),
         expectedTotal: { amount: expected.totalAmount, currency: expected.currency },
       }),
     })
@@ -439,6 +447,7 @@ export function CheckoutPanel({ game, offer, values, rankSystems, onOrderCreated
         order: {
           ...payload,
           ...(chosenBooster ? { preferredBoosterId: chosenBooster } : {}),
+          ...referralField(),
           expectedTotal: { amount: expected.totalAmount, currency: expected.currency },
         },
       }),

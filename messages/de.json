@@ -34,7 +34,8 @@
     "support": "Support folgt in Kürze",
     "riot": "LegendsBoost wird nicht von Riot Games unterstützt und spiegelt nicht die Ansichten oder Meinungen von Riot Games oder von Personen wider, die offiziell an der Produktion oder Verwaltung von Riot-Games-Eigentum beteiligt sind. Riot Games und alle zugehörigen Eigentümer sind Marken oder eingetragene Marken von Riot Games, Inc.",
     "blog": "Blog",
-    "about": "Über uns"
+    "about": "Über uns",
+    "becomeAffiliate": "Affiliate werden"
   },
   "Home": {
     "hero": {
@@ -98,7 +99,7 @@
   },
   "CookieNotice": {
     "region": "Cookie-Hinweis",
-    "text": "Wir verwenden Cookies, die die Website zum Funktionieren braucht (Anmeldung, Bezahlung, deine Sprache und Währung). Mit deiner Zustimmung nutzen wir außerdem Google Analytics und Microsoft Clarity, um zu sehen, wie die Website genutzt wird. Der Live-Chat (tawk.to) lädt auf jeder Seite und setzt eigene Cookies.",
+    "text": "Wir verwenden Cookies, die die Website zum Funktionieren braucht (Anmeldung, Bezahlung, deine Sprache und Währung). Mit deiner Zustimmung nutzen wir außerdem Google Analytics und Microsoft Clarity, um zu sehen, wie die Website genutzt wird. So können wir uns auch merken, welcher Partner dich zu uns geschickt hat. Der Live-Chat (tawk.to) lädt auf jeder Seite und setzt eigene Cookies.",
     "privacy": "Datenschutz",
     "accept": "Akzeptieren",
     "reject": "Ablehnen",
@@ -1260,5 +1261,34 @@
     "errPick": "Wähle mindestens eine Option",
     "errConduct": "Du musst dem Verhaltenskodex zustimmen",
     "errAccurate": "Du musst bestätigen, dass deine Angaben richtig sind"
+  },
+  "BecomeAffiliate": {
+    "metaTitle": "Affiliate werden: Mit LegendsBoost verdienen",
+    "metaDescription": "Teile deinen Link oder Code und verdiene Provision an neuen Kunden, die du zu LegendsBoost bringst. Bewirb dich in wenigen Minuten.",
+    "eyebrow": "Affiliate werden",
+    "title": "Verdiene, indem du LegendsBoost teilst",
+    "intro": "Streamst du, machst du Videos oder leitest du eine Gaming-Community? Teile deinen Link oder Code und erhalte einen Teil dessen, was deine neuen Kunden zahlen.",
+    "howTitle": "So verdienst du",
+    "how1": "Du bekommst {first} % der ersten Bestellung eines neuen Kunden.",
+    "how2": "Außerdem bekommst du {repeat} % seiner weiteren Bestellungen für {days} Tage.",
+    "how3": "Die Provision wird {hold} Tage nach Abschluss der Bestellung freigegeben. Bei einer Erstattung wird sie zurückgenommen.",
+    "how4": "Wir zahlen per PayPal, Banküberweisung (IBAN) oder Krypto, ab {min}.",
+    "nextTitle": "So geht es weiter",
+    "nextText": "Unser Team liest jede Bewerbung. Wenn wir dich annehmen, bekommst du eine E-Mail, um dein eigenes Dashboard mit Link, Klicks, Provision und Auszahlungen zu öffnen.",
+    "formTitle": "Bewerbung senden",
+    "name": "Dein Name oder Kanalname",
+    "email": "E-Mail",
+    "emailNote": "Nutze eine E-Mail ohne LegendsBoost-Bestellungen: Affiliate-Konten können nicht bestellen.",
+    "channel": "Link zu deinem Kanal oder deiner Community",
+    "message": "Erzähl uns von deinem Publikum",
+    "messageHint": "Mindestens 20 Zeichen: was du machst, wie viele dir folgen und welche Spiele sie spielen.",
+    "rules": "Mit der Bewerbung stimmst du zu, die <rules>Affiliate-Regeln</rules> einzuhalten.",
+    "submit": "Bewerbung senden",
+    "sending": "Wird gesendet…",
+    "done": "Danke, wir haben deine Bewerbung erhalten. Wir antworten per E-Mail.",
+    "error": "Deine Bewerbung konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "tooMany": "Zu viele Bewerbungen aus diesem Netzwerk. Bitte versuche es später erneut.",
+    "invalid": "Bitte prüfe die Felder: E-Mail, Link und mindestens 20 Zeichen über dein Publikum.",
+    "closed": "Bewerbungen sind derzeit geschlossen."
   }
 }

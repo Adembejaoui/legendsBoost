@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/blog", "daily", 0.6),
     page("/about", "weekly", 0.4),
     page("/become-a-booster", "weekly", 0.4),
+    page("/become-an-affiliate", "weekly", 0.4),
   ].flat();
 
   let posts: Awaited<ReturnType<typeof sitemapPosts>> = [];
